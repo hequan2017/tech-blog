@@ -52,20 +52,20 @@ const data = {
 请求头设置（`libs/axios.js`）：
 
 ```js
-getInsideConfig (url) {
+function getInsideConfig (url) {
   const config = {
     baseURL: this.baseUrl,
     headers: {
       //
     }
   }
-  if (url !== 'login') {
+  if (url !== 'login' && store.state.user.token) {
     config.headers['Authorization'] = 'Token ' + store.state.user.token
   }
   return config
 }
 
-options = Object.assign(this.getInsideConfig(options.url), options)   // 添加 options.url
+options = Object.assign(getInsideConfig.call(this, options.url), options)   // 添加 options.url
 ```
 
 ### 后端

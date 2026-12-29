@@ -10,7 +10,7 @@ source: "https://blog.51cto.com/hequan/2416184"
 
 > **技术备注**
 >
-> 两处笔误已修正:oLanguage 键名 "sInfoEmtpy" 应为 sInfoEmpty;JSON 示例第一行末尾多余的逗号已去掉。fnClearTable/fnDestroy 是 DataTables 1.9 旧版 API,1.10+ 推荐改用 `table.ajax.reload()` 或 `table.clear().rows.add(data).draw()`。代码中 `{#"order": [[0, 'desc']],#}` 是 Django 模板的注释语法,作用是注释掉默认排序配置。
+> 两处笔误已修正:oLanguage 键名 "sInfoEmtpy" 应为 sInfoEmpty;JSON 示例第一行末尾多余的逗号已去掉。fnClearTable/fnDestroy 是 DataTables 1.9 旧版 API,1.10+ 推荐改用 `table.ajax.reload()` 或 `table.clear().rows.add(data).draw()`。原来的 Django 模板注释已换成 JavaScript 行注释，便于把示例放入独立脚本。
 
 ---
 
@@ -103,7 +103,7 @@ $.getJSON(url, function (data, textStatus) {
             }
         },
         dom: '<"html5buttons"B>lTfgitp',
-        {#"order": [[0, 'desc']],#}
+        // "order": [[0, 'desc']],
         "ordering": false, // 禁止排序
         buttons: ['copy', 'csv', 'excel']
     });

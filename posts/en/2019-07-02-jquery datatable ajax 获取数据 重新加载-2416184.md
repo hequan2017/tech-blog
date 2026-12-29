@@ -11,7 +11,7 @@ lang: "en"
 
 > **Technical notes**
 >
-> Two typos have been fixed: the oLanguage key "sInfoEmtpy" should be sInfoEmpty; the trailing comma at the end of the first line of the JSON example has been removed. fnClearTable/fnDestroy are legacy DataTables 1.9 APIs; for 1.10+ it is recommended to use `table.ajax.reload()` or `table.clear().rows.add(data).draw()`. The `{#"order": [[0, 'desc']],#}` in the code is Django template comment syntax, used to comment out the default sorting configuration.
+> Two typos have been fixed: the oLanguage key "sInfoEmtpy" should be sInfoEmpty; the trailing comma at the end of the first line of the JSON example has been removed. fnClearTable/fnDestroy are legacy DataTables 1.9 APIs; for 1.10+ it is recommended to use `table.ajax.reload()` or `table.clear().rows.add(data).draw()`. The sample uses a JavaScript line comment in place of the original Django template comment so it also parses in a standalone script.
 
 ---
 
@@ -104,7 +104,7 @@ $.getJSON(url, function (data, textStatus) {
             }
         },
         dom: '<"html5buttons"B>lTfgitp',
-        {#"order": [[0, 'desc']],#}
+        // "order": [[0, 'desc']],
         "ordering": false, // disable sorting
         buttons: ['copy', 'csv', 'excel']
     });

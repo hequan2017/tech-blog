@@ -50,11 +50,15 @@ npm install
 npm run dev
 ```
 
-修改 `.eslintrc.json`（第 17、21 行），放开 console 与 switch 穿透告警：
+修改 `.eslintrc.json`（第 17、21 行），允许 console 输出，保留 switch 穿透检查：
 
 ```json
-"no-console": ["off"],
-"no-fallthrough": 0,
+{
+  "rules": {
+    "no-console": "off",
+    "no-fallthrough": "error"
+  }
+}
 ```
 
 `npm run dev` 报错时，修改 `build/webpack.dev.config.js`（第 11 行）与
@@ -70,7 +74,7 @@ const buf = Buffer.from('export default "development";');
 
 ```javascript
 import axios from 'axios';
-Vue.prototype.axios = axios;
+Vue.prototype.$ajax = axios;
 ```
 
 ### src/router/router.js
@@ -574,15 +578,15 @@ REST_FRAMEWORK = {
 
 ```python
 MIDDLEWARE = [
-    ...
+    # ...
     'corsheaders.middleware.CorsMiddleware',  ## 添加此项目
     'django.middleware.common.CommonMiddleware',
-    ...
+    # ...
 ]
 
 ## 允许跨域的地址
 CORS_ORIGIN_WHITELIST = (
-    "localhost:8080"
+    "localhost:8080",
 )
 APPEND_SLASH=False
 ```

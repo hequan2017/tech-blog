@@ -36,7 +36,7 @@ Run the same read-only job in a standalone process and in a Celery worker. Compa
 
 Error when calling the Ansible API from Celery
 
-```python
+```text
   File "/usr/local/lib/python3.6/multiprocessing/synchronize.py", line 117, in _make_name
     return '%s-%s' % (process.current_process()._config['semprefix'],
 AttributeError: 'Worker' object has no attribute '_config'
@@ -47,15 +47,15 @@ How to fix it:
 Add one line inside the task
 
 ```python
- from multiprocessing import current_process
+from multiprocessing import current_process
 
 
 @app.task
-def  ansible_task():
+def ansible_task():
 
-        current_process()._config = {'semprefix': '/mp'}
+    current_process()._config = {'semprefix': '/mp'}
 
-        print(123)
+    print(123)
 ```
 
 ## References

@@ -56,7 +56,7 @@ libs/axios.js：
 ```javascript
 import { getToken } from '@/libs/util'
 
-  getInsideConfig () {
+export function getInsideConfig () {
     const config = {
       baseURL: this.baseUrl,
       headers: {

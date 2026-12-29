@@ -51,12 +51,15 @@ npm install
 npm run dev
 ```
 
-Edit `.eslintrc.json` (lines 17 and 21) to turn off the console and switch fallthrough
-warnings:
+Edit `.eslintrc.json` (lines 17 and 21) to allow console output and retain the switch fallthrough check:
 
 ```json
-"no-console": ["off"],
-"no-fallthrough": 0,
+{
+  "rules": {
+    "no-console": "off",
+    "no-fallthrough": "error"
+  }
+}
 ```
 
 If `npm run dev` reports an error, edit `build/webpack.dev.config.js` (line 11) and
@@ -73,7 +76,7 @@ prototype:
 
 ```javascript
 import axios from 'axios';
-Vue.prototype.axios = axios;
+Vue.prototype.$ajax = axios;
 ```
 
 ### src/router/router.js
@@ -577,15 +580,15 @@ REST_FRAMEWORK = {
 
 ```python
 MIDDLEWARE = [
-    ...
+    # ...
     'corsheaders.middleware.CorsMiddleware',  ## add this entry
     'django.middleware.common.CommonMiddleware',
-    ...
+    # ...
 ]
 
 ## Addresses allowed for cross-origin access
 CORS_ORIGIN_WHITELIST = (
-    "localhost:8080"
+    "localhost:8080",
 )
 APPEND_SLASH=False
 ```

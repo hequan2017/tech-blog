@@ -146,7 +146,7 @@ interface NameInfo {
     [prop: string]: any
 }
 
-const getFullName = ({ firstName, lastName}: NameInfo): string => {
+const getFullName = ({ firstName = '', lastName}: NameInfo): string => {
     return `${firstName}${lastName}`
 }
 
@@ -181,7 +181,7 @@ const user1: User = {
 ```typescript
 let add: (x: number, y: number) => number
 
-add = (arg1: 1, arg2: 2): number => arg1 + arg2
+add = (arg1: number, arg2: number): number => arg1 + arg2
 
 type Add = (x: number, y: number, z?: any) => number  // 类型别名
 
@@ -212,7 +212,7 @@ const getArry = <T>(value: T, times: number = 5): T[] => {
 getArry<number>(1234, 4).map((item) => item.toFixed())
 
 const getArray1 = <T, U>(param1: T, param2: U, times: number): Array<[T, U]> => {
-    return new Array(times).fill([param1, param2])
+    return Array.from({ length: times }, (): [T, U] => [param1, param2])
 }
 getArray1<number, string>(1, 'a', 3).forEach((item) => {
     console.log(item[0])
@@ -223,7 +223,7 @@ interface ValueWithLength {
     length: number
 }
 
-const getArray2 = <T extends ValueWithLength>(arg: T, times): T[] => {
+const getArray2 = <T extends ValueWithLength>(arg: T, times: number): T[] => {
     return new Array(times).fill(arg)
 }
 ```

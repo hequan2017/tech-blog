@@ -259,7 +259,7 @@ function CreateWebSocket() {
         var data = result.data;
         var output_html = '';
         if (status === 0) {
-{#            $('#output_append').empty();#}
+//             $('#output_append').empty();
             output_html = data;
         }
         else if (status === 1) {
@@ -276,9 +276,11 @@ function CreateWebSocket() {
 urls.py:
 
 ```python
-path('tail.html', views.TasksTail.as_view(), name='tail'),
+urlpatterns = [
+    path('tail.html', views.TasksTail.as_view(), name='tail'),
     path('tailperform.html', views.taskstailperform, name='tail_perform'),
     path('tailperform-stop.html', views.taskstailstopperform, name='tail_perform_stop'),
+]
 ```
 
 views.py:

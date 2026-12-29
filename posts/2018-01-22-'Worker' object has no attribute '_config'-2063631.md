@@ -35,7 +35,7 @@ flowchart LR
 
 celery  调用 ansible api 报错
 
-```python
+```text
   File "/usr/local/lib/python3.6/multiprocessing/synchronize.py", line 117, in _make_name
     return '%s-%s' % (process.current_process()._config['semprefix'],
 AttributeError: 'Worker' object has no attribute '_config'
@@ -46,15 +46,15 @@ AttributeError: 'Worker' object has no attribute '_config'
 在任务里面加一句
 
 ```python
- from multiprocessing import current_process
+from multiprocessing import current_process
 
 
 @app.task
-def  ansible_task():
+def ansible_task():
 
-        current_process()._config = {'semprefix': '/mp'}
+    current_process()._config = {'semprefix': '/mp'}
 
-        print(123)
+    print(123)
 ```
 
 ## 参考资料

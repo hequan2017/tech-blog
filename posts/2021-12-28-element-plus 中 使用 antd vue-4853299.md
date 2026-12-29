@@ -57,7 +57,6 @@ import Antd from 'ant-design-vue';
 import 'ant-design-vue/dist/antd.css';
 
 const app = createApp(App)
-app.config.productionTip = false
 app.use(run)
   .use(auth)
   .use(store)
@@ -71,11 +70,10 @@ export default app
 #### 主要
 
 ```js
-import App from './App.vue'
 import Antd from 'ant-design-vue';
 import 'ant-design-vue/dist/antd.css';
 
-   .use(Antd)
+app.use(Antd)
 ```
 
 ## 参考资料
