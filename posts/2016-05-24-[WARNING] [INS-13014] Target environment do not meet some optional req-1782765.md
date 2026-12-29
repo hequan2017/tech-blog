@@ -32,7 +32,7 @@ flowchart LR
 
 ## 实践要点
 
-从同一次安装的日志中按检查编号整理出期望值、实际值和严重级别。把 `PRVF-7575` 的交换空间差额与缺包列表分开处理，重新检查时逐项比对结果，避免笼统地忽略全部告警。
+日志中的 `PRVF-7575` 表示交换空间检查发生内部错误，没有得到有效数值，不能据此断定交换空间不足。应单独核对实际交换空间和目标版本要求，再与缺包检查分开处理。
 
 ## 1. 安装报警
 
@@ -50,7 +50,7 @@ You can find the log of this install session at:
 
 查看日志是缺少软件包及 SWAP 太小了。
 
-```bash
+```text
 INFO: 交换空间大小: 此先决条件将测试系统是否具有足够的总交换空间。
 INFO: Severity:IGNORABLE
 INFO: OverallStatus:OPERATION_FAILED

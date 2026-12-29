@@ -38,7 +38,7 @@ flowchart LR
 
 示例中的 `NioReceiver` 负责接收集群消息，HTTP 连接器另行配置。
 
-```shell
+```text
 * tomcat1   192.168.10.153
 
 * tomcat2   192.168.10.154
@@ -46,10 +46,9 @@ flowchart LR
 
 以下配置中，两台服务器各自使用本机地址接收复制消息。
 
-```html
-##添加如下内容，         注意更换   address="192.168.10.154"  为本机IP
-vim /usr/local/tomcat/conf/server.xml
+在 `server.xml` 的 Engine 或 Host 元素内配置 Cluster，Receiver 的地址填写各节点的本机地址。
 
+```xml
 <Cluster className="org.apache.catalina.ha.tcp.SimpleTcpCluster"
                  channelSendOptions="8">
 
@@ -91,46 +90,36 @@ vim /usr/local/tomcat/conf/server.xml
         </Cluster>
 ```
 
-```html
-##  修改 web文件，在</web-app>  上面  添加一行内容
-vim /usr/local/tomcat/webapps/ROOT/WEB-INF/web.xml
-
+```xml
 <distributable/>
-vim      index.jsp
-<%@ page contentType="text/html; charset=GBK" %>
-<%@ page import="java.util.*" %>
-<html>
-    <head>
-        <title>Cluster App Test</title>
-    </head>
-    <body>
-    Server Info: <%  out.println(request.getLocalAddr() + " : " + request.getLocalPort()+"<br/>");%>
-    <%
-    out.println("<br/> ID " + session.getId()+"<br/>");   // 如果有新的 Session 属性设置
-    String dataName = request.getParameter("dataName");
-        if (dataName != null && dataName.length() > 0) {
-            String dataValue = request.getParameter("dataValue");
-            session.setAttribute(dataName, dataValue);
-        }
-     %>
-     </body>
-</html>
 ```
 
-```shell
-##配置 nginx负责均衡，进行测试
+在应用的 `web.xml` 中，将上面的元素放在 `web-app` 内。使用以下 `index.jsp` 在隔离环境中查看节点与测试标记，不要公开真实会话 ID。
 
-        upstream tomcatserver {
+```jsp
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%
+    if (session.getAttribute("marker") == null) {
+        session.setAttribute("marker", java.util.UUID.randomUUID().toString());
+    }
+%>
+<p>Node: <%= request.getLocalAddr() %>:<%= request.getLocalPort() %></p>
+<p>Marker: <%= session.getAttribute("marker") %></p>
+```
 
+```nginx
+http {
+    upstream tomcatserver {
         server 192.168.10.153:8080 weight=5;
-        server  192.168.10.154:8080  weight=5;
-
+        server 192.168.10.154:8080 weight=5;
+    }
+    server {
+        listen 8080;
+        location / {
+            proxy_pass http://tomcatserver;
         }
-
-        location    / {
-
-            proxy_pass http://tomcatserver;  #来自jsp请求交给tomcat处理
-        }
+    }
+}
 ```
 
 ![tomcat1 节点测试页显示会话 ID](assets/2066415/01_23f627c80559b900c1ba53508540897b.png)

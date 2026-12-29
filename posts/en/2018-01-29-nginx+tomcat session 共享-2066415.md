@@ -39,7 +39,7 @@ Write a random session value on test node A, keep the browser cookie and direct 
 
 The `NioReceiver` here receives cluster messages. Configure the HTTP connector separately.
 
-```shell
+```text
 * tomcat1   192.168.10.153
 
 * tomcat2   192.168.10.154
@@ -47,10 +47,9 @@ The `NioReceiver` here receives cluster messages. Configure the HTTP connector s
 
 Each of the two servers uses its own address to receive replication messages.
 
-```html
-## Add the following,         note to change   address="192.168.10.154"  to the local IP
-vim /usr/local/tomcat/conf/server.xml
+Configure the Cluster under Engine or Host in `server.xml` and set each Receiver to its own local address.
 
+```xml
 <Cluster className="org.apache.catalina.ha.tcp.SimpleTcpCluster"
                  channelSendOptions="8">
 
@@ -92,46 +91,36 @@ vim /usr/local/tomcat/conf/server.xml
         </Cluster>
 ```
 
-```html
-##  Edit the web file, add one line above </web-app>
-vim /usr/local/tomcat/webapps/ROOT/WEB-INF/web.xml
-
+```xml
 <distributable/>
-vim      index.jsp
-<%@ page contentType="text/html; charset=GBK" %>
-<%@ page import="java.util.*" %>
-<html>
-    <head>
-        <title>Cluster App Test</title>
-    </head>
-    <body>
-    Server Info: <%  out.println(request.getLocalAddr() + " : " + request.getLocalPort()+"<br/>");%>
-    <%
-    out.println("<br/> ID " + session.getId()+"<br/>");   // if a new session attribute is set
-    String dataName = request.getParameter("dataName");
-        if (dataName != null && dataName.length() > 0) {
-            String dataValue = request.getParameter("dataValue");
-            session.setAttribute(dataName, dataValue);
-        }
-     %>
-     </body>
-</html>
 ```
 
-```shell
-## Configure nginx load balancing and test
+Place the element above inside `web-app` in the application’s `web.xml`. In an isolated environment use the following `index.jsp` to compare nodes and test markers without exposing real session IDs.
 
-        upstream tomcatserver {
+```jsp
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%
+    if (session.getAttribute("marker") == null) {
+        session.setAttribute("marker", java.util.UUID.randomUUID().toString());
+    }
+%>
+<p>Node: <%= request.getLocalAddr() %>:<%= request.getLocalPort() %></p>
+<p>Marker: <%= session.getAttribute("marker") %></p>
+```
 
+```nginx
+http {
+    upstream tomcatserver {
         server 192.168.10.153:8080 weight=5;
-        server  192.168.10.154:8080  weight=5;
-
+        server 192.168.10.154:8080 weight=5;
+    }
+    server {
+        listen 8080;
+        location / {
+            proxy_pass http://tomcatserver;
         }
-
-        location    / {
-
-            proxy_pass http://tomcatserver;  #JSP requests are handed to Tomcat
-        }
+    }
+}
 ```
 
 ![Test page on tomcat1 showing the session ID](../assets/2066415/01_23f627c80559b900c1ba53508540897b.png)

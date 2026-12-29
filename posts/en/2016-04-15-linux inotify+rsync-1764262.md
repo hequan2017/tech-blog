@@ -46,6 +46,8 @@ Test a direct write to the final file and a save that renames a temporary file i
 
 ### 2.1 Check whether rsync is installed
 
+Examples with `--delete` include `--dry-run` to preview changes. Before a real sync, verify source mounts, direction and every deletion.
+
 ```shell
 rpm -qa | grep rsync
 ```
@@ -132,7 +134,7 @@ Module parameters:
 
   This option specifies a space- or comma-separated list of usernames; only these users are allowed to connect to the module. These users are unrelated to system users. If " auth users" is set, then when a client issues a connection request to the module, rsync will challenge it to verify its identity, using the challenge/response authentication protocol. The usernames and passwords are stored in plain text in the file specified by the " secrets file" option. By default, the module can be connected without a password (that is, anonymously).
 
-- `secrets file = /etc/rsync.pwd` — the username/password comparison table; the password file is created by yourself
+- `secrets file = /etc/hequan.pwd` — the username/password comparison table; the password file is created by yourself
 
   This option specifies a file containing username:password pairs. It only takes effect when " auth users" is defined. Each line of the file contains one username:passwd pair. Generally, the password should preferably not exceed 8 characters. There is no default secrets file name; one must be specified explicitly (for example: /etc/www1.pwd). Note: the permissions of this file must be 600, otherwise clients will not be able to connect to the server.
 
@@ -153,7 +155,7 @@ Create the authentication file /etc/hequan.pwd; this file must match the file na
 On the destination server 192.168.10.10:
 
 ```shell
-echo "hequan:123456" >> /etc/hequan.pwd
+echo "hequan:REDACTED" >> /etc/hequan.pwd
 chmod 600 /etc/hequan.pwd
 chmod 600 /etc/rsyncd.conf
 ```
@@ -239,7 +241,7 @@ user1=hequan
 /usr/local/inotify/bin/inotifywait -mrq --timefmt '%d/%m/%y %H:%M' \
     --format '%T %w%f' -e modify,delete,create,attrib ${src} | while read line
 do
-    rsync -vzrtopg --delete --progress ${src} ${user1}@${host1}::${des1} \
+    rsync -vzrtopg --dry-run --delete --progress ${src} ${user1}@${host1}::${des1} \
         --password-file=/etc/hequan.pwd
 done
 ```
@@ -256,7 +258,7 @@ Parameter description:
 Create the authentication file (the rsync client authentication file only needs the password):
 
 ```shell
-echo "123456" >> /etc/hequan.pwd
+echo "REDACTED" >> /etc/hequan.pwd
 chmod 600 /etc/hequan.pwd
 ```
 
@@ -274,7 +276,7 @@ echo "nohup sh /root/inotify.sh &" >> /etc/rc.local
 Create a new file on the update-source server, run the following command, and check whether the file syncs correctly and whether any error messages appear:
 
 ```shell
-rsync -vzrtopg --delete --progress /data/ hequan@192.168.10.10::hequan \
+rsync -vzrtopg --dry-run --delete --progress /data/ hequan@192.168.10.10::hequan \
     --password-file=/etc/hequan.pwd
 ```
 

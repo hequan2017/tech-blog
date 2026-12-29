@@ -45,6 +45,8 @@ flowchart LR
 
 ### 2.1 检查 rsync 是否安装
 
+以下带 `--delete` 的示例加入 `--dry-run`，只预演差异。正式同步前确认源挂载正常、目录方向和删除清单均正确。
+
 ```shell
 rpm -qa | grep rsync
 ```
@@ -131,7 +133,7 @@ EOF
 
   该选项指定由空格或逗号分隔的用户名列表,只有这些用户才允许连接该模块。这里的用户和系统用户没有任何关系。如果 " auth users" 被设置,那么客户端发出对该模块的连接请求以后会被 rsync 请求 challenged 进行验证身份,这里使用的 challenge/response 认证协议。用户的名和密码以明文方式存放在 " secrets file" 选项指定的文件中。默认情况下无需密码就可以连接模块（也就是匿名方式）。
 
-- `secrets file = /etc/rsync.pwd` —— 密码和用户名对比表,密码文件自己生成
+- `secrets file = /etc/hequan.pwd` —— 密码和用户名对比表,密码文件自己生成
 
   该选项指定一个包含定义用户名:密码对的文件。只有在 " auth users" 被定义时,该文件才有作用。文件每行包含一个 username:passwd 对。一般来说密码最好不要超过 8 个字符。没有默认的 secrets file 名,需要显式指定一个（例如:/etc/www1.pwd）。注意:该文件的权限一定要是 600,否则客户端将不能连接服务器。
 
@@ -153,7 +155,7 @@ EOF
 在目的服务器 192.168.10.10 上:
 
 ```shell
-echo "hequan:123456" >> /etc/hequan.pwd
+echo "hequan:REDACTED" >> /etc/hequan.pwd
 chmod 600 /etc/hequan.pwd
 chmod 600 /etc/rsyncd.conf
 ```
@@ -239,7 +241,7 @@ user1=hequan
 /usr/local/inotify/bin/inotifywait -mrq --timefmt '%d/%m/%y %H:%M' \
     --format '%T %w%f' -e modify,delete,create,attrib ${src} | while read line
 do
-    rsync -vzrtopg --delete --progress ${src} ${user1}@${host1}::${des1} \
+    rsync -vzrtopg --dry-run --delete --progress ${src} ${user1}@${host1}::${des1} \
         --password-file=/etc/hequan.pwd
 done
 ```
@@ -256,7 +258,7 @@ done
 建立认证文件（rsync 客户端认证文件只用加入密码）:
 
 ```shell
-echo "123456" >> /etc/hequan.pwd
+echo "REDACTED" >> /etc/hequan.pwd
 chmod 600 /etc/hequan.pwd
 ```
 
@@ -274,7 +276,7 @@ echo "nohup sh /root/inotify.sh &" >> /etc/rc.local
 在更新源服务器上新建一个文件,运行以下的命令,看文件是否可以正常同步,看有无报错信息:
 
 ```shell
-rsync -vzrtopg --delete --progress /data/ hequan@192.168.10.10::hequan \
+rsync -vzrtopg --dry-run --delete --progress /data/ hequan@192.168.10.10::hequan \
     --password-file=/etc/hequan.pwd
 ```
 

@@ -40,7 +40,7 @@ Distinguish a failed TLS handshake from a message accepted by SMTP but missing f
 
 When sending email with sendEmail, the following error appears:
 
-```shell
+```text
 *******************************************************************
  Using the default of SSL_verify_mode of SSL_VERIFY_NONE for client
  is deprecated! Please set SSL_verify_mode to SSL_VERIFY_PEER

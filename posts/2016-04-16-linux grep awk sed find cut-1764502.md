@@ -350,12 +350,12 @@ awk 'BEGIN{ "date" | getline d; close("date");print d}'
 
 awk 'BEGIN{getline name < "/dev/tty"} '
 
-awk 'BEGIN{while(getline < "/etc/passwd" > 0) { lc++ }; print lc }' f
+awk 'BEGIN{while((getline < "/etc/passwd") > 0) { lc++ }; print lc }' f
 ```
 
 只要 getline 的返回值大于 0,即读入一行,循环就会继续。
 
-getline 如果读取成功,返回 1,否则返回 -1,如果遇到 EOF,则返回 0。getline 在读取的同时会设置 NF、NR、FNR 等内置变量。
+getline 成功读取一行返回 1，遇到 EOF 返回 0，发生错误返回 -1。从当前输入读取时才增加 NR、FNR。指定目标变量时不替换当前记录，也不更新 NF。
 
 如果 getline 后没有变量,则默认置于 $0:
 

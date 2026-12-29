@@ -33,7 +33,7 @@ flowchart LR
 
 ## Practical notes
 
-Group each prerequisite check by ID, expected value, actual value and severity within one installation log. Track the `PRVF-7575` swap shortfall separately from missing packages. Recheck each finding before deciding whether the installation can proceed.
+`PRVF-7575` indicates an internal error in the swap check. The log reports no valid measurement, so it cannot establish a swap shortage. Verify actual swap against the target release requirements separately from missing packages.
 
 ## 1. Installation Warning
 
@@ -51,7 +51,7 @@ You can find the log of this install session at:
 
 The log shows that some packages are missing and the swap space is too small.
 
-```bash
+```text
 INFO: 交换空间大小: 此先决条件将测试系统是否具有足够的总交换空间。
 INFO: Severity:IGNORABLE
 INFO: OverallStatus:OPERATION_FAILED

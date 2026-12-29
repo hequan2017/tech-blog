@@ -351,12 +351,12 @@ awk 'BEGIN{ "date" | getline d; close("date");print d}'
 
 awk 'BEGIN{getline name < "/dev/tty"} '
 
-awk 'BEGIN{while(getline < "/etc/passwd" > 0) { lc++ }; print lc }' f
+awk 'BEGIN{while((getline < "/etc/passwd") > 0) { lc++ }; print lc }' f
 ```
 
 As long as getline returns a value greater than 0 — meaning a line was read — the loop keeps going.
 
-getline returns 1 on a successful read, -1 otherwise, and 0 at EOF. While reading, getline also sets built-in variables such as NF, NR, and FNR.
+getline returns 1 for a record, 0 at EOF and -1 on error. It increments NR and FNR only when reading the current input. Reading into a variable leaves the current record and NF unchanged.
 
 If no variable follows getline, the line is placed in $0 by default:
 
