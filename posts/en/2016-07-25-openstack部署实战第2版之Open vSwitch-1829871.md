@@ -1,5 +1,5 @@
 ---
-title: "OpenStack Deployment in Practice, 2nd Edition: Open vSwitch"
+title: "Open vSwitch 2.5 Lab — Bridges, Physical Ports and VXLAN"
 date: "2016-07-25 21:59:47"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1829871"
@@ -7,13 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post is an excerpt from the lab manual of OpenStack Deployment in Practice, 2nd Edition; the environment is Alibaba Cloud CentOS 7.2. It has three parts. First, building Open vSwitch 2.5.0 from source: download the source tarball as the regular user ovswitch, strip the kmod dependency from the spec with sed, build the RPM with rpmbuild, then install and start the service. Second, hands-on bridging: stop NetworkManager, create bridge br0 and add eth1 as a port, then rewrite ifcfg-eth1 (OVSPort) and ifcfg-br0 (OVSBridge) to move the IP onto the bridge; after restarting the network, external connectivity still works. Third, a preview of the VXLAN experiment, demonstrating how to add a type=vxlan tunnel port to br0 with remote_ip pointing at the peer.
+> Build Open vSwitch 2.5 on CentOS 7.2, attach eth1 to br0 and compare the network before and after moving the host address. The closing VXLAN example was left untested.
 
 > **Technical notes**
 >
-> Open vSwitch 2.5.0 is long obsolete (the mainstream in 2026 is 3.x LTS); on newer CentOS/Rocky you can simply run `dnf install openvswitch` — no need to build RPMs from source. The chkconfig and ifcfg script system has likewise been superseded by systemd and NetworkManager keyfiles; OVS bridges can be configured with the `nmcli connection add type ovs-bridge` family of commands. The VXLAN tunnel syntax shown here is still valid today, but in production it is mostly managed automatically by Neutron/OVN, so manual ovs-vsctl is rarely necessary.
+> The RPM build and ifcfg files belong to an older lab. Changing network management or moving a management address can sever access. Avoid reproducing the exercise on a remote-only host.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Host IP"]
+    B["br0 internal port"]
+    C["OVS bridge"]
+    D["Physical port eth1"]
+    E["VXLAN port"]
+    F["Remote tunnel endpoint"]
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    E --> F
+```
+
+## Practical notes
+
+Before adding `eth1` to `br0`, record the host IP, default route and management path. Verify the change from an out-of-band console. The bridge's internal interface should own the host IP, with no duplicate address left on the physical port.
 
 ## 1. Build and Install Open vSwitch 2.5.0 from Source
 
@@ -130,3 +151,8 @@ Add a VXLAN tunnel port to br0 with remote_ip pointing at the peer host:
                 options: {remote_ip="192.168.10.12"}
     ovs_version: "2.5.0"
 ```
+
+## References
+
+- [Common Open vSwitch configuration problems](https://docs.openvswitch.org/en/latest/faq/issues/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1829871)

@@ -1,5 +1,5 @@
 ---
-title: "解决启用 codemirror后，jquery获取不到textarea 的值"
+title: "CodeMirror 5 编辑后如何读取 textarea 的最新值"
 date: "2018-11-16 17:54:25"
 category: "frontend"
 source: "https://blog.51cto.com/hequan/2318076"
@@ -14,7 +14,27 @@ source: "https://blog.51cto.com/hequan/2318076"
 
 ---
 
-### 例子
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["编辑器内容"]
+    B["直接读取"]
+    C["同步回文本框"]
+    D["表单序列化"]
+    E["提交值"]
+    A --> B
+    A --> C
+    C --> D
+    B --> E
+    D --> E
+```
+
+## 实践要点
+
+在编辑器末尾输入一行新内容，不移开焦点就点击提交。比较编辑器值、文本框值与网络请求正文，确认提交逻辑读取了最新文本，换行也保留完整。
+
+## 例子
 
 ```html
 <textarea id="config" name="config"  class="form-control"></textarea>
@@ -30,4 +50,7 @@ window.editor_two = CodeMirror.fromTextArea(document.getElementById("config"), {
  var d = {'config': editor_two.getValue() };
 ```
 
----
+## 参考资料
+
+- [CodeMirror 5 与文本框同步](https://codemirror.net/5/doc/manual.html#fromTextArea)
+- [51CTO 原文](https://blog.51cto.com/hequan/2318076)

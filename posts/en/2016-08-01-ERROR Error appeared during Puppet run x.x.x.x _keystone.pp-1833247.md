@@ -1,5 +1,5 @@
 ---
-title: "ERROR : Error appeared during Puppet run: x.x.x.x _keystone.pp"
+title: "Troubleshooting a Keystone Database Sync Timeout in Packstack"
 date: "2016-08-01 22:21:00"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1833247"
@@ -7,17 +7,38 @@ lang: "en"
 ---
 > **About this post**
 >
-> A complete troubleshooting record of the `keystone-manage db_sync` timeout error in `x.x.x.x_keystone.pp` when installing OpenStack Mitaka with packstack (RDO mode) on a cloud host. The logs showed that keystone could not connect to the local MySQL (Connection timed out). The author tried three approaches in turn — adding the hostname to 127.0.0.1 in /etc/hosts, granting root `%` remote login, and uninstalling and reinstalling the database — until the installation finally succeeded, followed by a list of listening ports after the installation.
+> During a Packstack installation, Puppet timed out while synchronizing the Keystone database. The investigation compares installer logs with host resolution and MariaDB connections.
 
 > **Technical notes**
 >
-> The latest OpenStack version at the time of writing was still Mitaka (released in 2016, long since EOL); for deployments today, use Kolla-Ansible, OpenStack-Ansible, or a current RDO release. Old MariaDB 5.5/10.x versions are no longer supported either. Opening root for `%` remote login in this post was merely a temporary debugging measure for troubleshooting — never grant privileges that way in production.
+> The logs confirm a timeout but do not isolate a single cause. Broad root access and database reinstallation were historical experiments. Preserve diagnostic evidence and use a restricted service account.
 
 ---
 
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Puppet task"]
+    B["Keystone DB sync"]
+    C["Host lookup"]
+    D["MariaDB connection"]
+    E["Timeout"]
+    F["Access checks"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## Practical notes
+
+Align the Puppet timeout with the first database exception in the Keystone log. Check that the service resolves the database host to the intended private address and distinguish a connection timeout from an authentication rejection. A local socket login cannot verify the application's TCP path.
+
 ## The Error
 
-The error that appeared while installing the latest OpenStack release, Mitaka, with packstack in RDO mode:
+The error that appeared while installing OpenStack Mitaka, with packstack in RDO mode:
 
 ```text
 ERROR : Error appeared during Puppet run: x.x.x.x_keystone.pp
@@ -87,18 +108,9 @@ MariaDB [mysql]> select host,user from user;
 9 rows in set (0.00 sec)
 ```
 
-The privilege is `%`, so it should work. For reference, see the article "The Difference Between MySQL Grants for localhost & % and How to Fix Persistent Grant Errors" (《mysql 授权 localhost & % 区别及一直授权错误解决办法》).
+Check database account scopes, listening addresses and network policy separately. The account table alone cannot establish TCP reachability.
 
-One more note here: when you configure `%` to let other remote hosts access the server, the MySQL configuration file `/etc/my.cnf` also needs a change — set `bind_address=0.0.0.0` or simply comment out that option; for more details, look it up yourself.
-
-If you want external hosts to be able to access the database (yunjisuan is the root password):
-
-```sql
-GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY 'yunjisuan';
-flush privileges;
-```
-
-## Solution 1: Add the Hostname to 127.0.0.1 in /etc/hosts
+## First Attempt — Check Name Resolution
 
 ```text
 [root@controller keystone]# cat /etc/hosts
@@ -125,15 +137,11 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 192.168.1.0     0.0.0.0         255.255.255.0   U     100    0        0 eth0
 ```
 
-So the security group needs to be checked as well. Testing showed that root could not log in remotely; but testing the MySQL server from another machine worked, which means the security group was fine.
+A successful connection from another machine confirms only that particular path.
 
-## Solution 2: Grant root the % Remote Login Privilege
+## Second Attempt — Distinguish Connectivity from Authorization
 
-```sql
-MariaDB [mysql]> grant all privileges on *.* to 'root'@'%' identified by 'xxxxxxxx';   ## adding % allows remote login
-```
-
-The local test login had no problems:
+The lab briefly broadened remote root access. This increases exposure and cannot fix a connection timeout. Use a Keystone service account restricted by source and database. The original connection log follows.
 
 ```text
 [root@hequan ~]# mysql -h ip -p -ukeystone_admin
@@ -199,7 +207,7 @@ x.x.x.x_keystone.pp:                              [ DONE ]
 Testing if puppet apply is finished: x.x.x.x_cinder.pp    [ \ ]    ## stuck here
 ```
 
-## Solution 3: Uninstall and Reinstall the Database
+## Third Attempt — Observations After Reinstallation
 
 Uninstalled the database and tested again — and surprisingly it worked:
 
@@ -281,3 +289,9 @@ udp6       0      0 ::1:323                 :::*                                
 udp6       0      0 :::685                  :::*                                22134/rpcbind
 udp6       0      0 :::38397                :::*                                585/dhclient
 ```
+
+## References
+
+- [Keystone installation and database configuration](https://docs.openstack.org/keystone/latest/install/keystone-install-rdo.html)
+- [Packstack project and deployment limitations](https://github.com/redhat-openstack/packstack)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1833247)

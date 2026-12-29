@@ -1,5 +1,5 @@
 ---
-title: "OpenStack Mitaka Deployment Guide for CentOS 7.2 (Part 2)"
+title: "OpenStack Mitaka on CentOS 7.2, Part 2 — Nova, Neutron and Horizon"
 date: "2016-09-03 21:43:24"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1846001"
@@ -7,13 +7,37 @@ lang: "en"
 ---
 > **About this post**
 >
-> This is the second part of the CentOS 7.2 OpenStack Mitaka deployment series, covering the complete configuration of three components: the nova compute service (the control node runs api/conductor/scheduler/novncproxy and the compute node runs nova-compute, including VNC and hardware acceleration detection), the neutron networking service (a Self-Service network architecture based on Linux Bridge + VXLAN, covering control, network, and compute nodes), and the horizon dashboard (key local_settings settings).
+> Part two connects the controller, network and compute nodes using Nova, Neutron with Linux bridge and VXLAN, and the Horizon dashboard.
 
 > **Technical notes**
 >
-> This post is based on Mitaka: the nova consoleauth service has been removed in later releases; the standalone neutron CLI (agent-list/ext-list) has been merged into the `openstack` command; `auth_plugin` has been renamed to `auth_type`; the `rpc_backend` option has been superseded by `transport_url`; and horizon's `vnc_auto.html` has been replaced by `vnc_lite.html`. In the "configure the compute node to use networking" step in section 4.5, the hostname controller1 in `auth_url = http://controller1:35357` appears to be a typo (it should be controller) and has been corrected according to context.
+> This layout reflects Mitaka. Recheck the network backend, console proxy and service authentication options for the target release. Example credentials, wildcard grants and plaintext endpoints document a historical lab.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Horizon dashboard"]
+    B["Nova API"]
+    C["Neutron API"]
+    D["Compute node"]
+    E["Virtual port"]
+    F["Linux bridge"]
+    G["Guest VM"]
+    A --> B
+    A --> C
+    B --> D
+    C --> E
+    E --> F
+    D --> G
+    F --> G
+```
+
+## Practical notes
+
+If Horizon shows a running guest with no network access, locate its Neutron port by instance UUID. Compare the port's MAC and fixed IP with the guest console to distinguish port binding issues, guest address configuration failures and security group mismatches.
 
 ## 4.4 Compute Service Configuration (Nova)
 
@@ -629,3 +653,9 @@ Note: the value of `TIME_ZONE` is a placeholder copied from the official documen
 ```bash
 systemctl restart httpd.service memcached.service
 ```
+
+## References
+
+- [Neutron self-service networks with Linux bridge](https://docs.openstack.org/neutron/2024.2/admin/deploy-lb-selfservice.html)
+- [Nova scheduling and host selection](https://docs.openstack.org/nova/latest/admin/scheduling.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1846001)

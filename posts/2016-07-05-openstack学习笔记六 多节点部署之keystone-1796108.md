@@ -1,32 +1,43 @@
 ---
-title: "openstack学习笔记六 多节点部署之keystone"
+title: "OpenStack 学习笔记（六）：Keystone 身份、项目与角色"
 date: "2016-07-05 22:25:01"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1796108"
 ---
 > **内容介绍**
 >
-> 本文分两部分:先讲 Keystone 身份认证原理,用「住宾馆」类比 User、Credentials、
-> Token、Tenant、Service、Endpoint、Role 等概念,并在已部署节点 h1 上演练
-> endpoint/service/role/user/tenant 的增删改查命令;随后在 h4(192.168.1.204)节点上
-> 实操安装配置 Liberty 版 keystone:yum 安装、openstack-db 初始化数据库、
-> keystone.conf 配置 admin_token 与 MySQL 连接、用 SERVICE_TOKEN 创建服务和
-> endpoint、建立 admin 租户/角色/用户,最后关闭 token 改用 admin 账号登录。
+> 用酒店入住的类比区分用户、凭据、令牌和角色，再通过多节点实验说明 Keystone 的服务目录、端点和项目授权。
 
 > **技术备注**
 >
-> CentOS 7 已于 2024 年 6 月 30 日停止维护(EOL),建议迁移至 Rocky Linux 9 / AlmaLinux 9 或国产 openEuler。
-> 文中 `keystone` CLI 与 `openstack-db` 脚本来自 python-keystoneclient / openstack-utils,Queens 版起均已移除,
-> 新版统一使用 `openstack` CLI(如 `openstack endpoint list`);tenant 概念后续更名为 project,
-> Keystone v2.0 API 也已废弃,现行版本为 v3(仅 5000 端口)。
+> 本文的 tenant、v2.0 端点和临时管理令牌属于旧版流程。Identity v3 用域组织用户和项目，角色授权有明确的作用范围。
 
 ---
 
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["用户身份"]
+    B["项目与角色授权"]
+    C["Keystone"]
+    D["项目范围令牌"]
+    E["服务端点"]
+    F["访问策略判定"]
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## 实践要点
+
+在两个测试项目中为同一用户分配不同角色，分别获取各自项目范围内的访问结果。记录项目 ID、角色和允许的操作，避免把用户能登录误解为能访问所有项目，也不要把令牌写入排障记录。
+
 ## 1. Keystone 是什么
 
-**keystone** 对用户进行验证,每个组件必须得使用一个用户向 keystone 进行注册,只有成功了,这个组件才能正常工作。所以当我们在创建其他组件的时候,也包括 keystone 本身,都得为这个组件创建一个用户名和密码。
-
-keystone 也必须知道这些组件到底在什么地方,比如在哪台主机上。
+Keystone 验证身份，签发令牌并提供服务目录。用户访问资源时，目标服务还需根据角色和作用范围执行授权策略。
 
 ![手绘示意图:前台验证身份发放房卡,用户凭卡使用住宿、餐饮等服务](assets/1796108/01_wKioL1d7wsrRg91LAAJhGY7B4eM943.png)
 
@@ -215,7 +226,7 @@ MariaDB [(none)]> show databases;
 
 ```shell
 [root@h4 keystone]# openssl   rand -hex 10
-73fa731f6fa567630fdd
+EXAMPLE_BOOTSTRAP_TOKEN
 
 [root@h4 keystone]# pwd
 /etc/keystone
@@ -223,7 +234,7 @@ MariaDB [(none)]> show databases;
 ```
 
 ```ini
-admin_token = 73fa731f6fa567630fdd
+admin_token = EXAMPLE_BOOTSTRAP_TOKEN
 rabbit_host = localhost
 rabbit_port = 5672
 rabbit_hosts = $rabbit_host:$rabbit_port
@@ -251,7 +262,7 @@ openstack-keystone.service             disabled
 
 ```shell
 cat keystone_token               ##创建文件
-export   SERVICE_TOKEN=73fa731f6fa567630fdd
+export   SERVICE_TOKEN=EXAMPLE_BOOTSTRAP_TOKEN
 export   SERVICE_ENDPOINT=http://192.168.1.204:35357/v2.0
 export PS1='[\u@\h \W(keystone_token)]\$ '
 
@@ -374,12 +385,17 @@ export PS1='[\u@\h \W(keystone_admin)]\$ '
 +----------------------------------+-------+---------+-------+
 ```
 
-### 3.8 关闭 token 验证
+### 3.8 停用旧版临时管理令牌
 
 把 `keystone.conf` 里的 `admin_token` 一行注释掉:
 
 ```ini
-#admin_token = 73fa731f6fa567630fdd
+#admin_token = EXAMPLE_BOOTSTRAP_TOKEN
 ```
 
 至此安装完成。
+
+## 参考资料
+
+- [Keystone 用户、项目与角色](https://docs.openstack.org/keystone/latest/admin/identity-concepts.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1796108)

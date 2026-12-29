@@ -1,5 +1,5 @@
 ---
-title: "iview-admin 2.1  + django 2.1 （一） 登录认证+修改请求头 简单例子"
+title: "iView Admin 2.1 与 Django 2.1：登录认证和请求头配置"
 date: "2018-11-14 17:47:56"
 category: "frontend"
 source: "https://blog.51cto.com/hequan/2316979"
@@ -10,13 +10,32 @@ source: "https://blog.51cto.com/hequan/2316979"
 
 > **技术备注**
 >
-> iview-admin 2.1 基于 Vue 2 + iView（现名 View UI），该项目已停止维护，其精神续作为 vue-element-admin 与 vue-vben-admin 等 Vue 3 方案。文中 DRF Token 认证沿用至今，但 CORS_ORIGIN_ALLOW_ALL=True 存在安全风险，生产环境应使用 CORS_ALLOWED_ORIGINS 精确配置；另外文末用中间件关闭 CSRF 检查的做法仅适用于纯 Token 认证场景，启用 SessionAuthentication 时请勿照搬。
+> 示例保留 Django 2.1 时代的配置名，跨域策略只开放本地开发来源。合并中间件时请保留已有的 CSRF 防护。`GetInfo` 的返回数据是静态样本。
 
 ---
 
-### 登录认证+修改请求头
+## 架构与流程
 
-#### 前端
+```mermaid
+flowchart LR
+    A["登录参数"]
+    B["DRF 令牌接口"]
+    C["Axios 拦截器"]
+    D["认证检查"]
+    E["用户信息"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+分别用匿名请求和已登录的测试账号访问 `get_info`。匿名请求应被拒绝，登录后返回的身份应来自当前用户。文中的固定管理员资料仅供前端联调，不能作为实际授权依据。
+
+## 登录认证+修改请求头
+
+### 前端
 
 登录相关文件说明：
 
@@ -49,15 +68,15 @@ getInsideConfig (url) {
 options = Object.assign(this.getInsideConfig(options.url), options)   // 添加 options.url
 ```
 
-#### 后端
+### 后端
 
-##### 安装drf
+#### 安装drf
 
 ```shell
 pip install djangorestframework django-cors-headers
 ```
 
-##### settings.py
+#### settings.py
 
 ```python
 INSTALLED_APPS = [
@@ -94,20 +113,11 @@ REST_FRAMEWORK = {
     'DEFAULT_FILTER_BACKENDS': ('django_filters.rest_framework.DjangoFilterBackend',)
 }
 
-CORS_ALLOW_CREDENTIALS = True
-CORS_ORIGIN_ALLOW_ALL = True
-CORS_ORIGIN_WHITELIST = (
-    '*',
-)
-
-class DisableCSRFCheck(object):
-    def process_request(self, request):
-        setattr(request, '_dont_enforce_csrf_checks', True)
-
-MIDDLEWARE_CLASSES = 'DisableCSRFCheck'
+CORS_ORIGIN_ALLOW_ALL = False
+CORS_ORIGIN_WHITELIST = ('localhost:8080',)
 ```
 
-##### urls.py
+#### urls.py
 
 ```python
 from rest_framework.authtoken import views
@@ -117,7 +127,7 @@ path('api-token-auth', views.obtain_auth_token),
 path('get_info',GetInfo.as_view()),
 ```
 
-##### views.py
+#### views.py
 
 ```python
 from rest_framework import permissions
@@ -137,3 +147,8 @@ class GetInfo(APIView):
         }
         return Response(admin)
 ```
+
+## 参考资料
+
+- [Django REST framework 令牌认证](https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication)
+- [51CTO 原文](https://blog.51cto.com/hequan/2316979)

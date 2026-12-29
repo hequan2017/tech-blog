@@ -1,18 +1,43 @@
 ---
-title: "openstack学习笔记十 neutron"
+title: "OpenStack 学习笔记（十）：Neutron、Open vSwitch 与 VXLAN"
 date: "2016-08-01 03:21:45"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1832696"
 ---
 > **内容介绍**
 >
-> 本篇是 OpenStack 多节点部署系列的网络部分。先讲解 neutron 的前世今生（quantum→nova-network 的演进）、br-ex/br-int/br-tun 网桥在内外网中的连接关系，以及 VLAN/GRE/VXLAN 三种租户隔离技术；随后实操：在控制节点 h1 上注册 neutron 服务、安装 neutron+ml2 并给出 neutron.conf 与 ml2_conf.ini 全文；最后在网络节点 h2 上安装 openvswitch agent，配置 dhcp/l3/metadata 三个 agent 与 ifcfg-br-ex/ifcfg-eth1 网桥配置，并用 neutron agent-list 验证各 agent 上线。
+> 沿跨主机流量路径理解 br-int、br-tun 和 VXLAN 的关系，再检查控制节点的 ML2 配置与网络节点的 OVS、DHCP、路由和元数据代理。
 
 > **技术备注**
 >
-> 本文基于 Liberty 时代组件：neutron 独立 CLI 已废弃并入 `openstack` 命令（agent-list 现为 `openstack network agent list`）；keystone v2.0 认证与 `admin_tenant_name` 写法已移除，改用 v3 的 project/domain 体系；`[oslo_messaging_rabbit]` 的 rabbit_host 等写法已被 `transport_url` 取代。新版 neutron 默认后端已从 OVS 转向 OVN，CentOS 7 的 ifcfg 网桥写法也已随 network-scripts 退场。
+> 示例使用传统 ML2 与 OVS 代理部署，网桥和代理名称取决于后端。采用 OVN 的环境应按其逻辑网络结构排查。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["源实例"]
+    B["本机 br-int"]
+    C["本机 br-tun"]
+    D["VXLAN 隧道"]
+    E["对端 br-tun"]
+    F["对端 br-int"]
+    G["目标实例"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
+
+## 实践要点
+
+先在同一计算节点上验证两个同网段测试实例，再把其中一个放到另一节点重复测试。只有跨节点路径失败时，重点核对隧道端点、网络标识和封装后的有效 MTU，保留同节点结果作对照。
+
+## 图示与说明
 
 ![手绘 neutron 网络架构图,标注 br-ex、br-int 网桥与各节点](assets/1832696/01_wKioL1eeT0fxFYT-AAHb7WtHzMg434.png)
 
@@ -26,7 +51,7 @@ source: "https://blog.51cto.com/hequan/1832696"
 
 网络节点为虚拟机提供 DHCP、路由功能。
 
-历史演进：quantum ---> nova-network 早期版本，使用 linux 桥接 -- flatDHCP。
+Quantum 是 Neutron 的旧称。早期 Nova 自带的 nova-network 是另一套网络实现。
 
 各节点网桥连接关系：
 
@@ -378,3 +403,8 @@ tunnel_types = vxlan
 | 8c5cd9c4-3ded-4eb5-91a2-fa420a3501a5 | L3 agent           | h2.hequan.lol | :-)   | True           | neutron-l3-agent          |
 +--------------------------------------+--------------------+---------------+-------+----------------+---------------------------+
 ```
+
+## 参考资料
+
+- [Open vSwitch 与 Neutron 自服务网络](https://docs.openstack.org/neutron/latest/admin/deploy-ovs-selfservice.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1832696)

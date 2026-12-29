@@ -1,18 +1,39 @@
 ---
-title: "openstack部署实战第2版之Open vSwitch"
+title: "Open vSwitch 2.5 实验：网桥、物理端口与 VXLAN"
 date: "2016-07-25 21:59:47"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1829871"
 ---
 > **内容介绍**
 >
-> 本文是《OpenStack 部署实战第 2 版》的实验手册节选，环境为阿里云 CentOS 7.2。内容分三部分：一是从源码构建 Open vSwitch 2.5.0——以普通用户 ovswitch 下载源码、用 sed 去掉 spec 里的 kmod 依赖后 rpmbuild 打 RPM 包再安装启动；二是网桥实操——停掉 NetworkManager，创建 br0 网桥并把 eth1 加为端口，再改写 ifcfg-eth1（OVSPort）与 ifcfg-br0（OVSBridge）把 IP 迁移到网桥上，重启网络后外网仍通；三是预告 VXLAN 实验，演示给 br0 添加一个 type=vxlan、remote_ip 指向对端的隧道端口。
+> 在 CentOS 7.2 上构建 Open vSwitch 2.5，将 eth1 接入 br0，比较地址迁移前后的网络状态，最后记录一条待测试的 VXLAN 配置。
 
 > **技术备注**
 >
-> Open vSwitch 2.5.0 早已过时（2026 年主流为 3.x LTS），新版 CentOS/Rocky 可直接 `dnf install openvswitch`，无需源码打 RPM；chkconfig 与 ifcfg 脚本体系也已被 systemd、NetworkManager keyfile 取代，配置 OVS 网桥可用 `nmcli connection add type ovs-bridge` 系列命令。VXLAN 隧道的写法至今通用，但生产环境多由 Neutron/OVN 自动管理，不必手工 ovs-vsctl。
+> 源码包、RPM 构建参数和 ifcfg 文件均来自旧版实验。停用网络管理或移动管理地址可能导致失联，切勿在仅有远程连接的机器上复现。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["主机 IP"]
+    B["br0 内部端口"]
+    C["OVS 网桥"]
+    D["eth1 物理端口"]
+    E["VXLAN 端口"]
+    F["远端隧道端点"]
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    E --> F
+```
+
+## 实践要点
+
+把 `eth1` 加入 `br0` 前，记录主机 IP、默认路由及管理流量出口。通过带外控制台检查迁移结果，主机地址应由网桥内部接口承载，物理端口不应同时保留该地址。
 
 ## 1. 源码构建安装 Open vSwitch 2.5.0
 
@@ -129,3 +150,8 @@ VXLAN（Virtual Extensible LAN）顾名思义是 VLAN 的扩展版本，主要�
                 options: {remote_ip="192.168.10.12"}
     ovs_version: "2.5.0"
 ```
+
+## 参考资料
+
+- [Open vSwitch 常见网桥配置问题](https://docs.openvswitch.org/en/latest/faq/issues/)
+- [51CTO 原文](https://blog.51cto.com/hequan/1829871)

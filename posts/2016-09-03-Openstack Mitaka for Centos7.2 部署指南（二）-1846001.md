@@ -1,18 +1,42 @@
 ---
-title: "Openstack Mitaka for  Centos7.2 部署指南（二）"
+title: "CentOS 7.2 部署 OpenStack Mitaka（二）：Nova、Neutron 与 Horizon"
 date: "2016-09-03 21:43:24"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1846001"
 ---
 > **内容介绍**
 >
-> 本篇是 CentOS 7.2 部署 OpenStack Mitaka 系列的第二部分，包含三个组件的完整配置：nova 计算服务（控制节点装 api/conductor/scheduler/novncproxy，计算节点装 nova-compute，含 VNC 与硬件加速检测）、neutron 网络服务（采用 Linux Bridge + VXLAN 的 Self-Service 网络架构，覆盖控制/网络/计算三类节点）以及 horizon 仪表盘（local_settings 关键配置）。
+> 系列第二篇把控制节点、网络节点和计算节点串联起来，配置 Nova、Neutron 的 Linux 网桥与 VXLAN 网络，以及 Horizon 仪表盘。
 
 > **技术备注**
 >
-> 本文基于 Mitaka：nova consoleauth 服务已在新版本中移除；neutron 独立 CLI（agent-list/ext-list）已并入 `openstack` 命令；`auth_plugin` 已更名为 `auth_type`；`rpc_backend` 写法已被 `transport_url` 取代；horizon 的 `vnc_auto.html` 已改为 `vnc_lite.html`。文中 4.5 节"配置计算节点使用网络"里 `auth_url = http://controller1:35357` 的主机名 controller1 疑为笔误（应为 controller），按上下文已修正。
+> 本文展示 Mitaka 时代的服务布局。迁移时按目标版本重新核对网络后端、控制台代理和服务认证参数。示例账号、通配授权与明文端点仅用于说明历史环境。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Horizon 控制台"]
+    B["Nova API"]
+    C["Neutron API"]
+    D["计算节点"]
+    E["虚拟端口"]
+    F["Linux 网桥"]
+    G["虚拟机"]
+    A --> B
+    A --> C
+    B --> D
+    C --> E
+    E --> F
+    D --> G
+    F --> G
+```
+
+## 实践要点
+
+如果 Horizon 显示实例已启动，但测试网络不通，先按实例 UUID 找到 Neutron 端口。对照端口记录的 MAC、固定 IP 和虚拟机控制台里的实际配置，区分端口绑定问题、客户机取址失败和安全组规则不匹配。
 
 ## 4.4 计算服务配置（Compute Service Nova）
 
@@ -628,3 +652,9 @@ TIME_ZONE = "TIME_ZONE"
 ```bash
 systemctl restart httpd.service memcached.service
 ```
+
+## 参考资料
+
+- [Neutron Linux 网桥自服务网络示例](https://docs.openstack.org/neutron/2024.2/admin/deploy-lb-selfservice.html)
+- [Nova 调度策略与主机选择](https://docs.openstack.org/nova/latest/admin/scheduling.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1846001)

@@ -1,5 +1,5 @@
 ---
-title: "Fixing select2 Not Working Properly in a Bootstrap Modal"
+title: "Fixing Select2 Focus and Stacking in Bootstrap Modals"
 date: "2018-11-28 15:57:30"
 category: "frontend"
 source: "https://blog.51cto.com/hequan/2323225"
@@ -15,9 +15,29 @@ lang: "en"
 
 ---
 
-### select2 not working properly in a Bootstrap modal
+## Architecture and flow
 
-#### Set the CSS
+```mermaid
+flowchart LR
+    A["Modal"]
+    B["Select2 field"]
+    C["Dropdown parent"]
+    D["Focus management"]
+    E["Search input"]
+    A --> B
+    B --> C
+    A --> D
+    C --> E
+    D --> E
+```
+
+## Practical notes
+
+Open the modal, tab into the Select2 search box, type a query and select an option. If the dropdown is visible but typing fails, inspect focus and the dropdown’s parent. Check stacking separately when the menu is obscured.
+
+## select2 not working properly in a Bootstrap modal
+
+### Set the CSS
 
 ```css
 .select2-drop {
@@ -48,7 +68,7 @@ lang: "en"
         }
 ```
 
-#### Set the dropdown
+### Set the dropdown
 
 Specify dropdownParent when initializing select2:
 
@@ -57,3 +77,8 @@ $(selector).select2({
     dropdownParent: $("#Modal")
 });
 ```
+
+## References
+
+- [Select2 focus in Bootstrap modals](https://select2.org/troubleshooting/common-problems)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2323225)

@@ -1,27 +1,39 @@
 ---
-title: "iview-admin 1.3 + django 2.0 (二)  用户登录"
+title: "iView Admin 1.3 与 Django 2.0（二）：登录与资产接口认证"
 date: "2018-06-11 14:51:33"
 category: "vue"
 source: "https://blog.51cto.com/hequan/2128052"
 ---
 > **内容介绍**
 >
-> 本文是 iview-admin 1.3 + Django 2.0 前后端分离系列第二篇，实现用户登录鉴权：
-> 前端在 main.js 给 axios 注册请求拦截器，自动在请求头带上 localStorage 中保存的
-> Token；登录页 logo.vue 校验表单后提交到 DRF 的 /api-token-auth 接口换取 Token，
-> 写入 Cookie 与 localStorage 并跳转首页。后端 settings 启用
-> rest_framework.authtoken、默认权限改为 IsAuthenticated 并细化 CORS 配置，
-> api.py 增加 CSRF 豁免中间件与分页，资产接口从此必须携带 Token 访问。
+> iView Admin 1.3 前端通过 Django REST framework 登录接口取得令牌，由 Axios 拦截器附加到资产请求。后端校验身份并返回分页数据。
 
 > **技术备注**
 >
-> Django 2.0 已于 2019 年 8 月停止支持；DRF 的 obtain_auth_token 认证方式至今仍
-> 可用，更复杂的需求可换 djangorestframework-simplejwt；
-> iView 已更名为 View UI，本例基于 vue2 版 iview-admin 1.3；
-> 原文部分内容被编辑器吃掉：已补全 logo.vue 的 <template> 标签和 setAvator 头像
-> 的 ss1.bdstatic.com 域名；登录表单的 Form 模板原文已佚失，现仅保留错误提示与脚本逻辑。
+> 示例保留早期项目的存储方式和配置名，省略了遗失的登录表单模板。生产系统应避免多处持久化相同令牌，保留会话请求的 CSRF 防护，分页参数区分页码与每页条数。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["登录表单"]
+    B["DRF 令牌"]
+    C["请求拦截器"]
+    D["认证检查"]
+    E["资产列表"]
+    F["拒绝访问"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## 实践要点
+
+登录后先请求一次资产列表，退出后在同一浏览器再次请求。检查 Cookie、本地存储和请求头中的身份信息是否同步清理，资产接口也应拒绝没有有效凭据的访问。
 
 ## 1. 前端 iview-admin
 
@@ -81,7 +93,7 @@ export default {
         handleSubmit: function () {
             this.$refs.loginForm.validate((valid) => {
                 if (valid) {
-                    this.$ajax.post('http://127.0.0.1:8000/api-token-auth', this.form, {emulateJSON: true})
+                    this.$ajax.post('http://127.0.0.1:8000/api-token-auth', this.form)
                         .then((res) => {
                             console.log(res);
                             if (res.statusText !== 'OK') {
@@ -159,27 +171,22 @@ from .serializers import AssetSerializer
 
 from rest_framework import permissions
 from rest_framework import generics
-from django.views.decorators.csrf import csrf_exempt
 from rest_framework.pagination import PageNumberPagination
-from django.utils.deprecation import MiddlewareMixin
+from .models import AssetLoginUser
 
 class StandardResultsSetPagination(PageNumberPagination):
         page_size = 2
-        page_size_query_param = 'page'
+        page_size_query_param = 'page_size'
         max_page_size = 1000
 
-class DisableCSRFCheck(MiddlewareMixin):
-    def process_request(self, request):
-        setattr(request, '_dont_enforce_csrf_checks', True)
-
-class AssetList(generics.ListCreateAPIView,DisableCSRFCheck):
+class AssetList(generics.ListCreateAPIView):
 
     queryset = AssetLoginUser.objects.all()
     serializer_class = AssetSerializer
     permission_classes = (permissions.IsAuthenticated,)
     pagination_class = StandardResultsSetPagination
 
-class AssetDetail(generics.RetrieveUpdateDestroyAPIView,DisableCSRFCheck):
+class AssetDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = AssetLoginUser.objects.all()
     serializer_class = AssetSerializer
     permission_classes = (permissions.IsAuthenticated,)
@@ -188,3 +195,8 @@ class AssetDetail(generics.RetrieveUpdateDestroyAPIView,DisableCSRFCheck):
 
 注意：api.py 里的 `AssetLoginUser` 来自上一篇的 asset 应用，别忘了
 `from .models import AssetLoginUser`。
+
+## 参考资料
+
+- [Django REST framework 令牌认证](https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication)
+- [51CTO 原文](https://blog.51cto.com/hequan/2128052)

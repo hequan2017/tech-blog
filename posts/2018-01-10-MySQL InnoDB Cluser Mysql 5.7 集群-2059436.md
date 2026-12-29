@@ -1,5 +1,5 @@
 ---
-title: "MySQL InnoDB Cluser  |  Mysql 5.7 集群"
+title: "MySQL 5.7 InnoDB Cluster 三节点部署与故障切换"
 date: "2018-01-10 15:29:25"
 category: "lnmp"
 source: "https://blog.51cto.com/hequan/2059436"
@@ -10,9 +10,30 @@ source: "https://blog.51cto.com/hequan/2059436"
 
 > **技术备注**
 >
-> MySQL 5.7 已于 2023 年 10 月 EOL，建议升级到 MySQL 8.0 LTS。InnoDB Cluster 在 8.0 中 mysql-shell 版本需与服务器版本匹配（8.0 集群不能再用 1.x 的 shell），且默认身份认证改为 caching_sha2_password，旧客户端要改 `default_authentication_plugin`。文中密码 `123456` 仅为演示，生产严禁使用。
+> 本例基于过期的 MySQL 5.7 工具链。升级时需核对 Server、Shell 和 Router 的兼容范围。单节点掉线、失去多数派和所有节点停机的处理流程不同，恢复前应先隔离可能仍在写入的成员，核对各成员的事务进度与备份。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["应用连接"]
+    B["MySQL Router"]
+    C["读写端口 6446"]
+    D["只读端口 6447"]
+    E["主成员"]
+    F["辅助成员"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> F
+```
+
+## 实践要点
+
+分别通过 6446 和 6447 建立测试连接，记录实际连接到的成员和读写状态。切换主节点后重新建立连接，验证写请求指向新主节点。对切换期间断开的事务先核实提交状态，避免盲目重试造成重复写入。
 
 > - 目前 本集群 应用在自己的 django demo 环境上，暂时稳定运行。
 > - 欢迎加群      620176501                        讨论 Mysql 集群的应用。
@@ -316,3 +337,8 @@ mysql-js> cluster.rejoinInstance('root@db3:3306')
 	* UNKNOWN – 不是online或recovering状态，尝试连接其他实例查看状态。
 	* UNAVAILABLE – 组内节点全是offline状态，但实例在运行，可能实例刚重启还没加入Cluster。
 ```
+
+## 参考资料
+
+- [MySQL InnoDB Cluster 指南](https://dev.mysql.com/doc/mysql-shell/8.4/en/mysql-innodb-cluster.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/2059436)

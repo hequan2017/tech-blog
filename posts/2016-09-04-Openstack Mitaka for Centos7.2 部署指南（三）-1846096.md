@@ -1,31 +1,41 @@
 ---
-title: "Openstack Mitaka for  Centos7.2 部署指南（三）"
+title: "CentOS 7.2 部署 OpenStack Mitaka（三）：Cinder 与 Swift"
 date: "2016-09-04 14:20:27"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1846096"
 ---
 > **内容介绍**
 >
-> 本篇是 CentOS 7.2 部署 OpenStack Mitaka 的第三部分：4.7 块存储服务 Cinder——
-> 控制节点建库、注册 volume/volumev2 双服务与 endpoint、修改 cinder.conf 并让
-> nova 调用块存储；存储节点安装 LVM、pvcreate/vgcreate 建立 cinder-volumes 卷组、
-> 配置 lvm.conf 过滤器，以 LVM+iSCSI（tgtadm）作后端启动 cinder-volume 并验证。
-> 4.9 对象存储服务 Swift——控制节点配置 proxy-server（pipeline 换用
-> authtoken/keystoneauth）；存储节点用 XFS 格式化磁盘挂到 /srv/node、配置 rsync
-> 与 account/container/object 三个 server；控制节点用 swift-ring-builder 创建并
-> rebalance 三个环，分发 ring.gz 与 swift.conf 后启动全套服务，swift stat 验证。
-> 文末注明实验到此、博客后期再修订。
+> 系列第三篇分别配置 Cinder 和 Swift，跟踪 LVM 卷的创建过程，以及 Swift 代理如何通过环定位存储设备。
 
 > **技术备注**
 >
-> OpenStack Mitaka 与 CentOS 7 均已停止维护。Cinder 的 v1 `volume` API 与
-> `cinder service-list` 等 CLI 已废弃，现用 volumev3 与 `openstack volume service
-> list`；文中 `git.openstack.org/cgit` 配置文件下载源已随 OpenStack 基础设施
-> 退役而失效，可改用 opendev.org 对应路径获取同版本 sample。Swift 的
-> swift-ring-builder 建环流程至今仍是标准做法；生产环境对象存储如今更常用
-> Ceph RGW（S3 兼容）替代独立 Swift 集群。
+> Mitaka 和 CentOS 7 均已停止维护。保留旧版 API 和服务名便于对照，磁盘初始化与格式化只可在确认无数据的独立测试盘上演练。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["存储请求"]
+    B["Cinder API"]
+    C["Swift 代理"]
+    D["卷调度器"]
+    E["对象环"]
+    F["存储节点 LVM"]
+    G["对象设备"]
+    A --> B
+    A --> C
+    B --> D
+    C --> E
+    D --> F
+    E --> G
+```
+
+## 实践要点
+
+在隔离项目中分别验证两种存储。给测试实例挂载一块空白卷，核对卷 ID 和客户机新增的设备。再向私有 Swift 容器上传一份无敏感信息的样本，下载后比对摘要，确认对象读写链路完整。
 
 ## 1. 块存储服务配置（原文 4.7，Block Storage Service — Cinder）
 
@@ -578,3 +588,9 @@ swift stat
 ---
 
 > 原文结语：实验到此，后期再修订此博客（原文「实验到次」为笔误）。
+
+## 参考资料
+
+- [Cinder 块存储安装指南](https://docs.openstack.org/cinder/latest/install/)
+- [Swift 环、分区与故障域](https://docs.openstack.org/swift/latest/overview_ring.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1846096)

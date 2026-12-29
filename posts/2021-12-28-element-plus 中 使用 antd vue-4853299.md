@@ -1,5 +1,5 @@
 ---
-title: "element-plus 中  使用 antd vue"
+title: "在 Vue 3 中同时使用 Element Plus 和 Ant Design Vue"
 date: "2021-12-28 17:54:12"
 category: "vue"
 source: "https://blog.51cto.com/hequan/4853299"
@@ -10,9 +10,29 @@ source: "https://blog.51cto.com/hequan/4853299"
 
 > **技术备注**
 >
-> 示例基于 Vue 3 + ant-design-vue 2.x（样式文件为 `ant-design-vue/dist/antd.css`）。ant-design-vue 3.x 起样式改为 `dist/antd.css` 迁移后的 `dist/reset.css`（4.x 更是转向 cssinjs、无需手动引入全量样式），升级时注意调整引入路径。两套组件库混用会显著增大打包体积，且主题风格不统一，仅建议过渡期使用，长期最好收敛到其中一套。
+> 下方示例使用早期 Ant Design Vue 的全量样式入口。迁移时请核对已安装包提供的入口，并检查样式重置是否影响另一套组件。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Vue 应用"]
+    B["Element Plus"]
+    C["Ant Design Vue"]
+    D["根组件"]
+    E["页面挂载"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+在同一页各放一个按钮和一个弹窗，依次检查样式加载顺序、键盘焦点与浮层遮挡。再比较引入第二个组件库前后的构建体积，决定是否只保留实际用到的组件。
 
 #### main.js
 
@@ -57,3 +77,8 @@ import 'ant-design-vue/dist/antd.css';
 
    .use(Antd)
 ```
+
+## 参考资料
+
+- [Vue 插件注册](https://vuejs.org/guide/reusability/plugins.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/4853299)

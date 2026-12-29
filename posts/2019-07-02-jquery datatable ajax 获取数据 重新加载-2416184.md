@@ -1,26 +1,39 @@
 ---
-title: "jquery  datatable ajax 获取数据/重新加载"
+title: "jQuery DataTables 通过 Ajax 加载和刷新表格"
 date: "2019-07-02 14:20:24"
 category: "frontend"
 source: "https://blog.51cto.com/hequan/2416184"
 ---
 > **内容介绍**
 >
-> 本文记录 jQuery DataTables 表格的 Ajax 动态加载与重新初始化:先给出
-> Bootstrap 风格的 table 骨架和后端返回的 JSON 数据格式(键 "1"~"5"
-> 对应五列),再用 $.getJSON 取数,先 fnClearTable() / fnDestroy() 清掉
-> 并销毁旧表,然后以返回数据重新初始化 DataTable;同时附上中文化的
-> oLanguage 配置与 copy/csv/excel 导出按钮。
+> 本文记录 jQuery DataTables 表格的 Ajax 动态加载与重新初始化:先给出 Bootstrap 风格的 table 骨架和后端返回的 JSON 数据格式(键 "1"~"5"对应五列),再用 $.getJSON 取数,先 fnClearTable() / fnDestroy() 清掉并销毁旧表,然后以返回数据重新初始化 DataTable;同时附上中文化的 oLanguage 配置与 copy/csv/excel 导出按钮。
 
 > **技术备注**
 >
-> 两处笔误已修正:oLanguage 键名 "sInfoEmtpy" 应为 sInfoEmpty;JSON
-> 示例第一行末尾多余的逗号已去掉。fnClearTable/fnDestroy 是 DataTables
-> 1.9 旧版 API,1.10+ 推荐改用 `table.ajax.reload()` 或
-> `table.clear().rows.add(data).draw()`。代码中 `{#"order": [[0, 'desc']],#}`
-> 是 Django 模板的注释语法,作用是注释掉默认排序配置。
+> 两处笔误已修正:oLanguage 键名 "sInfoEmtpy" 应为 sInfoEmpty;JSON 示例第一行末尾多余的逗号已去掉。fnClearTable/fnDestroy 是 DataTables 1.9 旧版 API,1.10+ 推荐改用 `table.ajax.reload()` 或 `table.clear().rows.add(data).draw()`。代码中 `{#"order": [[0, 'desc']],#}` 是 Django 模板的注释语法,作用是注释掉默认排序配置。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["筛选条件"]
+    B["Ajax 响应"]
+    C["行数据"]
+    D["列映射"]
+    E["表格绘制"]
+    F["导出"]
+    A --> B
+    B --> C
+    C --> E
+    D --> E
+    E --> F
+```
+
+## 实践要点
+
+第一次加载两行数据，再用只含一行的响应刷新表格。表体应只剩新行，分页计数和导出结果也应同步变化。列结构不变时，保留同一个表格实例即可。
 
 ## 1. 表格 HTML
 
@@ -96,3 +109,8 @@ $.getJSON(url, function (data, textStatus) {
     });
 });
 ```
+
+## 参考资料
+
+- [DataTables Ajax 数据重载](https://datatables.net/reference/api/ajax.reload())
+- [51CTO 原文](https://blog.51cto.com/hequan/2416184)

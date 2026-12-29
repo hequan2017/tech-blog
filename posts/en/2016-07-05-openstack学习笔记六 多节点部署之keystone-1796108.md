@@ -1,5 +1,5 @@
 ---
-title: "OpenStack Study Notes 6: Keystone for Multi-Node Deployment"
+title: "OpenStack Notes 6 — Keystone Identities, Projects and Roles"
 date: "2016-07-05 22:25:01"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1796108"
@@ -7,33 +7,38 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post has two parts: it first explains how Keystone authentication works, using a
-> "staying at a hotel" analogy for concepts such as User, Credentials, Token, Tenant,
-> Service, Endpoint, and Role, and walks through the CRUD commands for
-> endpoint/service/role/user/tenant on the already-deployed node h1; it then installs and
-> configures the Liberty release of keystone hands-on on node h4 (192.168.1.204):
-> yum install, database initialization with openstack-db, configuring admin_token and the
-> MySQL connection in keystone.conf, creating the service and endpoint with SERVICE_TOKEN,
-> setting up the admin tenant/role/user, and finally disabling token login in favor of
-> logging in with the admin account.
+> A hotel check-in analogy introduces users, credentials, tokens and roles. The lab then connects those ideas to Keystone's catalog, endpoints and project grants.
 
 > **Technical notes**
 >
-> CentOS 7 reached end of life (EOL) on June 30, 2024; consider migrating to Rocky Linux 9
-> / AlmaLinux 9 or the domestically developed openEuler.
-> The `keystone` CLI and the `openstack-db` script in this post come from
-> python-keystoneclient / openstack-utils and were both removed starting with the Queens
-> release; newer releases standardize on the `openstack` CLI (e.g. `openstack endpoint list`).
-> The tenant concept was later renamed to project, the Keystone v2.0 API has been
-> deprecated, and the current version is v3 (port 5000 only).
+> The tenant terminology, v2.0 endpoints and temporary bootstrap token belong to a legacy workflow. Identity v3 organizes users and projects in domains and associates role grants with a scope.
 
 ---
 
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["User identity"]
+    B["Project roles"]
+    C["Keystone"]
+    D["Project-scoped token"]
+    E["Service endpoint"]
+    F["Policy decision"]
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## Practical notes
+
+Give a test user different roles in two projects and compare the actions available under each project scope. Record project IDs, roles and allowed actions without retaining tokens. Successful authentication alone does not grant access to every project.
+
 ## 1. What Is Keystone
 
-**keystone** authenticates users. Every component must register with keystone using a user account, and only after that succeeds can the component work properly. So whenever we create any other component — keystone itself included — we have to create a username and password for that component.
-
-keystone must also know where these components actually reside, for example on which host.
+Keystone authenticates identities, issues tokens and provides a service catalog. Each target service evaluates access based on roles, scope and its own policy.
 
 ![Hand-drawn diagram: the front desk verifies identity and issues a key card, and the guest uses the card for lodging, dining, and other services](../assets/1796108/01_wKioL1d7wsrRg91LAAJhGY7B4eM943.png)
 
@@ -222,7 +227,7 @@ Generate a token and check the current directory:
 
 ```shell
 [root@h4 keystone]# openssl   rand -hex 10
-73fa731f6fa567630fdd
+EXAMPLE_BOOTSTRAP_TOKEN
 
 [root@h4 keystone]# pwd
 /etc/keystone
@@ -230,7 +235,7 @@ Generate a token and check the current directory:
 ```
 
 ```ini
-admin_token = 73fa731f6fa567630fdd
+admin_token = EXAMPLE_BOOTSTRAP_TOKEN
 rabbit_host = localhost
 rabbit_port = 5672
 rabbit_hosts = $rabbit_host:$rabbit_port
@@ -258,7 +263,7 @@ There are no users yet, only the token. Create the `keystone_token` file:
 
 ```shell
 cat keystone_token               ## create the file
-export   SERVICE_TOKEN=73fa731f6fa567630fdd
+export   SERVICE_TOKEN=EXAMPLE_BOOTSTRAP_TOKEN
 export   SERVICE_ENDPOINT=http://192.168.1.204:35357/v2.0
 export PS1='[\u@\h \W(keystone_token)]\$ '
 
@@ -381,12 +386,17 @@ export PS1='[\u@\h \W(keystone_admin)]\$ '
 +----------------------------------+-------+---------+-------+
 ```
 
-### 3.8 Disable Token Authentication
+### 3.8 Retire the Temporary Bootstrap Token
 
 Comment out the `admin_token` line in `keystone.conf`:
 
 ```ini
-#admin_token = 73fa731f6fa567630fdd
+#admin_token = EXAMPLE_BOOTSTRAP_TOKEN
 ```
 
 With that, the installation is complete.
+
+## References
+
+- [Keystone users, projects and roles](https://docs.openstack.org/keystone/latest/admin/identity-concepts.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1796108)

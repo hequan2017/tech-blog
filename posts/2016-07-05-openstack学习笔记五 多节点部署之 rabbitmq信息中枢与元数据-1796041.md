@@ -1,28 +1,44 @@
 ---
-title: "openstack学习笔记五 多节点部署之 rabbitmq信息中枢与元数据"
+title: "OpenStack 学习笔记（五）：RabbitMQ 与实例元数据"
 date: "2016-07-05 18:01:09"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1796041"
 ---
 > **内容介绍**
 >
-> 本文是多节点 OpenStack 部署笔记的两部分：第一部分介绍消息中枢 RabbitMQ——
-> OpenStack 各组件间通过 AMQP 高级消息队列通信（也可选 qpid），在 h3
-> （192.168.1.203）上配置本地 yum 源安装 rabbitmq-server，启动后确认 5672 端口
-> 监听，并启用 rabbitmq_management 插件通过 15672 端口的 Web 界面管理；第二部分
-> 讲元数据（metadata），包括检查控制节点 OVS 网桥与 ip_forward 转发，在计算节点
-> nova.conf 中配置 metadata_host 指向控制节点，最后在云主机内通过
-> `curl http://169.254.169.254/` 查看实例元数据。
+> 本篇分别演示 RabbitMQ 如何传递服务消息，以及虚拟机如何经网络代理读取 Nova 提供的实例元数据。
 
 > **技术备注**
 >
-> RabbitMQ 作为 OpenStack 默认消息队列至今未变，但新版配置项已从 `rabbit_host` 等旧写法统一为 `[oslo_messaging_rabbit]` 下的 `transport_url = rabbit://user:pass@host:5672/`；guest/guest 默认账号仅限 localhost 登录，生产环境必须新建专用账号。元数据服务 169.254.169.254 的机制沿用至今（AWS 也相同），现版本还推荐使用 config-drive 或 IMDSv2 风格的安全增强。
+> Nova 的 RPC 连接通常在 `[DEFAULT]` 的 `transport_url` 中配置。RabbitMQ 默认限制 guest 从本机登录，服务间通信应使用独立账号。排障记录中避免保存凭据和实例用户数据。
 
 ---
 
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["OpenStack 服务"]
+    B["RabbitMQ"]
+    C["消息消费者"]
+    D["实例请求"]
+    E["Neutron 元数据代理"]
+    F["Nova 元数据服务"]
+    G["虚拟机初始化"]
+    A --> B
+    B --> C
+    D --> E
+    E --> F
+    F --> G
+```
+
+## 实践要点
+
+把两个问题分开验证。若新建实例请求持续排队，检查消息消费者与积压情况。若实例已运行但初始化信息缺失，沿客户机、Neutron 元数据代理和 Nova 元数据服务核对请求日志。
+
 ## 1. RabbitMQ 信息中枢
 
-所有组件通信的时候使用 AMQP 高级消息队列协议，可选实现有 qpid 和 RabbitMQ（OpenStack 默认用 RabbitMQ）。
+本例使用 RabbitMQ 传递异步消息。部分组件还会通过 HTTP API 直接通信。
 
 - RabbitMQ 端口：5672
 - SSL 加密端口：5671
@@ -107,7 +123,7 @@ Plugin configuration has changed. Restart RabbitMQ for changes to take effect.
 tcp        0      0 0.0.0.0:15672   0.0.0.0:*               LISTEN      1976/beam.smp
 ```
 
-浏览器访问 `http://192.168.1.203:15672/`，用户名 guest，密码 guest：
+以下为历史管理界面截图。管理端只应对受信网络开放，使用受限的专用账号登录。
 
 ![RabbitMQ Web 管理界面登录页](assets/1796041/01_wKioL1d7hRPh4w6AAAAShd6x7Zw822.png)
 
@@ -187,3 +203,9 @@ local-ipv4
 public-ipv4
 security-groups    # 安全组
 ```
+
+## 参考资料
+
+- [Nova 实例元数据服务](https://docs.openstack.org/nova/latest/admin/metadata-service.html)
+- [RabbitMQ 身份认证与访问控制](https://www.rabbitmq.com/docs/access-control)
+- [51CTO 原文](https://blog.51cto.com/hequan/1796041)

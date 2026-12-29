@@ -1,5 +1,5 @@
 ---
-title: "解决 select2在bootstrap modal中不能正常使用问题"
+title: "修复 Bootstrap 弹窗中 Select2 搜索框的焦点与遮挡问题"
 date: "2018-11-28 15:57:30"
 category: "frontend"
 source: "https://blog.51cto.com/hequan/2323225"
@@ -14,9 +14,29 @@ source: "https://blog.51cto.com/hequan/2323225"
 
 ---
 
-### select2在bootstrap modal中不能正常使用问题
+## 架构与流程
 
-#### 设置CSS
+```mermaid
+flowchart LR
+    A["模态框"]
+    B["Select2 控件"]
+    C["下拉容器"]
+    D["焦点管理"]
+    E["搜索输入"]
+    A --> B
+    B --> C
+    A --> D
+    C --> E
+    D --> E
+```
+
+## 实践要点
+
+弹窗打开后用键盘进入 Select2 搜索框，输入文字并选择一项。若下拉层可见却不能输入，先检查焦点与下拉层挂载位置；只有显示被遮挡时才检查层叠关系。
+
+## select2在bootstrap modal中不能正常使用问题
+
+### 设置CSS
 
 ```css
 .select2-drop {
@@ -47,7 +67,7 @@ source: "https://blog.51cto.com/hequan/2323225"
         }
 ```
 
-#### 设置下拉
+### 设置下拉
 
 初始化 select2 时指定 dropdownParent：
 
@@ -56,3 +76,8 @@ $(selector).select2({
     dropdownParent: $("#Modal")
 });
 ```
+
+## 参考资料
+
+- [Select2 在 Bootstrap 弹窗中的焦点问题](https://select2.org/troubleshooting/common-problems)
+- [51CTO 原文](https://blog.51cto.com/hequan/2323225)

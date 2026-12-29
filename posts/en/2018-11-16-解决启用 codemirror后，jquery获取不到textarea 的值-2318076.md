@@ -1,5 +1,5 @@
 ---
-title: "Fix: jQuery Can't Get the textarea Value After Enabling CodeMirror"
+title: "Reading Updated Textarea Values from CodeMirror 5"
 date: "2018-11-16 17:54:25"
 category: "frontend"
 source: "https://blog.51cto.com/hequan/2318076"
@@ -15,7 +15,27 @@ lang: "en"
 
 ---
 
-### Example
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Editor contents"]
+    B["Direct read"]
+    C["Sync to textarea"]
+    D["Form serialization"]
+    E["Submitted value"]
+    A --> B
+    A --> C
+    C --> D
+    B --> E
+    D --> E
+```
+
+## Practical notes
+
+Type a line at the end of the editor and submit without moving focus. Compare the editor value, textarea value and request payload. The submitted text should include the latest line and preserve line breaks.
+
+## Example
 
 ```html
 <textarea id="config" name="config"  class="form-control"></textarea>
@@ -31,4 +51,7 @@ window.editor_two = CodeMirror.fromTextArea(document.getElementById("config"), {
  var d = {'config': editor_two.getValue() };
 ```
 
----
+## References
+
+- [Synchronizing CodeMirror 5 with a textarea](https://codemirror.net/5/doc/manual.html#fromTextArea)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2318076)

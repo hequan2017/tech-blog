@@ -1,22 +1,43 @@
 ---
-title: "ERROR : Error appeared during Puppet run: x.x.x.x _keystone.pp"
+title: "Packstack 排障：Keystone 数据库同步超时"
 date: "2016-08-01 22:21:00"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1833247"
 ---
 > **内容介绍**
 >
-> 记录在云主机上用 packstack（RDO 模式）安装 OpenStack Mitaka 时，`x.x.x.x_keystone.pp` 报 `keystone-manage db_sync` 超时错误的完整排查过程。日志显示 keystone 连不上本机 MySQL（Connection timed out），作者依次通过在 /etc/hosts 的 127.0.0.1 上加主机名、给 root 授权 `%` 远程登录、卸载数据库重装三种方式逐一尝试，最终安装成功，并附上安装完成后的端口监听清单。
+> 在一次 Packstack 安装中，Puppet 报告 Keystone 同步数据库超时。本文对照安装日志、主机名解析和 MariaDB 连接记录，还原当时的排查过程。
 
 > **技术备注**
 >
-> 文中最新的 OpenStack 版本还是 Mitaka（2016 年发布，早已 EOL），如今部署应使用 Kolla-Ansible、OpenStack-Ansible 或 RDO 的当前版本。MariaDB 5.5/10.x 老版本也已停止支持。文中为排障将 root 开放为 `%` 远程登录仅是临时调试手段，生产环境切勿这样授权。
+> 日志能确认连接超时，尚不足以确定唯一根因。旧实验中扩大 root 授权和重装数据库都不适合作为通用修复方法，实际排障应使用受限的服务账号并保留现场。
 
 ---
 
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Puppet 任务"]
+    B["Keystone 数据库同步"]
+    C["主机名解析"]
+    D["连接 MariaDB"]
+    E["连接超时"]
+    F["认证与授权检查"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## 实践要点
+
+把 Puppet 的超时与 Keystone 日志里的第一条数据库异常按时间对齐。确认服务进程使用的主机名解析到预期的内网地址，并区分连接超时和认证拒绝。一次本地套接字登录成功，无法验证应用实际使用的 TCP 路径。
+
 ## 报错现象
 
-在用 RDO 模式的 packstack 安装 OpenStack 最新版 Mitaka 时出现的报错：
+在用 RDO 模式的 packstack 安装 当时的 OpenStack Mitaka 时出现的报错：
 
 ```text
 ERROR : Error appeared during Puppet run: x.x.x.x_keystone.pp
@@ -86,18 +107,9 @@ MariaDB [mysql]> select host,user from user;
 9 rows in set (0.00 sec)
 ```
 
-权限是 `%`，应该是可以的。参考《mysql 授权 localhost & % 区别及一直授权错误解决办法》。
+数据库账号中的主机范围、服务监听地址和网络访问策略需要分别核对。仅凭账号表无法判断 TCP 连接是否可达。
 
-此处多说一句：配置 `%` 让远程其他 host 有权限访问时，在 MySQL 配置文件 `/etc/my.cnf` 中也需要做配置，将 `bind_address=0.0.0.0` 或者直接屏蔽掉此项，更多请自行查找资料。
-
-如果想让外面 host 能访问数据库（yunjisuan 为 root 密码）：
-
-```sql
-GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY 'yunjisuan';
-flush privileges;
-```
-
-## 解决办法一：/etc/hosts 的 127.0.0.1 加主机名
+## 第一次尝试：核对主机名解析
 
 ```text
 [root@controller keystone]# cat /etc/hosts
@@ -124,15 +136,11 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 192.168.1.0     0.0.0.0         255.255.255.0   U     100    0        0 eth0
 ```
 
-所以要检查一下安全组。测试 root 无法远程登录；用别的机器测试 MySQL 服务器可以，说明安全组没有问题。
+另一台主机连接成功只能证明该来源的路径可用。
 
-## 解决办法二：给 root 授权 % 远程登录
+## 第二次尝试：区分网络故障和账号授权
 
-```sql
-MariaDB [mysql]> grant all privileges on *.* to 'root'@'%' identified by 'xxxxxxxx';   ## 添加%，就可以远程登录了
-```
-
-本地测试登录无问题：
+原实验曾放宽 root 的远程访问范围。这会扩大暴露面，无法修复连接超时，请使用限制来源和数据库范围的 Keystone 服务账号。下文是当时的连接记录。
 
 ```text
 [root@hequan ~]# mysql -h ip -p -ukeystone_admin
@@ -198,7 +206,7 @@ x.x.x.x_keystone.pp:                              [ DONE ]
 Testing if puppet apply is finished: x.x.x.x_cinder.pp    [ \ ]    ## 卡在这里
 ```
 
-## 解决办法三：卸载数据库重新安装
+## 第三次尝试：重装后的观察（历史记录）
 
 卸载数据库，重新测试，竟然可以了：
 
@@ -280,3 +288,9 @@ udp6       0      0 ::1:323                 :::*                                
 udp6       0      0 :::685                  :::*                                22134/rpcbind
 udp6       0      0 :::38397                :::*                                585/dhclient
 ```
+
+## 参考资料
+
+- [Keystone 安装与数据库配置](https://docs.openstack.org/keystone/latest/install/keystone-install-rdo.html)
+- [Packstack 项目与部署限制](https://github.com/redhat-openstack/packstack)
+- [51CTO 原文](https://blog.51cto.com/hequan/1833247)

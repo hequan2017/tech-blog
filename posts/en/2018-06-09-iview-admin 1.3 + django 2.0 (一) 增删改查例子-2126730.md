@@ -1,5 +1,5 @@
 ---
-title: "iview-admin 1.3 + django 2.0 (Part 1): A Basic CRUD Example"
+title: "iView Admin 1.3 and Django 2.0, Part 1 – Asset CRUD"
 date: "2018-06-09 16:29:33"
 category: "vue"
 source: "https://blog.51cto.com/hequan/2126730"
@@ -7,28 +7,36 @@ lang: "en"
 ---
 > **About this post**
 >
-> This is the first post in a series on decoupled front-end/back-end development with
-> iview-admin 1.3 (Vue2 + iView) + Django 2.0. It uses asset management to build the most
-> basic CRUD example: on the front end, the cloned iview-admin template is modified (ESLint
-> and webpack configuration, axios integration) and an asset route is added along with four
-> pages — asset / asset-add / asset-info / asset-edit — which call the API on localhost:8000
-> via axios to implement list, create, detail, edit, and delete; on the back end, two DRF
-> generic views (ListCreateAPIView / RetrieveUpdateDestroyAPIView) together with a
-> ModelSerializer expose the /asset endpoint, and django-cors-headers handles cross-origin
-> requests.
+> This is the first post in a series on decoupled front-end/back-end development with iview-admin 1.3 (Vue2 + iView) + Django 2.0. It uses asset management to build the most basic CRUD example: on the front end, the cloned iview-admin template is modified (ESLint and webpack configuration, axios integration) and an asset route is added along with four pages — asset / asset-add / asset-info / asset-edit — which call the API on localhost:8000 via axios to implement list, create, detail, edit, and delete; on the back end, two DRF generic views (ListCreateAPIView / RetrieveUpdateDestroyAPIView) together with a ModelSerializer expose the /asset endpoint, and django-cors-headers handles cross-origin requests.
 
 > **Technical notes**
 >
-> Django 2.0 reached end of support in August 2019; iView was renamed View UI in October
-> 2019 (the Vue3 version is View UI Plus). This example is based on the vue2-based
-> iview-admin 1.3 template;
-> {emulateJSON: true} in the axios request is a vue-resource parameter and has no effect on
-> axios — to submit JSON, either parse it on the back end or send FormData instead;
-> several parts of the original post were eaten by the editor and have been restored: the
-> git clone URL, the <template> tags of asset.vue / asset-add.vue, the params.row.id lost
-> in the button events, and the Meta indentation in models.py.
+> This first exercise uses `AllowAny` for local integration. Keep it isolated with synthetic data. Configure authentication as shown in the next post and restrict each user’s asset scope before deployment.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Asset list"]
+    B["Create form"]
+    C["Detail and edit"]
+    D["DRF views"]
+    E["Serializer"]
+    F["Asset model"]
+    A --> B
+    A --> C
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+```
+
+## Practical notes
+
+Create a fictional asset, inspect it and edit it, then reload the list and verify the row by primary key. After removing that test record, check both list and detail views. A validation failure should preserve the user’s input.
 
 Below is the most basic CRUD example built with iview-admin + django.
 
@@ -316,7 +324,7 @@ export const appRouter = [
             handleSubmit (name) {
                 this.$refs[name].validate((valid) => {
                     if (valid) {
-                        this.$ajax.post('http://localhost:8000/asset', this.formValidate, {emulateJSON: true})
+                        this.$ajax.post('http://localhost:8000/asset', this.formValidate)
                             .then(response => {
                                 this.$Message.success('Submitted successfully');
                                 this.isshow = false;
@@ -639,3 +647,8 @@ class AssetDetail(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = AssetSerializer
     permission_classes = (permissions.AllowAny,)
 ```
+
+## References
+
+- [Django REST framework generic views](https://www.django-rest-framework.org/api-guide/generic-views/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2126730)

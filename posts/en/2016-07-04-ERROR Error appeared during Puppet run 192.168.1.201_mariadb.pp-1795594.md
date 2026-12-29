@@ -1,5 +1,5 @@
 ---
-title: "ERROR : Error appeared during Puppet run: 192.168.1.201_mariadb.pp"
+title: "Troubleshooting a MariaDB Library Version Conflict in Packstack"
 date: "2016-07-04 14:44:50"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1795594"
@@ -7,13 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> When installing OpenStack with packstack (RDO mode), Puppet exits with an error at the mariadb deployment step. Investigation showed that the mariadb in the local yum repo (the DVD) is 5.5.44, while the system already had a higher-version mariadb-libs 5.5.47 installed earlier from the updates repo; the version mismatch causes a dependency conflict. The fix is to remove the higher-version mariadb-libs, install 5.5.44 to match the DVD repo, and run the installation again.
+> Puppet stopped while installing MariaDB because the DVD package and an installed library from the updates repository required different versions. The logs show how to identify the mismatch.
 
 > **Technical notes**
 >
-> MariaDB 5.5 reached EOL in April 2020, and CentOS 7 itself reached EOL in June 2024; by 2026 the packstack/RDO method is essentially used only for teaching demos. Today the mainstream ways to deploy OpenStack are Kolla-Ansible or OpenStack-Ansible (based on container/venv isolation, so this kind of system-level RPM version conflict no longer occurs); if you still need to install MariaDB on an EL-family system, use dnf and enable the official MariaDB repository (e.g., 10.11 LTS).
+> CentOS 7 and MariaDB 5.5 are out of support. Let the package manager resolve dependencies. Forcibly removing a shared library can prevent unrelated programs from starting.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["DVD repository"]
+    B["Update repository"]
+    C["MariaDB 5.5.44"]
+    D["mariadb-libs 5.5.47"]
+    E["Version conflict"]
+    F["Align packages and sources"]
+    A --> C
+    B --> D
+    C --> E
+    D --> E
+    E --> F
+```
+
+## Practical notes
+
+Compare the package names, versions, release numbers, architectures and repositories in the error. The DVD's 5.5.44 package conflicts with the installed 5.5.47 library. Preview the package manager's proposed transaction before changing dependencies and keep dependency checks enabled.
 
 ## 1. The Error
 
@@ -45,11 +66,9 @@ The problem is clear: the mariadb in the DVD repo is **5.5.44**, while the maria
 
 ## 3. Fix: Align the mariadb-libs Version
 
-Remove the higher-version mariadb-libs and install 5.5.44 to match the DVD repo:
+Downgrading resolved the conflict in this lab, but the old procedure bypassed dependency checks. The historical verification output follows. Review every dependent package before making changes.
 
-```shell
-# Force-remove the higher version (--nodeps is risky; it works here because the mariadb main package that depends on these libs is not installed yet)
-[root@h1 Packages]# rpm -e --nodeps mariadb-libs-5.5.47-1.el7_2.x86_64
+```text
 [root@h1 Packages]# rpm -qa mariadb-libs     # confirm it is fully removed
 [root@h1 Packages]# rpm -ivh mariadb-libs-5.5.44-2.el7.centos.x86_64.rpm
 准备中...                          ################################# [100%]
@@ -63,4 +82,9 @@ Rerunning the packstack installation, the mariadb step passed without problems.
 
 ## 4. Lessons Learned
 
-When deploying, it is best to stick to a single yum source consistently (for example, all packages from the official CentOS repos, or all from the local DVD repo). Do not let some packages come from the updates repo and others from the DVD repo; otherwise you can easily run into this kind of "same software, different versions" dependency conflict.
+Base and update repositories can work together. Select a compatible distribution and release set that offers matching candidates for the package and its required libraries.
+
+## References
+
+- [DNF package and repository queries](https://dnf.readthedocs.io/en/latest/command_ref.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1795594)

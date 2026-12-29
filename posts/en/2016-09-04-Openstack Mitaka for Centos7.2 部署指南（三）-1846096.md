@@ -1,5 +1,5 @@
 ---
-title: "OpenStack Mitaka Deployment Guide for CentOS 7.2 (Part 3)"
+title: "OpenStack Mitaka on CentOS 7.2, Part 3 — Cinder and Swift"
 date: "2016-09-04 14:20:27"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1846096"
@@ -7,31 +7,36 @@ lang: "en"
 ---
 > **About this post**
 >
-> This is part three of deploying OpenStack Mitaka on CentOS 7.2: Section 4.7, the Cinder block
-> storage service — creating the database on the controller node, registering both the
-> volume/volumev2 services and their endpoints, editing cinder.conf, and pointing Nova at the
-> block storage service; on the storage node, installing LVM, creating the cinder-volumes volume
-> group with pvcreate/vgcreate, configuring the lvm.conf filter, and starting cinder-volume with
-> LVM+iSCSI (tgtadm) as the backend, then verifying. Section 4.9, the Swift object storage
-> service — configuring the proxy-server on the controller node (switching the pipeline to
-> authtoken/keystoneauth); on the storage nodes, formatting disks as XFS and mounting them under
-> /srv/node, and configuring rsync plus the account/container/object servers; on the controller
-> node, using swift-ring-builder to create and rebalance the three rings, distributing the
-> ring.gz and swift.conf files, starting the full set of services, and verifying with swift stat.
-> The closing note states that the experiment ends here and the blog will be revised later.
+> Part three configures Cinder and Swift, tracing LVM volume creation and the way Swift proxies locate storage devices through rings.
 
 > **Technical notes**
 >
-> Both OpenStack Mitaka and CentOS 7 have reached end of life. Cinder's v1 `volume` API and CLIs
-> such as `cinder service-list` are deprecated; volumev3 and `openstack volume service list` are
-> used instead today. The `git.openstack.org/cgit` configuration download source used in this
-> post no longer works following the retirement of the OpenStack infrastructure; use the
-> corresponding paths on opendev.org to fetch the same-version samples. Swift's
-> swift-ring-builder ring-building workflow remains the standard practice to this day; production
-> object storage nowadays more commonly uses Ceph RGW (S3-compatible) in place of a standalone
-> Swift cluster.
+> Mitaka and CentOS 7 are out of support. Legacy API and service names are preserved for comparison. Restrict disk initialization and formatting exercises to verified blank lab disks.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Storage request"]
+    B["Cinder API"]
+    C["Swift proxy"]
+    D["Volume scheduler"]
+    E["Object ring"]
+    F["LVM backend"]
+    G["Object devices"]
+    A --> B
+    A --> C
+    B --> D
+    C --> E
+    D --> F
+    E --> G
+```
+
+## Practical notes
+
+Test the two storage paths separately in an isolated project. Attach a blank volume to a test instance and match its ID to the new guest device. Upload a harmless sample to a private Swift container, download it and compare checksums to verify the object path.
 
 ## 1. Block Storage Service Configuration (Section 4.7 in the original: Block Storage Service — Cinder)
 
@@ -595,3 +600,9 @@ swift stat
 
 > Original closing note: the experiment ends here, and this blog will be revised later (the
 > original text contains a typo).
+
+## References
+
+- [Cinder installation guide](https://docs.openstack.org/cinder/latest/install/)
+- [Swift rings, partitions and failure domains](https://docs.openstack.org/swift/latest/overview_ring.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1846096)

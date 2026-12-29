@@ -1,28 +1,41 @@
 ---
-title: "iview-admin 1.3 + django 2.0 (一)  增删改查例子"
+title: "iView Admin 1.3 与 Django 2.0（一）：资产增删改查"
 date: "2018-06-09 16:29:33"
 category: "vue"
 source: "https://blog.51cto.com/hequan/2126730"
 ---
 > **内容介绍**
 >
-> 本文是 iview-admin 1.3（Vue2 + iView）+ Django 2.0 前后端分离系列第一篇，用资产
-> 管理做最基础的增删改查例子：前端在克隆下来的 iview-admin 模板上修改 ESLint 与
-> webpack 配置、引入 axios，新增资产路由与 asset / asset-add / asset-info /
-> asset-edit 四个页面，通过 axios 调用 localhost:8000 的接口完成列表、新增、详情、
-> 编辑与删除；后端用 DRF 的 ListCreateAPIView / RetrieveUpdateDestroyAPIView 两个
-> 通用视图配合 ModelSerializer 暴露 /asset 接口，并用 django-cors-headers 处理跨域。
+> 本文是 iview-admin 1.3（Vue2 + iView）+ Django 2.0 前后端分离系列第一篇，用资产管理做最基础的增删改查例子：前端在克隆下来的 iview-admin 模板上修改 ESLint 与 webpack 配置、引入 axios，新增资产路由与 asset / asset-add / asset-info / asset-edit 四个页面，通过 axios 调用 localhost:8000 的接口完成列表、新增、详情、编辑与删除；后端用 DRF 的 ListCreateAPIView / RetrieveUpdateDestroyAPIView 两个通用视图配合 ModelSerializer 暴露 /asset 接口，并用 django-cors-headers 处理跨域。
 
 > **技术备注**
 >
-> Django 2.0 已于 2019 年 8 月停止支持；iView 2019 年 10 月起更名为 View UI（Vue3
-> 版为 View UI Plus），本例基于 vue2 的 iview-admin 1.3 模板；
-> axios 请求里的 {emulateJSON: true} 是 vue-resource 的参数，对 axios 无效，提交
-> JSON 应由后端解析或改发 FormData；
-> 原文若干内容被编辑器吃掉，已补全：git 克隆地址、asset.vue / asset-add.vue 的
-> <template> 标签、按钮事件中丢失的 params.row.id，以及 models.py 的 Meta 缩进。
+> 本地联调示例使用 `AllowAny` 开放资产接口。请只在隔离环境中配合虚构数据演练。部署前按下一篇配置认证，并限制用户可操作的资产范围。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["资产列表"]
+    B["新增表单"]
+    C["详情与编辑"]
+    D["DRF 视图"]
+    E["序列化器"]
+    F["资产模型"]
+    A --> B
+    A --> C
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+```
+
+## 实践要点
+
+用一条虚构资产走完新增、详情和修改，再刷新列表按主键核对结果。删除测试记录后，列表和详情应同时反映变化。另试一次校验失败，确认前端仍保留用户输入。
 
 以下为利用 iview-admin + django 做的一个最基本的增删改查例子。
 
@@ -308,7 +321,7 @@ export const appRouter = [
             handleSubmit (name) {
                 this.$refs[name].validate((valid) => {
                     if (valid) {
-                        this.$ajax.post('http://localhost:8000/asset', this.formValidate, {emulateJSON: true})
+                        this.$ajax.post('http://localhost:8000/asset', this.formValidate)
                             .then(response => {
                                 this.$Message.success('提交成功');
                                 this.isshow = false;
@@ -631,3 +644,8 @@ class AssetDetail(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = AssetSerializer
     permission_classes = (permissions.AllowAny,)
 ```
+
+## 参考资料
+
+- [Django REST framework 通用视图](https://www.django-rest-framework.org/api-guide/generic-views/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2126730)

@@ -1,5 +1,5 @@
 ---
-title: "MySQL InnoDB Cluster  |  MySQL 5.7 Cluster"
+title: "Building a Three-Node MySQL 5.7 InnoDB Cluster and Testing Failover"
 date: "2018-01-10 15:29:25"
 category: "lnmp"
 source: "https://blog.51cto.com/hequan/2059436"
@@ -11,9 +11,30 @@ lang: "en"
 
 > **Technical notes**
 >
-> MySQL 5.7 reached EOL in October 2023; upgrading to MySQL 8.0 LTS is recommended. With InnoDB Cluster on 8.0, the mysql-shell version must match the server version (an 8.0 cluster can no longer use the 1.x shell), and the default authentication plugin becomes caching_sha2_password, so legacy clients need `default_authentication_plugin` adjusted. The password `123456` in this post is for demonstration only and must never be used in production.
+> This example uses an obsolete MySQL 5.7 toolchain. Check Server, Shell and Router compatibility when upgrading. A member failure, quorum loss and complete outage require different procedures. Before recovery, isolate possible competing writers and verify member transaction histories and backups.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Application"]
+    B["MySQL Router"]
+    C["Read-write 6446"]
+    D["Read-only 6447"]
+    E["Primary"]
+    F["Secondaries"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> F
+```
+
+## Practical notes
+
+Open test connections through ports 6446 and 6447 and record the selected members and write status. After a primary change, reconnect and verify that writes reach the new primary. Resolve uncertain commit outcomes before retrying interrupted transactions to prevent duplicate writes.
 
 > - This cluster is currently running on my own Django demo environment and has been stable so far.
 > - Feel free to join group      620176501                        to discuss MySQL cluster applications.
@@ -317,3 +338,8 @@ Cluster states
 	* UNKNOWN – The node is neither online nor recovering; try connecting to other instances to check its status.
 	* UNAVAILABLE – All nodes in the group are offline, but the instances are running; they may have just restarted and not yet joined the cluster.
 ```
+
+## References
+
+- [MySQL InnoDB Cluster guide](https://dev.mysql.com/doc/mysql-shell/8.4/en/mysql-innodb-cluster.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2059436)

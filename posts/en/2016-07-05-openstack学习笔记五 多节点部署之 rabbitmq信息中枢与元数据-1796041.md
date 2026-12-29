@@ -1,5 +1,5 @@
 ---
-title: "OpenStack Study Notes (Part 5): RabbitMQ Message Hub and Metadata in a Multi-Node Deployment"
+title: "OpenStack Notes 5 — RabbitMQ and Instance Metadata"
 date: "2016-07-05 18:01:09"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1796041"
@@ -7,17 +7,39 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post covers two parts of my multi-node OpenStack deployment notes. Part one introduces RabbitMQ, the message hub: OpenStack components communicate with one another over AMQP, the Advanced Message Queuing Protocol (qpid is another option). On h3 (192.168.1.203) we configure a local yum repository to install rabbitmq-server, confirm that port 5672 is listening after startup, and enable the rabbitmq_management plugin so the service can be managed through the web UI on port 15672. Part two covers metadata (metadata): checking the controller node's OVS bridge and ip_forward forwarding, setting metadata_host in the compute node's nova.conf to point at the controller node, and finally querying instance metadata from inside a cloud host with `curl http://169.254.169.254/`.
+> This lab follows two separate paths through OpenStack, covering service messaging through RabbitMQ and guest access to Nova metadata through a network proxy.
 
 > **Technical notes**
 >
-> RabbitMQ is still OpenStack's default message queue today, but the configuration options have changed: the old style such as `rabbit_host` has been unified into `transport_url = rabbit://user:pass@host:5672/` under `[oslo_messaging_rabbit]`. The default guest/guest account can only log in from localhost; production environments must create a dedicated account. The metadata service at 169.254.169.254 works the same way today (AWS uses the same address), and current versions additionally recommend security enhancements such as config-drive or IMDSv2-style hardening.
+> Nova typically configures the RPC broker with `transport_url` in `[DEFAULT]`. RabbitMQ restricts guest logins to localhost by default. Use dedicated service accounts and keep credentials and guest user data out of troubleshooting records.
 
 ---
 
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["OpenStack service"]
+    B["RabbitMQ"]
+    C["Message consumer"]
+    D["Guest request"]
+    E["Neutron metadata proxy"]
+    F["Nova metadata service"]
+    G["Guest initialization"]
+    A --> B
+    B --> C
+    D --> E
+    E --> F
+    F --> G
+```
+
+## Practical notes
+
+Use separate checks for the two paths. If creation requests stall, inspect queue depth and active consumers. If a running guest lacks initialization data, trace its request through the guest, Neutron metadata proxy and Nova metadata service.
+
 ## 1. RabbitMQ Message Hub
 
-All components communicate using AMQP, the Advanced Message Queuing Protocol. Optional implementations include qpid and RabbitMQ (OpenStack uses RabbitMQ by default).
+This example uses RabbitMQ for asynchronous messages. Some services also communicate directly over HTTP APIs.
 
 - RabbitMQ port: 5672
 - SSL encrypted port: 5671
@@ -102,7 +124,7 @@ Plugin configuration has changed. Restart RabbitMQ for changes to take effect.
 tcp        0      0 0.0.0.0:15672   0.0.0.0:*               LISTEN      1976/beam.smp
 ```
 
-Open `http://192.168.1.203:15672/` in a browser and log in with username guest and password guest:
+The screenshots show the historical console. Restrict it to trusted networks and use a dedicated account with limited permissions.
 
 ![RabbitMQ web management login page](../assets/1796041/01_wKioL1d7hRPh4w6AAAAShd6x7Zw822.png)
 
@@ -182,3 +204,9 @@ local-ipv4
 public-ipv4
 security-groups    # security groups
 ```
+
+## References
+
+- [Nova instance metadata service](https://docs.openstack.org/nova/latest/admin/metadata-service.html)
+- [RabbitMQ authentication and access control](https://www.rabbitmq.com/docs/access-control)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1796041)

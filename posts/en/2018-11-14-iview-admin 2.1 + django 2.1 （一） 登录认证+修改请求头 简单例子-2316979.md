@@ -1,5 +1,5 @@
 ---
-title: "iview-admin 2.1 + django 2.1 (Part 1): A Simple Example of Login Authentication + Modifying Request Headers"
+title: "Token Authentication and Request Headers with iView Admin 2.1 and Django 2.1"
 date: "2018-11-14 17:47:56"
 category: "frontend"
 source: "https://blog.51cto.com/hequan/2316979"
@@ -11,13 +11,32 @@ lang: "en"
 
 > **Technical notes**
 >
-> iview-admin 2.1 is based on Vue 2 + iView (now named View UI); that project is no longer maintained, and its spiritual successors include Vue 3 solutions such as vue-element-admin and vue-vben-admin. The DRF token authentication described here is still in use today, but CORS_ORIGIN_ALLOW_ALL=True poses a security risk; in production, use CORS_ALLOWED_ORIGINS with an explicit allowlist instead. Also, the approach of disabling CSRF checks via middleware at the end of this post applies only to pure token authentication scenarios — do not copy it when SessionAuthentication is enabled.
+> These settings use the names from the Django 2.1 era and allow only the local development origin. Merge the middleware into the existing configuration and retain CSRF protection. The `GetInfo` response is a static fixture.
 
 ---
 
-### Login Authentication + Modifying Request Headers
+## Architecture and flow
 
-#### Frontend
+```mermaid
+flowchart LR
+    A["Credentials"]
+    B["DRF token endpoint"]
+    C["Axios interceptor"]
+    D["Auth check"]
+    E["User profile"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Request `get_info` anonymously and with a signed-in test account. The first request should be denied and the second should identify the current user. The static administrator profile in the demo is a frontend fixture and must never drive authorization.
+
+## Login Authentication + Modifying Request Headers
+
+### Frontend
 
 Description of the login-related files:
 
@@ -50,15 +69,15 @@ getInsideConfig (url) {
 options = Object.assign(this.getInsideConfig(options.url), options)   // add options.url
 ```
 
-#### Backend
+### Backend
 
-##### Installing DRF
+#### Installing DRF
 
 ```shell
 pip install djangorestframework django-cors-headers
 ```
 
-##### settings.py
+#### settings.py
 
 ```python
 INSTALLED_APPS = [
@@ -95,20 +114,11 @@ REST_FRAMEWORK = {
     'DEFAULT_FILTER_BACKENDS': ('django_filters.rest_framework.DjangoFilterBackend',)
 }
 
-CORS_ALLOW_CREDENTIALS = True
-CORS_ORIGIN_ALLOW_ALL = True
-CORS_ORIGIN_WHITELIST = (
-    '*',
-)
-
-class DisableCSRFCheck(object):
-    def process_request(self, request):
-        setattr(request, '_dont_enforce_csrf_checks', True)
-
-MIDDLEWARE_CLASSES = 'DisableCSRFCheck'
+CORS_ORIGIN_ALLOW_ALL = False
+CORS_ORIGIN_WHITELIST = ('localhost:8080',)
 ```
 
-##### urls.py
+#### urls.py
 
 ```python
 from rest_framework.authtoken import views
@@ -118,7 +128,7 @@ path('api-token-auth', views.obtain_auth_token),
 path('get_info',GetInfo.as_view()),
 ```
 
-##### views.py
+#### views.py
 
 ```python
 from rest_framework import permissions
@@ -138,3 +148,8 @@ class GetInfo(APIView):
         }
         return Response(admin)
 ```
+
+## References
+
+- [Django REST framework token authentication](https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2316979)

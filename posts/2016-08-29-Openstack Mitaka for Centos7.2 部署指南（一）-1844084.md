@@ -1,25 +1,41 @@
 ---
-title: "Openstack Mitaka for  Centos7.2 部署指南（一）"
+title: "CentOS 7.2 部署 OpenStack Mitaka（一）：Keystone 与 Glance"
 date: "2016-08-29 21:58:02"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1844084"
 ---
 > **内容介绍**
 >
-> 本篇是参照官方文档把 Ubuntu 版 OpenStack Mitaka 部署指南改写为 CentOS 7.2 版本的第一部分，覆盖基础环境搭建：MariaDB、MongoDB（计量服务用）、RabbitMQ、Memcached 的安装配置，keystone 身份服务的完整部署（Apache mod_wsgi 托管、Fernet 令牌、域/项目/用户/角色创建、openrc 环境脚本），以及 glance 镜像服务的安装与 cirros 测试镜像上传。
+> 系列第一篇在 CentOS 7.2 上配置数据库、消息队列与缓存，再通过 Keystone 创建身份和服务目录，最后上传 CirrOS 镜像验证 Glance。
 
 > **技术备注**
 >
-> Mitaka 与 CentOS 7 均已 EOL，如今部署请参考现行版本的官方文档或使用 Kolla-Ansible 等方案。文中若干组件已发生大变化：glance-registry 在 Newton 之后被移除；keystone 的 ADMIN_TOKEN 临时令牌机制与 35357 管理端口早已废弃，5000 端口也已统一为 `/v3`；`openstack image create` 的 `--public` 参数已改为 `--visibility public`。文中参考的作业部落链接已失效。
+> 旧版管理令牌和独立管理端口仅供历史对照。使用 Identity v3 时按部署环境选择认证端点。镜像的公开范围需单独审批，普通实验可保留项目私有可见性。
 
 ---
 
-本文主要参考：
+## 架构与流程
 
-- [OpenStack Mitaka for Ubuntu 16.04 LTS 部署指南](https://www.zybuluo.com/ncepuwanghui/note/389373)（作业部落，链接已失效）
-- [官方文档](http://docs.openstack.org/mitaka/install-guide-rdo/)
+```mermaid
+flowchart LR
+    A["客户端"]
+    B["Keystone 认证"]
+    C["令牌和服务目录"]
+    D["Glance API"]
+    E["镜像元数据"]
+    F["镜像文件"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
 
-把上面的 Ubuntu 换成 CentOS，其他详情请看上面的部署指南。
+## 实践要点
+
+用同一个普通项目账号依次核对身份范围、服务目录里的镜像端点和可见镜像清单。管理员能看到 CirrOS 而普通用户看不到时，先检查镜像归属与可见性，避免把权限差异误判为上传失败。
+
+旧稿参考了 Ubuntu 的部署记录。CentOS 的软件包、服务单元和配置文件路径需要分别核对。
 
 ## 4.1 配置 OpenStack 基础服务
 
@@ -119,7 +135,7 @@ quit;
 
 ```bash
 openssl rand -hex 10
-2d3c132acf773c01838e
+EXAMPLE_BOOTSTRAP_TOKEN
 ```
 
 安装 Keystone 和 Apache HTTP Server with mod_wsgi。
@@ -200,7 +216,7 @@ systemctl start httpd.service
 
 ```bash
 vim admin   ## 设置环境变量
-export OS_TOKEN=2d3c132acf773c01838e
+export OS_TOKEN=EXAMPLE_BOOTSTRAP_TOKEN
 export OS_URL=http://controller:35357/v3
 export OS_IDENTITY_API_VERSION=3
 source admin
@@ -454,3 +470,9 @@ openstack image create "cirros" --file cirros-0.3.4-x86_64-disk.img --disk-forma
 | 9866bbe8-5efb-43e4-9c22-3984a63276c8 | cirros | active |
 +--------------------------------------+--------+--------+
 ```
+
+## 参考资料
+
+- [OpenStackClient 镜像 v2 命令](https://docs.openstack.org/python-openstackclient/latest/cli/command-objects/image/v2/index.html)
+- [Keystone 安装与数据库配置](https://docs.openstack.org/keystone/latest/install/keystone-install-rdo.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1844084)

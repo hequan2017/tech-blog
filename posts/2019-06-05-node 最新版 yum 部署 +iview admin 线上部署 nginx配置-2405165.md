@@ -1,38 +1,64 @@
 ---
-title: "node 最新版 yum 部署 +iview admin 线上部署 nginx配置"
+title: "iView Admin 部署：Node.js 构建环境与 Nginx 路由回退"
 date: "2019-06-05 11:08:11"
 category: "vue"
 source: "https://blog.51cto.com/hequan/2405165"
 ---
 > **内容介绍**
 >
-> 本文记录两件事：一是在 CentOS 上通过 NodeSource 的 yum 源安装 Node.js 10.x（含卸载旧版 nodejs/npm、安装淘宝镜像 cnpm）；二是 iview-admin 前端项目打包上线时的 Nginx 配置——通过 `try_files` 把所有请求回退到 /index.html，解决前端 history 路由刷新 404 的问题。
+> 原环境在 CentOS 上安装 Node.js 10，用 Nginx 托管 iView Admin 构建产物。以下说明构建环境选择和 history 路由刷新时的回退处理。
 
 > **技术备注**
 >
-> 文中 Node.js 10.x 早已 EOL（2021-04 停止支持），建议改用 Node.js 20/22 LTS（NodeSource 对应 setup_20.x / setup_22.x）。npm 淘宝镜像旧域名 registry.npm.taobao.org 已于 2022 年切换到 registry.npmmirror.com。iview-admin（iView/View UI 系）已基本停更，新项目可考虑 Vue 3 + Element Plus / Naive UI。try_files 回退到 index.html 的写法至今通用。
+> Node.js 10 已停止维护。请同时核对项目声明的运行时范围和 Node.js 官方支持周期，旧版工具链仅在隔离环境中复现。
 
 ---
 
-### node 最新版 yum 部署
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Node.js 构建"]
+    B["静态产物"]
+    C["Nginx"]
+    D["匹配静态文件"]
+    E["页面入口"]
+    F["前端路由"]
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    E --> F
+```
+
+## 实践要点
+
+直接访问已发布的子路由，再测试一个真实脚本和一个不存在的脚本。子路由应返回页面入口，真实脚本应返回 JavaScript，缺失的脚本应返回 404，避免浏览器把首页 HTML 当作脚本解析。
+
+## 1. 检查构建环境
 
 ```shell
-curl --silent --location https://rpm.nodesource.com/setup_10.x | sudo bash -
-
-sudo yum remove -y nodejs npm
-
-sudo yum install -y nodejs  npm
-
-npm install -g cnpm --registry=https://registry.npm.taobao.org
+node --version
+npm --version
 ```
 
-### iview admin 线上部署 nginx配置
+## 2. 配置 Nginx 页面回退
 
-> 主要是修改 将所有请求 都发送到  /index.html 处理。
+假设静态文件均位于 `/static/`。按实际构建路径调整该前缀，后端接口请求应配置独立路由。
 
 ```nginx
+location /static/ {
+    try_files $uri =404;
+}
+
 location / {
-      index  index.html  index.htm;
-      try_files $uri $uri/   /index.html;
+    index index.html;
+    try_files $uri $uri/ /index.html;
 }
 ```
+
+## 参考资料
+
+- [Node.js 版本维护周期](https://nodejs.org/en/about/previous-releases)
+- [Nginx 文件匹配与回退规则](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files)
+- [51CTO 原文](https://blog.51cto.com/hequan/2405165)

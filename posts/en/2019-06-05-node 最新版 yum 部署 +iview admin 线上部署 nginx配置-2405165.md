@@ -1,5 +1,5 @@
 ---
-title: "Installing the Latest Node.js via yum + Nginx Configuration for iview admin Production Deployment"
+title: "Deploying iView Admin with Node.js and Nginx Route Fallback"
 date: "2019-06-05 11:08:11"
 category: "vue"
 source: "https://blog.51cto.com/hequan/2405165"
@@ -7,33 +7,59 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post records two things: first, installing Node.js 10.x on CentOS via the NodeSource yum repository (including removing the old nodejs/npm and installing cnpm from the Taobao mirror); second, the Nginx configuration for deploying a packaged iview-admin frontend project — using `try_files` to fall all requests back to /index.html, which fixes the 404 errors that occur when refreshing pages using frontend history-mode routing.
+> The original build used Node.js 10 on CentOS. This guide covers choosing a build environment and configuring NGINX to serve an iView Admin app with history-mode routes.
 
 > **Technical notes**
 >
-> Node.js 10.x in this post has long been EOL (support ended in April 2021); it is recommended to switch to Node.js 20/22 LTS (the corresponding NodeSource setup scripts are setup_20.x / setup_22.x). The old npm Taobao mirror domain registry.npm.taobao.org was switched to registry.npmmirror.com in 2022. iview-admin (of the iView/View UI family) is essentially no longer maintained; for new projects, consider Vue 3 + Element Plus / Naive UI. The try_files fallback to index.html remains a common practice to this day.
+> Node.js 10 has reached end of life. Check the project's declared runtime range against the Node.js release schedule. Use an isolated environment to reproduce the old build.
 
 ---
 
-### Installing the latest Node.js via yum
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Node.js build"]
+    B["Static output"]
+    C["Nginx"]
+    D["Static file match"]
+    E["HTML entry"]
+    F["Vue router"]
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    E --> F
+```
+
+## Practical notes
+
+Open a nested route directly, then request an existing script and a missing one. Expect the application entry page, JavaScript and a 404 response respectively. Returning the entry page for a missing script makes the browser parse HTML as JavaScript.
+
+## 1. Check the build environment
 
 ```shell
-curl --silent --location https://rpm.nodesource.com/setup_10.x | sudo bash -
-
-sudo yum remove -y nodejs npm
-
-sudo yum install -y nodejs  npm
-
-npm install -g cnpm --registry=https://registry.npm.taobao.org
+node --version
+npm --version
 ```
 
-### iview admin production deployment with Nginx configuration
+## 2. Configure the NGINX fallback
 
-> The main change is to send all requests to /index.html for handling.
+This example assumes that assets live under `/static/`. Adjust the prefix to match the build output and configure a separate route for backend requests.
 
 ```nginx
+location /static/ {
+    try_files $uri =404;
+}
+
 location / {
-      index  index.html  index.htm;
-      try_files $uri $uri/   /index.html;
+    index index.html;
+    try_files $uri $uri/ /index.html;
 }
 ```
+
+## References
+
+- [Node.js release lifecycle](https://nodejs.org/en/about/previous-releases)
+- [Nginx file matching and fallback rules](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2405165)

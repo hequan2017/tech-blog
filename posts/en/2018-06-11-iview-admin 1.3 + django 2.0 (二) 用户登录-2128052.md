@@ -1,5 +1,5 @@
 ---
-title: "iview-admin 1.3 + django 2.0 (Part 2): User Login"
+title: "iView Admin 1.3 and Django 2.0, Part 2 – Login and Asset API Authentication"
 date: "2018-06-11 14:51:33"
 category: "vue"
 source: "https://blog.51cto.com/hequan/2128052"
@@ -7,24 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This is the second post in the iview-admin 1.3 + Django 2.0 front-end/back-end separation series, implementing user login authentication:
-> On the front end, main.js registers a request interceptor for axios that automatically attaches the Token saved in
-> localStorage to the request header; the login page logo.vue validates the form and posts it to the DRF /api-token-auth
-> endpoint to exchange it for a Token, writes it into a Cookie and localStorage, and then redirects to the home page.
-> On the back end, settings enables rest_framework.authtoken, changes the default permission to IsAuthenticated, and
-> refines the CORS configuration; api.py adds a CSRF-exemption middleware and pagination, so the asset endpoints
-> now require a Token.
+> The iView Admin 1.3 frontend obtains a token from Django REST framework and uses an Axios interceptor to authenticate asset requests. The backend checks identity and paginates results.
 
 > **Technical notes**
 >
-> Django 2.0 reached end of support in August 2019; DRF's obtain_auth_token authentication still works today, and for
-> more complex needs you can switch to djangorestframework-simplejwt;
-> iView has been renamed View UI; this example is based on the vue2-era iview-admin 1.3;
-> Part of the original post was eaten by the editor: the <template> tag of logo.vue and the ss1.bdstatic.com domain of
-> the setAvator avatar have been restored; the Form template of the login form was lost in the original, so only the
-> error alert and the script logic remain.
+> The original storage pattern and configuration names are preserved. The login form template was missing from the source. Avoid storing duplicate tokens, retain CSRF checks for session requests and use separate parameters for page number and page size.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Sign-in form"]
+    B["DRF token"]
+    C["Request interceptor"]
+    D["Auth check"]
+    E["Asset list"]
+    F["Access denied"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## Practical notes
+
+Fetch the asset list after sign-in, then sign out and repeat the request in the same browser. Check the cookie, local storage and authorization header for stale credentials. The asset endpoint must reject unauthenticated requests.
 
 ## 1. Frontend: iview-admin
 
@@ -84,7 +94,7 @@ export default {
         handleSubmit: function () {
             this.$refs.loginForm.validate((valid) => {
                 if (valid) {
-                    this.$ajax.post('http://127.0.0.1:8000/api-token-auth', this.form, {emulateJSON: true})
+                    this.$ajax.post('http://127.0.0.1:8000/api-token-auth', this.form)
                         .then((res) => {
                             console.log(res);
                             if (res.statusText !== 'OK') {
@@ -162,27 +172,22 @@ from .serializers import AssetSerializer
 
 from rest_framework import permissions
 from rest_framework import generics
-from django.views.decorators.csrf import csrf_exempt
 from rest_framework.pagination import PageNumberPagination
-from django.utils.deprecation import MiddlewareMixin
+from .models import AssetLoginUser
 
 class StandardResultsSetPagination(PageNumberPagination):
         page_size = 2
-        page_size_query_param = 'page'
+        page_size_query_param = 'page_size'
         max_page_size = 1000
 
-class DisableCSRFCheck(MiddlewareMixin):
-    def process_request(self, request):
-        setattr(request, '_dont_enforce_csrf_checks', True)
-
-class AssetList(generics.ListCreateAPIView,DisableCSRFCheck):
+class AssetList(generics.ListCreateAPIView):
 
     queryset = AssetLoginUser.objects.all()
     serializer_class = AssetSerializer
     permission_classes = (permissions.IsAuthenticated,)
     pagination_class = StandardResultsSetPagination
 
-class AssetDetail(generics.RetrieveUpdateDestroyAPIView,DisableCSRFCheck):
+class AssetDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = AssetLoginUser.objects.all()
     serializer_class = AssetSerializer
     permission_classes = (permissions.IsAuthenticated,)
@@ -191,3 +196,8 @@ class AssetDetail(generics.RetrieveUpdateDestroyAPIView,DisableCSRFCheck):
 
 Note: the `AssetLoginUser` in api.py comes from the asset app in the previous post; don't forget
 `from .models import AssetLoginUser`.
+
+## References
+
+- [Django REST framework token authentication](https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2128052)

@@ -1,5 +1,5 @@
 ---
-title: "OpenStack Study Notes 10: neutron"
+title: "OpenStack Notes 10 — Neutron, Open vSwitch and VXLAN"
 date: "2016-08-01 03:21:45"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1832696"
@@ -7,13 +7,38 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post is the networking part of the OpenStack multi-node deployment series. It first explains the past and present of neutron (the evolution involving quantum and nova-network), how the br-ex/br-int/br-tun bridges connect the internal and external networks, and the three tenant isolation technologies: VLAN, GRE, and VXLAN. It then walks through the hands-on steps: registering the neutron service on the control node h1, installing neutron + ml2 with the full neutron.conf and ml2_conf.ini listings, and finally installing the Open vSwitch agent on the network node h2, configuring the dhcp/l3/metadata agents together with the ifcfg-br-ex/ifcfg-eth1 bridge configurations, and using neutron agent-list to verify that every agent is up.
+> Trace cross-host traffic through br-int, br-tun and VXLAN, then inspect controller-side ML2 settings and the network node's OVS, DHCP, routing and metadata agents.
 
 > **Technical notes**
 >
-> This post is based on Liberty-era components: the standalone neutron CLI has been deprecated and merged into the `openstack` command (agent-list is now `openstack network agent list`); keystone v2.0 authentication and the `admin_tenant_name` style have been removed in favor of the v3 project/domain model; and `rabbit_host` and similar settings in `[oslo_messaging_rabbit]` have been replaced by `transport_url`. Newer neutron releases have moved the default backend from OVS to OVN, and the ifcfg bridge style on CentOS 7 is gone along with network-scripts.
+> The example uses a traditional ML2 and OVS agent deployment. Bridge and agent names depend on the backend. Follow the logical network topology of the deployed backend when troubleshooting OVN.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Source VM"]
+    B["Local br-int"]
+    C["Local br-tun"]
+    D["VXLAN tunnel"]
+    E["Remote br-tun"]
+    F["Remote br-int"]
+    G["Target VM"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
+
+## Practical notes
+
+Test two guests on the same subnet and compute host, then repeat with one guest on a second host. If only the cross-host path fails, compare tunnel endpoints, network identifiers and effective MTU after encapsulation against the local baseline.
+
+## Illustrations
 
 ![Hand-drawn neutron network architecture diagram, labeling the br-ex and br-int bridges and each node](../assets/1832696/01_wKioL1eeT0fxFYT-AAHb7WtHzMg434.png)
 
@@ -27,7 +52,7 @@ lang: "en"
 
 The network node provides DHCP and routing for virtual machines.
 
-Historical evolution: quantum ---> nova-network; early versions used Linux bridging -- flatDHCP.
+Quantum was the earlier name for Neutron. Nova also had a separate networking implementation called nova-network.
 
 Bridge connections between the nodes:
 
@@ -379,3 +404,8 @@ Check the agent list on the control node:
 | 8c5cd9c4-3ded-4eb5-91a2-fa420a3501a5 | L3 agent           | h2.hequan.lol | :-)   | True           | neutron-l3-agent          |
 +--------------------------------------+--------------------+---------------+-------+----------------+---------------------------+
 ```
+
+## References
+
+- [Open vSwitch and Neutron self-service networks](https://docs.openstack.org/neutron/latest/admin/deploy-ovs-selfservice.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1832696)

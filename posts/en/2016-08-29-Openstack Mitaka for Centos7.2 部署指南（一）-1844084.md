@@ -1,5 +1,5 @@
 ---
-title: "OpenStack Mitaka for CentOS 7.2 Deployment Guide (Part 1)"
+title: "OpenStack Mitaka on CentOS 7.2, Part 1 — Keystone and Glance"
 date: "2016-08-29 21:58:02"
 category: "openstack"
 source: "https://blog.51cto.com/hequan/1844084"
@@ -7,20 +7,36 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post is the first part of rewriting the Ubuntu edition of the OpenStack Mitaka deployment guide into a CentOS 7.2 edition, based on the official documentation. It covers setting up the base environment: installing and configuring MariaDB, MongoDB (used by the Telemetry service), RabbitMQ, and Memcached; the complete deployment of the keystone Identity service (hosted under Apache mod_wsgi, Fernet tokens, domain/project/user/role creation, and openrc environment scripts); and installing the glance Image service and uploading the cirros test image.
+> Part one prepares the database, message queue and cache on CentOS 7.2, configures identities and the catalog in Keystone, and tests Glance with a CirrOS image.
 
 > **Technical notes**
 >
-> Both Mitaka and CentOS 7 have reached end of life; for deployments today, refer to the official documentation of current releases or use solutions such as Kolla-Ansible. Several components covered here have changed considerably: glance-registry was removed after Newton; keystone's ADMIN_TOKEN temporary token mechanism and the 35357 admin port were deprecated long ago, and port 5000 has also been unified to `/v3`; the `--public` option of `openstack image create` has been replaced by `--visibility public`. The Zybuluo link referenced in this post is no longer available.
+> Legacy bootstrap tokens and separate admin ports are historical details. Select the Identity v3 endpoint for your deployment. Review image sharing explicitly and keep lab images private to their project by default.
 
 ---
 
-This post is mainly based on:
+## Architecture and flow
 
-- [OpenStack Mitaka for Ubuntu 16.04 LTS Deployment Guide](https://www.zybuluo.com/ncepuwanghui/note/389373) (Zybuluo, link no longer available)
-- [Official documentation](http://docs.openstack.org/mitaka/install-guide-rdo/)
+```mermaid
+flowchart LR
+    A["Client"]
+    B["Keystone authentication"]
+    C["Token and catalog"]
+    D["Glance API"]
+    E["Image metadata"]
+    F["Image file"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
 
-Replace the Ubuntu above with CentOS; for other details, refer to the deployment guide above.
+## Practical notes
+
+With one ordinary project account, check the identity scope, image endpoint in the catalog and visible images. If an administrator sees CirrOS but the project user does not, check image ownership and visibility before assuming the upload failed.
+
+The original guide drew on Ubuntu deployment notes. Check CentOS package names, service units and configuration paths separately.
 
 ## 4.1 Configure OpenStack Basic Services
 
@@ -120,7 +136,7 @@ Generate a temporary administration token (ADMIN_TOKEN) for use during the initi
 
 ```bash
 openssl rand -hex 10
-2d3c132acf773c01838e
+EXAMPLE_BOOTSTRAP_TOKEN
 ```
 
 Install Keystone and Apache HTTP Server with mod_wsgi.
@@ -201,7 +217,7 @@ Create the service entity and API endpoints. First set up the environment variab
 
 ```bash
 vim admin   ## set environment variables
-export OS_TOKEN=2d3c132acf773c01838e
+export OS_TOKEN=EXAMPLE_BOOTSTRAP_TOKEN
 export OS_URL=http://controller:35357/v3
 export OS_IDENTITY_API_VERSION=3
 source admin
@@ -455,3 +471,9 @@ openstack image create "cirros" --file cirros-0.3.4-x86_64-disk.img --disk-forma
 | 9866bbe8-5efb-43e4-9c22-3984a63276c8 | cirros | active |
 +--------------------------------------+--------+--------+
 ```
+
+## References
+
+- [OpenStackClient Image v2 commands](https://docs.openstack.org/python-openstackclient/latest/cli/command-objects/image/v2/index.html)
+- [Keystone installation and database configuration](https://docs.openstack.org/keystone/latest/install/keystone-install-rdo.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1844084)

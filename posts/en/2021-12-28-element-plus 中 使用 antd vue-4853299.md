@@ -1,5 +1,5 @@
 ---
-title: "Using Ant Design Vue with Element Plus"
+title: "Using Element Plus and Ant Design Vue Together in Vue 3"
 date: "2021-12-28 17:54:12"
 category: "vue"
 source: "https://blog.51cto.com/hequan/4853299"
@@ -11,9 +11,29 @@ lang: "en"
 
 > **Technical notes**
 >
-> The example is based on Vue 3 + ant-design-vue 2.x (with the stylesheet `ant-design-vue/dist/antd.css`). Starting from ant-design-vue 3.x, the stylesheet changed to `dist/reset.css`, which `dist/antd.css` was migrated into (4.x went further and moved to cssinjs, with no need to manually import the full stylesheet), so pay attention to adjusting the import path when upgrading. Mixing the two component libraries significantly increases the bundle size and leads to inconsistent theming; it is only recommended for a transition period — in the long run it is best to converge on one of them.
+> This example uses an older Ant Design Vue stylesheet entry. Check the installed package for supported entry points and verify that global resets leave the other library’s components intact.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Vue app"]
+    B["Element Plus"]
+    C["Ant Design Vue"]
+    D["Root component"]
+    E["Page mount"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Place a button and a dialog from each library on one page. Inspect stylesheet order, keyboard focus and overlay stacking. Compare bundle sizes before and after adding the second library to decide whether to register only the components in use.
 
 #### main.js
 
@@ -58,3 +78,8 @@ import 'ant-design-vue/dist/antd.css';
 
    .use(Antd)
 ```
+
+## References
+
+- [Registering Vue plugins](https://vuejs.org/guide/reusability/plugins.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/4853299)
