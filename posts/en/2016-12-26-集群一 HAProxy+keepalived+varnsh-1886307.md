@@ -1,5 +1,5 @@
 ---
-title: "Clustering, Part 1: HAProxy+keepalived+varnish"
+title: "Cluster Setup, Part 1 — High Availability with HAProxy, Keepalived and Varnish"
 date: "2016-12-26 20:03:26"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/1886307"
@@ -7,29 +7,39 @@ lang: "en"
 ---
 > **About this post**
 >
-> First post in the cluster series: two HAProxy front ends use keepalived for VRRP
-> master/backup (VIP 192.168.50.200, with automatic failover that triggers an email
-> alert script). HAProxy serves a stats admin page on port 9091 and, on port 80,
-> forwards requests to two Varnish nodes (9527) using URL-based consistent hashing;
-> Varnish load-balances to four web/app backends via the directors module, with
-> health probes, static/dynamic request separation, a PURGE ACL, compression, and
-> cache TTLs configured in VCL. Finally, varnishadm is used to load the
-> configuration and check backend health.
+> First post in the cluster series: two HAProxy front ends use keepalived for VRRP master/backup (VIP 192.168.50.200, with automatic failover that triggers an email alert script). HAProxy serves a stats admin page on port 9091 and, on port 80, forwards requests to two Varnish nodes (9527) using URL-based consistent hashing; Varnish load-balances to four web/app backends via the directors module, with health probes, static/dynamic request separation, a PURGE ACL, compression, and cache TTLs configured in VCL. Finally, varnishadm is used to load the configuration and check backend health.
 
 > **Technical notes**
 >
-> CentOS 7 reached end of life (EOL) on June 30, 2024; migrating to Rocky Linux 9 /
-> AlmaLinux 9 or the Chinese openEuler is recommended.
+> CentOS 7 reached end of life (EOL) on June 30, 2024; migrating to Rocky Linux 9 / AlmaLinux 9 or the Chinese openEuler is recommended.
 >
-> The alert email script changemail.py uses Python 2 syntax (`from email.MIMEText`,
-> `reload(sys)`, `print 'OK'`); under Python 3 it must be changed to
-> `from email.mime.text import MIMEText` and the setdefaultencoding call removed.
+> The alert email script changemail.py uses Python 2 syntax (`from email.MIMEText`, `reload(sys)`, `print 'OK'`); under Python 3 it must be changed to `from email.mime.text import MIMEText` and the setdefaultencoding call removed.
 >
-> The VCL uses Varnish 4.0 syntax (`import directors`, `vcl_backend_response`);
-> newer Varnish versions (6/7.x) have adjusted syntax details, so consult the
-> official upgrade notes when upgrading.
+> The VCL uses Varnish 4.0 syntax (`import directors`, `vcl_backend_response`); newer Varnish versions (6/7.x) have adjusted syntax details, so consult the official upgrade notes when upgrading.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Frontend VIP"]
+    B["Active HAProxy"]
+    C["Varnish 1"]
+    D["Varnish 2"]
+    E["Backend pool"]
+    F["Health checks"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> E
+    F --> E
+```
+
+## Practical notes
+
+Repeat requests for a cacheable asset and a signed-in page, recording which Varnish node HAProxy selects. Origin traffic should drop for the warm asset, while personalized responses must remain isolated per user. During failover, measure VIP recovery time and backend errors separately.
 
 ## 1. Deploy HAProxy (2 nodes)
 
@@ -436,3 +446,8 @@ web2(192.168.50.59,,80)        2      probe      Sick 0/5
 app1(192.168.50.60,,80)        2      probe      Sick 0/5
 app2(192.168.50.61,,80)        2      probe      Sick 0/5
 ```
+
+## References
+
+- [Varnish backends and health checks](https://varnish-cache.org/docs/trunk/users-guide/vcl-backends.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1886307)

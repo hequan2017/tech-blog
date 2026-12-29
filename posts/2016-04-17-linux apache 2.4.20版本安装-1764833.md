@@ -1,26 +1,40 @@
 ---
-title: "linux apache 2.4.20版本安装"
+title: "在 CentOS 6.7 编译 Apache HTTP Server 2.4.20"
 date: "2016-04-17 20:48:01"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1764833"
 ---
 > **内容介绍**
 >
-> 本文记录在 CentOS 6.7（64 位）上源码编译安装 Apache httpd 2.4.20 的完整过程:
-> 先 yum 安装 gcc、gcc-c++、make、zlib-devel 等基础依赖,并说明 apr、apr-util、
-> apr-iconv 三个依赖包各自的作用;再依次编译安装 apr 1.5.2、apr-iconv 1.2.1、
-> apr-util 1.5.4 与 pcre 8.38;然后以 --enable-deflate/expires/headers/rewrite、
-> --enable-modules=most、--with-mpm=worker 等参数编译 httpd 2.4.20,最后用
-> apachectl -v 验证版本、启动服务,并在 /etc/sysconfig/iptables 中放行 80 端口。
+> 本文记录在 CentOS 6.7（64 位）上源码编译安装 Apache httpd 2.4.20 的完整过程:先 yum 安装 gcc、gcc-c++、make、zlib-devel 等基础依赖,并说明 apr、apr-util、apr-iconv 三个依赖包各自的作用;再依次编译安装 apr 1.5.2、apr-iconv 1.2.1、apr-util 1.5.4 与 pcre 8.38;然后以 --enable-deflate/expires/headers/rewrite、--enable-modules=most、--with-mpm=worker 等参数编译 httpd 2.4.20,最后用 apachectl -v 验证版本、启动服务,并在 /etc/sysconfig/iptables 中放行 80 端口。
 
 > **技术备注**
 >
-> CentOS 6 已于 2020 年 11 月停止维护（EOL）;Apache 2.4.20 为 2016 年版本,此后
-> 2.4.x 修复了多个安全漏洞,生产环境应使用最新的 2.4.x。文中的镜像下载直链已
-> 全部失效,Apache 系列源码包可从官方归档 archive.apache.org 获取。防火墙部分
-> 的 iptables 语法仅适用于启用 iptables 服务的系统,新发行版默认为 firewalld。
+> CentOS 6 已于 2020 年 11 月停止维护（EOL）;Apache 2.4.20 为 2016 年版本,此后 2.4.x 修复了多个安全漏洞,生产环境应使用最新的 2.4.x。文中的镜像下载直链已全部失效,Apache 系列源码包可从官方归档 archive.apache.org 获取。防火墙部分的 iptables 语法仅适用于启用 iptables 服务的系统,新发行版默认为 firewalld。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["APR 与 APR-util"]
+    B["PCRE"]
+    C["httpd 源码配置"]
+    D["worker MPM"]
+    E["模块清单"]
+    F["启动校验"]
+    A --> C
+    B --> C
+    C --> D
+    C --> E
+    D --> F
+    E --> F
+```
+
+## 实践要点
+
+使用同一安装目录里的 `httpd -V` 和 `httpd -M`，分别确认编译参数和加载模块。若配置引用了重写规则，检查模块清单中是否存在 `rewrite_module`，再进行语法测试。
 
 ## 1. 环境与基础依赖
 
@@ -164,3 +178,8 @@ vi /etc/sysconfig/iptables
 -A OUTPUT -p tcp --sport 80 -j ACCEPT
 -A INPUT -p tcp --dport 80 -j ACCEPT
 ```
+
+## 参考资料
+
+- [Apache httpd 参数与模块检查](https://httpd.apache.org/docs/2.4/programs/httpd.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1764833)

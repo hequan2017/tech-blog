@@ -1,5 +1,5 @@
 ---
-title: "nvidia-docker + helm + cuda + gpu_burn"
+title: "Configuring Kubernetes GPU Nodes and Testing CUDA"
 date: "2024-08-01 17:51:49"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/11633590"
@@ -7,21 +7,33 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post records the process of setting up a Kubernetes GPU node environment: first install
-> nvidia-container-toolkit and nvidia-docker2, and configure Docker and
-> containerd to use the NVIDIA runtime; then install the Helm binary and the CUDA 12.4
-> toolchain; finally, use gpu-burn to run a 100-second double-precision stress test on the GPU for verification.
+> This post records the process of setting up a Kubernetes GPU node environment: first install nvidia-container-toolkit and nvidia-docker2, and configure Docker and containerd to use the NVIDIA runtime; then install the Helm binary and the CUDA 12.4 toolchain; finally, use gpu-burn to run a 100-second double-precision stress test on the GPU for verification.
 
 > **Technical notes**
 >
-> The nvidia-docker project has been renamed NVIDIA Container Toolkit; nvidia-docker2
-> is the legacy package name, and new environments only need to install
-> nvidia-container-toolkit. The nvidia-docker.repo source URL used in this post is now
-> deprecated. gpu-burn is an open-source GPU stress-test tool;
-> `-d` means double precision and `100` is the duration in seconds; this post only installs the Helm binary,
-> with no chart deployment involved. Newer Kubernetes versions use containerd as the default runtime, so pay attention to the configuration.
+> This lab configures both Docker and containerd. The kubelet’s CRI endpoint determines the runtime in use. Match the NVIDIA Container Toolkit to the driver and runtime. Installing the Helm binary alone does not deploy a GPU device plugin.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Host driver"]
+    B["Container Toolkit"]
+    C["Container runtime"]
+    D["Device plugin"]
+    E["GPU workload"]
+    A --> B
+    B --> C
+    A --> D
+    C --> E
+    D --> E
+```
+
+## Practical notes
+
+Test the host, container and scheduler separately. After the host stress test, check which GPUs a test container can see and inspect the node’s allocatable resources. If `nvidia.com/gpu` is missing, investigate the [GPU device plugin](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/) before repeating the benchmark.
 
 ## 1. Install the NVIDIA Container Runtime
 
@@ -108,3 +120,8 @@ cd gpu-burn
 make
 ./gpu_burn -d 100
 ```
+
+## References
+
+- [NVIDIA Container Toolkit installation](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/11633590)

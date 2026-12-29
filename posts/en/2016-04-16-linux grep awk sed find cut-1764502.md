@@ -1,5 +1,5 @@
 ---
-title: "Linux Text Processing: grep, awk, sed, find, cut"
+title: "Linux Text Processing with grep, awk, sed, find and cut"
 date: "2016-04-16 16:12:06"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1764502"
@@ -7,28 +7,36 @@ lang: "en"
 ---
 > **About this post**
 >
-> Quick-reference notes on the five text-processing tools: grep's basic regular
-> expressions (^ $ . * [] \? \{m,n\} \< \> \(\) grouping, etc.) together with
-> options such as -v/-o/-i/-A/-B/-C/-E; sed's -n/-e/-f/-r/-i options and its
-> a/c/d/i/p/s commands; awk in depth — syntax structure, BEGIN/END, the -F/-v
-> parameters, the NR/FNR/FS/OFS/NF/RS/ORS built-in variables, associative and
-> multidimensional arrays, reading shell variables, getline, output redirection,
-> pipes, and calling shell commands via system; find by name/permissions/owner/
-> type/size/time (-amin/-atime/-cmin/-ctime/-mmin/-mtime) plus -exec/-ok;
-> and cut's three positioning methods — by byte (-b), character (-c), and
-> field (-d/-f) — with detailed examples and their shortcomings.
+> Quick-reference notes on the five text-processing tools: grep's basic regular expressions (^ $ . * [] \? \{m,n\} \< \> \(\) grouping, etc.) together with options such as -v/-o/-i/-A/-B/-C/-E; sed's -n/-e/-f/-r/-i options and its a/c/d/i/p/s commands; awk in depth — syntax structure, BEGIN/END, the -F/-v parameters, the NR/FNR/FS/OFS/NF/RS/ORS built-in variables, associative and multidimensional arrays, reading shell variables, getline, output redirection, pipes, and calling shell commands via system; find by name/permissions/owner/ type/size/time (-amin/-atime/-cmin/-ctime/-mmin/-mtime) plus -exec/-ok; and cut's three positioning methods — by byte (-b), character (-c), and field (-d/-f) — with detailed examples and their shortcomings.
 
 > **Technical notes**
 >
-> The material comes from classic tutorials of around 2009 (Vbird's Linux
-> Private Kitchen, "UNIX Shells By Example", etc.); the commands themselves are
-> still in use today. Three updates: modern distributions now configure a
-> `--color=auto` alias for grep by default; the remark that "awk iterates arrays
-> in the same order as python dicts" was based on pre-3.6 Python — Python 3.7+
-> dicts guarantee insertion-order iteration; and `sort +1` in the examples is
-> old-style syntax — with GNU sort it should be written as `sort -k2`.
+> The material comes from classic tutorials of around 2009 (Vbird's Linux Private Kitchen, "UNIX Shells By Example", etc.); the commands themselves are still in use today. Three updates: modern distributions now configure a `--color=auto` alias for grep by default; the remark that "awk iterates arrays in the same order as python dicts" was based on pre-3.6 Python — Python 3.7+ dicts guarantee insertion-order iteration; and `sort +1` in the examples is old-style syntax — with GNU sort it should be written as `sort -k2`.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["find files"]
+    B["grep lines"]
+    C["sed substitutions"]
+    D["awk field processing"]
+    E["cut columns"]
+    F["Check output"]
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    C --> F
+    D --> F
+    E --> F
+```
+
+## Practical notes
+
+Feed `alpha  beta` with two spaces to both tools. Default `awk` sees `beta` as field two, while `cut -d ' ' -f2` returns an empty field. The difference comes from how each handles repeated delimiters.
 
 ## 1. grep
 
@@ -776,3 +784,8 @@ Try `cut --help' for more information.
 You guessed it: handling runs of multiple spaces.
 
 If some fields in a file are separated by several spaces, cut becomes a bit of a hassle, because cut is only good at handling text "separated by a single character".
+
+## References
+
+- [POSIX awk field processing](https://man7.org/linux/man-pages/man1/awk.1p.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1764502)

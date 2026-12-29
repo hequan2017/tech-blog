@@ -1,5 +1,5 @@
 ---
-title: "Linux inotify+rsync"
+title: "Cross-Host File Delivery with inotify and rsync"
 date: "2016-04-15 17:56:10"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1764262"
@@ -7,27 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post demonstrates the complete deployment of an inotify+rsync real-time
-> synchronization solution on CentOS 6.5: on the destination server (the rsync
-> daemon side), check/install rsync, write /etc/rsyncd.conf and explain each
-> field line by line (uid, max connections, log format, module parameters,
-> auth users, secrets file, hosts allow, etc.), create the authentication
-> password file and the motd, and start the daemon; on the update-source
-> server (the client), list the filesystem events inotify can monitor, install
-> inotify-tools from source, write an inotifywait monitoring script for
-> event-triggered automatic pushing, and finally run a synchronization test,
-> with an inotify and rsync parameter quick reference attached.
+> This post demonstrates the complete deployment of an inotify+rsync real-time synchronization solution on CentOS 6.5: on the destination server (the rsync daemon side), check/install rsync, write /etc/rsyncd.conf and explain each field line by line (uid, max connections, log format, module parameters, auth users, secrets file, hosts allow, etc.), create the authentication password file and the motd, and start the daemon; on the update-source server (the client), list the filesystem events inotify can monitor, install inotify-tools from source, write an inotifywait monitoring script for event-triggered automatic pushing, and finally run a synchronization test, with an inotify and rsync parameter quick reference attached.
 
 > **Technical notes**
 >
-> CentOS 6 reached end of life (EOL) in November 2020; for production
-> environments, migrating to Rocky Linux / AlmaLinux / Ubuntu LTS is
-> recommended. On newer distributions, the rsync daemon should be managed by
-> systemd rather than the /etc/rc.local approach used in this post;
-> hosts allow accepts both 192.168.10.0/24 and
-> 192.168.10.0/255.255.255.0 notations, which have the same effect.
+> CentOS 6 reached end of life (EOL) in November 2020; for production environments, migrating to Rocky Linux / AlmaLinux / Ubuntu LTS is recommended. On newer distributions, the rsync daemon should be managed by systemd rather than the /etc/rc.local approach used in this post; hosts allow accepts both 192.168.10.0/24 and 192.168.10.0/255.255.255.0 notations, which have the same effect.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Source host changes"]
+    B["inotifywait"]
+    C["Event handler"]
+    D["rsync client"]
+    E["Destination daemon"]
+    F["Target directory"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## Practical notes
+
+Test a direct write to the final file and a save that renames a temporary file into place. If the second update is missed, check whether the watcher covers moves into the directory. Verify the final name and content checksum at the destination.
 
 ## 1. System Environment
 
@@ -343,3 +350,9 @@ Put the files to be updated on the update-source server, and inotify+rsync will 
 - **`--password-file=FILE` get the password from FILE**
 - `--bwlimit=KBPS` limit I/O bandwidth, KBytes per second
 - `-h, --help` show help information
+
+## References
+
+- [inotify events and queue overflow](https://man7.org/linux/man-pages/man7/inotify.7.html)
+- [rsync transfer options and path semantics](https://man7.org/linux/man-pages/man1/rsync.1.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1764262)

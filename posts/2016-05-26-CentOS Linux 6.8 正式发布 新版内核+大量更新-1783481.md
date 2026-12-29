@@ -1,23 +1,37 @@
 ---
-title: "CentOS Linux 6.8 正式发布 新版内核+大量更新"
+title: "CentOS Linux 6.8 发布回顾与内核更新"
 date: "2016-05-26 15:27:54"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1783481"
 ---
 > **内容介绍**
 >
-> 本文转载 CentOS Linux 6.8 正式发布的消息：基于 RHEL 6.8 打造，搭载
-> Linux 2.6.32 内核，XFS 支持 300TB 存储，NetworkManager 改用 libreswan
-> 替代 Openswan；同时默认禁用 SSLv2/SSLv3、支持 TLS 1.2，并更新
-> LibreOffice、Squid 等应用。
+> 本文转载 CentOS Linux 6.8 正式发布的消息：基于 RHEL 6.8 打造，搭载 Linux 2.6.32 内核，XFS 支持 300TB 存储，NetworkManager 改用 libreswan 替代 Openswan；同时默认禁用 SSLv2/SSLv3、支持 TLS 1.2，并更新 LibreOffice、Squid 等应用。
 
 > **技术备注**
 >
-> CentOS 6.8 属于历史版本，CentOS 6 系列已于 2020 年 11 月 EOL；生产
-> 环境建议迁移至 Rocky Linux、AlmaLinux 或 Ubuntu LTS，文中下载地址
-> 已指向 CentOS 官方最新版本页。
+> CentOS 6.8 属于历史版本，CentOS 6 系列已于 2020 年 11 月 EOL；生产环境建议迁移至 Rocky Linux、AlmaLinux 或 Ubuntu LTS，文中下载地址已指向 CentOS 官方最新版本页。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["RHEL 6.8"]
+    B["CentOS Linux 6.8"]
+    C["内核与存储"]
+    D["网络与加密"]
+    E["桌面与应用"]
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+```
+
+## 实践要点
+
+旧系统盘点时同时记录 `/etc/centos-release`、`uname -r` 和已安装的内核包版本。若新内核包已经安装，运行中的内核仍可能是上次启动加载的版本，迁移前需要分开核对。
 
 ## 1. 发布概要
 
@@ -46,3 +60,8 @@ CentOS Linux 6.8还包含了许多应用程序的更新，其中包括长期支�
 ```text
 https://www.centos.org/download/
 ```
+
+## 参考资料
+
+- [CentOS Linux 维护终止说明](https://www.centos.org/centos-linux-eol/)
+- [51CTO 原文](https://blog.51cto.com/hequan/1783481)

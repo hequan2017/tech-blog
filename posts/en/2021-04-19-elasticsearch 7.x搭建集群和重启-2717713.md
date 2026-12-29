@@ -1,5 +1,5 @@
 ---
-title: "Setting Up and Safely Restarting an Elasticsearch 7.x Cluster"
+title: "Deploying and Restarting a Three-Node Elasticsearch 7.3 Cluster"
 date: "2021-04-19 14:28:28"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/2717713"
@@ -11,9 +11,32 @@ lang: "en"
 
 > **Technical notes**
 >
-> The examples were written against Elasticsearch 7.3.2 and CentOS 7; CentOS 7 reached EOL on June 30, 2024, and Elasticsearch 7.x is no longer updated either. For production, consider migrating to Rocky Linux/AlmaLinux and upgrading to Elasticsearch 8.x (which requires handling the changes of security authentication and TLS being enabled by default). The original configuration snippet lacks the keys for `cluster.name` and `node.name`, and the `discovery.zen.*` parameters have been replaced by `discovery.seed_hosts` / `cluster.initial_master_nodes` in 7.x.
+> This is an Elasticsearch 7.3.2 configuration. Later releases removed `synced flush`, so follow the restart procedure for your release. Avoid unrestricted cross-origin access and anonymous management endpoints. Record and restore the previous shard allocation policy.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Seed hosts"]
+    B["Initial election"]
+    C["Cluster UUID"]
+    D["Rolling restart"]
+    E["Shard recovery"]
+    F["Health check"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## Practical notes
+
+Remove `cluster.initial_master_nodes` from every node after the first successful bootstrap. Before a rolling restart, record the cluster UUID, node count and unassigned shard count. Check that each returning node joined the same cluster and that shard recovery is progressing before moving on.
+
+## Example
 
 ```shell
 yum install java-11-openjdk-devel.x86_64
@@ -22,13 +45,16 @@ echo vm.max_map_count=655360 >> /etc/sysctl.conf
 sysctl -p
 
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.3.2-linux-x86_64.tar.gz
-tar -zxvf elasticsearch-7.3.2.tar.gz
+tar -zxvf elasticsearch-7.3.2-linux-x86_64.tar.gz
 mv elasticsearch-7.3.2 /data
 adduser es
 chown -R es /data/elasticsearch-7.3.2
 
-bin/elasticsearch
+```
 
+`elasticsearch.yml`
+
+```yaml
 cluster.name: es-cluster
 node.name: test1
 node.master: true
@@ -50,6 +76,10 @@ http.cors.allow-origin: "*"
 ```
 
 ```shell
+bin/elasticsearch
+```
+
+```shell
 curl -XGET http://192.168.100.101:9200/_cat/health?v
 
 curl -XGET http://192.168.100.103:9200/_cat/nodes?v
@@ -58,7 +88,7 @@ curl -XGET http://192.168.100.101:9200/_cat/indices?v
 
 curl -XPUT http://192.168.100.102:9200/cmdb/user/4 -d "{\"email\":\"test@\",\"name\":\"test\",\"username\":\"@test\"}"  -H "Content-Type: application/json"
 
-curl -XGET http://192.168.100.101:9200/cmdb/user/1
+curl -XGET http://192.168.100.101:9200/cmdb/user/4
 ```
 
 ```shell
@@ -92,3 +122,8 @@ curl -XPUT http://192.168.100.102:9200/_cluster/settings -d '{
 Status: green
 curl -XGET http://192.168.100.101:9200/_cat/health?v
 ```
+
+## References
+
+- [Bootstrapping an Elasticsearch cluster](https://www.elastic.co/docs/deploy-manage/distributed-architecture/discovery-cluster-formation/modules-discovery-bootstrap-cluster)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2717713)

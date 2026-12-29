@@ -1,31 +1,44 @@
 ---
-title: "集群一 HAProxy+keepalived+varnsh"
+title: "集群搭建（一）HAProxy、Keepalived 与 Varnish 高可用入口"
 date: "2016-12-26 20:03:26"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/1886307"
 ---
 > **内容介绍**
 >
-> 集群系列第一篇：两台 HAProxy 前端用 keepalived 做 VRRP 主备（VIP
-> 192.168.50.200，故障自动切换并触发邮件告警脚本），HAProxy 以 9091 端口
-> 提供 stats 管理页、80 端口按 URL 一致性哈希把请求转发给两台 Varnish
-> （9527）；Varnish 通过 directors 模块负载均衡到 web/app 四台后端，VCL
-> 中配置健康探测、动静分离、PURGE ACL、压缩与缓存时长，最后用 varnishadm
-> 加载配置并查看后端健康状态。
+> 集群系列第一篇：两台 HAProxy 前端用 keepalived 做 VRRP 主备（VIP 192.168.50.200，故障自动切换并触发邮件告警脚本），HAProxy 以 9091 端口提供 stats 管理页、80 端口按 URL 一致性哈希把请求转发给两台 Varnish（9527）；Varnish 通过 directors 模块负载均衡到 web/app 四台后端，VCL 中配置健康探测、动静分离、PURGE ACL、压缩与缓存时长，最后用 varnishadm 加载配置并查看后端健康状态。
 
 > **技术备注**
 >
-> CentOS 7 已于 2024 年 6 月 30 日停止维护(EOL),建议迁移至 Rocky Linux 9 /
-> AlmaLinux 9 或国产 openEuler。
+> CentOS 7 已于 2024 年 6 月 30 日停止维护(EOL),建议迁移至 Rocky Linux 9 / AlmaLinux 9 或国产 openEuler。
 >
-> 报警邮件脚本 changemail.py 为 Python 2 语法（`from email.MIMEText`、
-> `reload(sys)`、`print 'OK'`），Python 3 下需改为
-> `from email.mime.text import MIMEText` 并删除 setdefaultencoding。
+> 报警邮件脚本 changemail.py 为 Python 2 语法（`from email.MIMEText`、`reload(sys)`、`print 'OK'`），Python 3 下需改为 `from email.mime.text import MIMEText` 并删除 setdefaultencoding。
 >
-> VCL 为 Varnish 4.0 语法（`import directors`、`vcl_backend_response`），
-> 新版 Varnish（6/7.x）语法细节有调整，升级时需对照官方升级说明。
+> VCL 为 Varnish 4.0 语法（`import directors`、`vcl_backend_response`），新版 Varnish（6/7.x）语法细节有调整，升级时需对照官方升级说明。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["入口 VIP"]
+    B["活动 HAProxy"]
+    C["Varnish 一"]
+    D["Varnish 二"]
+    E["后端池"]
+    F["健康探测"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> E
+    F --> E
+```
+
+## 实践要点
+
+选取一个可缓存的静态资源和一个带登录状态的页面，分别重复请求并核对 HAProxy 选中的 Varnish 节点。静态资源预热后应减少回源，个性化响应不能在用户之间复用。主备切换时另行记录 VIP 恢复时间和后端错误率。
 
 ## 1. 部署 HAProxy（2 台）
 
@@ -431,3 +444,8 @@ web2(192.168.50.59,,80)        2      probe      Sick 0/5
 app1(192.168.50.60,,80)        2      probe      Sick 0/5
 app2(192.168.50.61,,80)        2      probe      Sick 0/5
 ```
+
+## 参考资料
+
+- [Varnish 后端与健康检查](https://varnish-cache.org/docs/trunk/users-guide/vcl-backends.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1886307)

@@ -1,20 +1,41 @@
 ---
-title: "k8s  部署nginx    Deployment/StatefulSet    sc"
+title: "Kubernetes 中的 NGINX 多副本共享 NFS 卷"
 date: "2022-09-07 16:59:43"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/5659413"
 ---
 > **内容介绍**
 >
-> 本文演示在 Kubernetes 中通过 NFS StorageClass 动态供给 PV，部署 Nginx 应用。包含一个 PVC 申请 1000Mi 共享存储，以及 Deployment（可替换为 StatefulSet）挂载该 PVC 到 `/usr/share/nginx/html` 的完整 YAML 示例。
->
+> 在 Kubernetes 中使用一个 1000 MiB 的共享 PVC，为三个 NGINX 副本挂载同一份网站目录。
+
 > **技术备注**
 >
-> NFS 动态供给需提前部署 nfs-subdir-external-provisioner；ReadWriteMany 模式依赖 NFS 服务端支持。StatefulSet 与 Deployment 在此场景差异不大，仅当需要稳定网络标识或有序扩缩容时才必须使用 StatefulSet。
+> 先确认 `nfs-client` 的供给器可用，且共享存储允许多节点读写。若需要稳定的网络标识，应为 StatefulSet 配置 `serviceName` 和对应的无头 Service，不能仅替换 `kind` 字段。
 
 ---
 
-```shell
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Deployment"]
+    B["三个 NGINX 副本"]
+    C["共享 PVC"]
+    D["动态 PV"]
+    E["NFS 目录"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+三个副本都引用 `nginx-web-claim`，挂载后镜像自带的首页会被卷内容遮住。在共享目录放一个带版本号的测试页，分别向三个 Pod 请求它。若只有部分副本内容不同，逐一核对挂载点和绑定的 PVC，避免被 Service 的轮询结果误导。
+
+## 示例
+
+```yaml
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
@@ -28,7 +49,7 @@ spec:
       storage: 1000Mi
 ---
 apiVersion: apps/v1
-kind: Deployment  ## 这里也可以写成 StatefulSet
+kind: Deployment
 metadata:
   name: web-1
 spec:
@@ -54,3 +75,8 @@ spec:
         persistentVolumeClaim:
           claimName: nginx-web-claim
 ```
+
+## 参考资料
+
+- [Kubernetes 有状态工作负载](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
+- [51CTO 原文](https://blog.51cto.com/hequan/5659413)

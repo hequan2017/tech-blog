@@ -1,27 +1,39 @@
 ---
-title: "linux  inotify+rsync"
+title: "部署 inotify 与 rsync 实现跨主机文件推送"
 date: "2016-04-15 17:56:10"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1764262"
 ---
 > **内容介绍**
 >
-> 本文完整演示 CentOS 6.5 下 inotify+rsync 实时同步方案的部署:在目的服务器
-> （rsync 服务端）检查/安装 rsync、编写 /etc/rsyncd.conf 并逐条解释 uid、
-> max connections、log format 各字段、模块参数、auth users、secrets file、
-> hosts allow 等,建立认证密码文件、motd 并启动 daemon;在更新源服务器
-> （客户端）列出 inotify 可监控的事件、源码安装 inotify-tools、编写
-> inotifywait 监控脚本实现事件触发的自动推送,最后做同步测试,并附 inotify 与
-> rsync 参数速查表。
+> 本文完整演示 CentOS 6.5 下 inotify+rsync 实时同步方案的部署:在目的服务器（rsync 服务端）检查/安装 rsync、编写 /etc/rsyncd.conf 并逐条解释 uid、max connections、log format 各字段、模块参数、auth users、secrets file、hosts allow 等,建立认证密码文件、motd 并启动 daemon;在更新源服务器（客户端）列出 inotify 可监控的事件、源码安装 inotify-tools、编写 inotifywait 监控脚本实现事件触发的自动推送,最后做同步测试,并附 inotify 与 rsync 参数速查表。
 
 > **技术备注**
 >
-> CentOS 6 已于 2020 年 11 月停止维护（EOL）,生产环境建议迁移至 Rocky Linux /
-> AlmaLinux / Ubuntu LTS。新发行版上 rsync daemon 建议由 systemd 管理,而非文中
-> 的 /etc/rc.local 方式;hosts allow 支持 192.168.10.0/24 与
-> 192.168.10.0/255.255.255.0 两种写法,效果相同。
+> CentOS 6 已于 2020 年 11 月停止维护（EOL）,生产环境建议迁移至 Rocky Linux / AlmaLinux / Ubuntu LTS。新发行版上 rsync daemon 建议由 systemd 管理,而非文中的 /etc/rc.local 方式;hosts allow 支持 192.168.10.0/24 与 192.168.10.0/255.255.255.0 两种写法,效果相同。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["源主机文件变更"]
+    B["inotifywait"]
+    C["事件处理脚本"]
+    D["rsync 客户端"]
+    E["目标主机守护进程"]
+    F["目标目录"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## 实践要点
+
+分别测试直接写入最终文件和先写临时文件再改名两种保存方式。第二种方式若漏传，检查监听事件是否覆盖移入目录的操作，并在目标端核对最终文件名和内容摘要。
 
 ## 1. 系统环境
 
@@ -338,3 +350,9 @@ rsync -vzrtopg --delete --progress /data/ hequan@192.168.10.10::hequan \
 - **`--password-file=FILE` 从 FILE 中得到密码**
 - `--bwlimit=KBPS` 限制 I/O 带宽,KBytes per second
 - `-h, --help` 显示帮助信息
+
+## 参考资料
+
+- [inotify 事件与队列溢出](https://man7.org/linux/man-pages/man7/inotify.7.html)
+- [rsync 同步选项与路径语义](https://man7.org/linux/man-pages/man1/rsync.1.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1764262)

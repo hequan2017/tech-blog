@@ -19,153 +19,153 @@
 
 **2024 年**
 
-- 12-25 · [kvm的安装 部署 测试 网络](<posts/2024-12-25-kvm的安装 部署 测试 网络-12930481.md>)
+- 12-25 · [KVM 虚拟机安装、克隆与网桥配置](<posts/2024-12-25-kvm的安装 部署 测试 网络-12930481.md>)
 
 **2023 年**
 
-- 02-09 · [h3c 交换机 策划路由](<posts/2023-02-09-h3c 交换机 策划路由-6047016.md>)
+- 02-09 · [H3C 交换机策略路由与 ACL 分流](<posts/2023-02-09-h3c 交换机 策划路由-6047016.md>)
 
 **2022 年**
 
-- 11-09 · [自定义centos](posts/2022-11-09-自定义centos-5838986.md)
-- 08-10 · [centos 自动 部署 系统 U盘](<posts/2022-08-10-centos 自动 部署 系统 U盘-5563487.md>)
-- 05-17 · [FRRouting  部署](<posts/2022-05-17-FRRouting 部署-5299286.md>)
+- 11-09 · [定制 CentOS 安装镜像与 RPM 软件组](posts/2022-11-09-自定义centos-5838986.md)
+- 08-10 · [用 Kickstart 制作 CentOS 7 自动安装 U 盘](<posts/2022-08-10-centos 自动 部署 系统 U盘-5563487.md>)
+- 05-17 · [在 CentOS 上部署 FRRouting 并检查路由](<posts/2022-05-17-FRRouting 部署-5299286.md>)
 
 **2020 年**
 
-- 10-24 · [jenkins 流水线控制 发布回滚jar包](<posts/2020-10-24-jenkins 流水线控制 发布回滚jar包-2543374.md>)
+- 10-24 · [用 Jenkins Pipeline 发布与回滚 JAR 包](<posts/2020-10-24-jenkins 流水线控制 发布回滚jar包-2543374.md>)
 
 **2018 年**
 
-- 02-23 · [gitlab 10.4.4  Centos7 安装](<posts/2018-02-23-gitlab 10.4.4 Centos7 安装-2072267.md>)
-- 01-30 · [Web压力测试](posts/2018-01-30-Web压力测试-2066839.md)
-- 01-30 · [内核TCP/IP优化](<posts/2018-01-30-内核TCP IP优化-2066868.md>)
-- 01-22 · [NFS 共享存储](<posts/2018-01-22-NFS 共享存储-2063689.md>)
-- 01-22 · [rsync+inotify](posts/2018-01-22-rsync+inotify-2063841.md)
-- 01-09 · [php 7.2 编译安装](<posts/2018-01-09-php 7.2 编译安装-2058926.md>)
-- 01-02 · [linux 面试题1 附答案](<posts/2018-01-02-linux 面试题1 附答案-2056571.md>)
+- 02-23 · [CentOS 7 安装 GitLab CE 10.4.4 与配置邮件](<posts/2018-02-23-gitlab 10.4.4 Centos7 安装-2072267.md>)
+- 01-30 · [用 Webbench、ab 和 Siege 分析 Web 压测结果](posts/2018-01-30-Web压力测试-2066839.md)
+- 01-30 · [Linux TCP/IP 内核参数与连接状态调优](<posts/2018-01-30-内核TCP IP优化-2066868.md>)
+- 01-22 · [CentOS 7 NFS 共享存储与属主映射](<posts/2018-01-22-NFS 共享存储-2063689.md>)
+- 01-22 · [rsync 与 inotify 实时同步及定时补偿](posts/2018-01-22-rsync+inotify-2063841.md)
+- 01-09 · [编译 PHP 7.2 并配置 PHP-FPM 进程池](<posts/2018-01-09-php 7.2 编译安装-2058926.md>)
+- 01-02 · [Linux 运维面试题一：MySQL、网络与高可用](<posts/2018-01-02-linux 面试题1 附答案-2056571.md>)
 
 **2017 年**
 
-- 12-29 · [服务器性能分析](posts/2017-12-29-服务器性能分析-2055809.md)
-- 12-28 · [zabbix3.4  监控 DELL 硬件模板  | 中文汉化](<posts/2017-12-28-zabbix3.4 监控 DELL 硬件模板 中文汉化-2055499.md>)
-- 12-28 · [zabbix3.4.4  监控mysql 5.7.20 利用percona 1.1.7](<posts/2017-12-28-zabbix3.4.4 监控mysql 5.7.20 利用percona 1.1.7-2055492.md>)
-- 09-25 · [tomcat8 安装部署--一键版本](<posts/2017-09-25-tomcat8 安装部署--一键版本-1968487.md>)
-- 01-22 · [iptables 默认服务器配置](<posts/2017-01-22-iptables 默认服务器配置-1893677.md>)
+- 12-29 · [用 sysbench、fio 与 mtr 分析服务器性能](posts/2017-12-29-服务器性能分析-2055809.md)
+- 12-28 · [Zabbix 3.4 的 Dell iDRAC 硬件监控中文模板](<posts/2017-12-28-zabbix3.4 监控 DELL 硬件模板 中文汉化-2055499.md>)
+- 12-28 · [用 Percona 模板在 Zabbix 3.4 监控 MySQL 5.7](<posts/2017-12-28-zabbix3.4.4 监控mysql 5.7.20 利用percona 1.1.7-2055492.md>)
+- 09-25 · [Linux 下安装 JDK 8 与 Tomcat 8.0](<posts/2017-09-25-tomcat8 安装部署--一键版本-1968487.md>)
+- 01-22 · [iptables 服务器规则与默认策略检查](<posts/2017-01-22-iptables 默认服务器配置-1893677.md>)
 
 **2016 年**
 
-- 06-14 · [centos7.2系统基本优化](posts/2016-06-14-centos7.2系统基本优化-1789146.md)
-- 05-26 · [CentOS Linux 6.8 正式发布 新版内核+大量更新](<posts/2016-05-26-CentOS Linux 6.8 正式发布 新版内核+大量更新-1783481.md>)
-- 05-25 · [GeoIP最快捷安装](posts/2016-05-25-GeoIP最快捷安装-1783283.md)
-- 05-24 · [[WARNING] [INS-13014] Target environment do not meet some optional requirements.](<posts/2016-05-24-[WARNING] [INS-13014] Target environment do not meet some optional req-1782765.md>)
-- 05-24 · [memcache安装](posts/2016-05-24-memcache安装-1782523.md)
-- 05-23 · [mysql日志+引擎笔记](posts/2016-05-23-mysql日志+引擎笔记-1782212.md)
-- 05-20 · [mysql全备份+增量备份笔记总结](posts/2016-05-20-mysql全备份+增量备份笔记总结-1775333.md)
-- 05-18 · [mysql主从复制](posts/2016-05-18-mysql主从复制-1774806.md)
-- 05-17 · [mysql备份与恢复+ERROR 1046](<posts/2016-05-17-mysql备份与恢复+ERROR 1046-1774511.md>)
-- 05-16 · [mysql数据库应用管理+乱码+字符集](posts/2016-05-16-mysql数据库应用管理+乱码+字符集-1773918.md)
-- 05-15 · [mysql sql](<posts/2016-05-15-mysql sql-1773728.md>)
-- 05-10 · [mysql基础操作](posts/2016-05-10-mysql基础操作-1771935.md)
-- 05-09 · [MySQL安装+多实例](posts/2016-05-09-MySQL安装+多实例-1771596.md)
-- 04-27 · [centos7下mariadb 首次修改密码及忘记密码处理方法](<posts/2016-04-27-centos7下mariadb 首次修改密码及忘记密码处理方法-1768386.md>)
-- 04-27 · [在CENTOS7/RHEL7修改网卡名称](<posts/2016-04-27-在CENTOS7 RHEL7修改网卡名称-1768380.md>)
-- 04-26 · [linux  lnmp安装](<posts/2016-04-26-linux lnmp安装-1768044.md>)
-- 04-26 · [nginx简单配置](posts/2016-04-26-nginx简单配置-1767844.md)
-- 04-25 · [Nginx简单安装](posts/2016-04-25-Nginx简单安装-1767646.md)
-- 04-20 · [lamp搭建](posts/2016-04-20-lamp搭建-1765665.md)
-- 04-19 · [linux 虚拟主机](<posts/2016-04-19-linux 虚拟主机-1765392.md>)
-- 04-17 · [Linux  sersync](<posts/2016-04-17-Linux sersync-1764699.md>)
-- 04-17 · [linux apache 2.4.20版本安装](<posts/2016-04-17-linux apache 2.4.20版本安装-1764833.md>)
-- 04-16 · [linux grep awk sed  find  cut](<posts/2016-04-16-linux grep awk sed find cut-1764502.md>)
-- 04-15 · [Linux inotify](<posts/2016-04-15-Linux inotify-1764193.md>)
-- 04-15 · [linux  inotify+rsync](<posts/2016-04-15-linux inotify+rsync-1764262.md>)
-- 04-15 · [rsync深度实战](posts/2016-04-15-rsync深度实战-1764098.md)
-- 04-14 · [linux rsync](<posts/2016-04-14-linux rsync-1763780.md>)
-- 04-12 · [linux ssh key免密码分发](<posts/2016-04-12-linux ssh key免密码分发-1762853.md>)
-- 04-07 · [linux man中文手册](<posts/2016-04-07-linux man中文手册-1761212.md>)
-- 04-07 · [linux ssh基本](<posts/2016-04-07-linux ssh基本-1761324.md>)
-- 04-06 · [linuxNFS优化及自动挂载autofs](posts/2016-04-06-linuxNFS优化及自动挂载autofs-1760940.md)
-- 04-03 · [linux NFS网络文件系统](<posts/2016-04-03-linux NFS网络文件系统-1759919.md>)
-- 04-01 · [linux权限集中管理和行为日志审计](posts/2016-04-01-linux权限集中管理和行为日志审计-1759231.md)
-- 04-01 · [linux磁盘管理](posts/2016-04-01-linux磁盘管理-1759336.md)
-- 04-01 · [linux网络基础](posts/2016-04-01-linux网络基础-1759297.md)
-- 03-31 · [Linux crond](<posts/2016-03-31-Linux crond-1758943.md>)
-- 03-31 · [linux用户管理](posts/2016-03-31-linux用户管理-1759037.md)
-- 03-30 · [linux文件权限](posts/2016-03-30-linux文件权限-1758598.md)
-- 03-30 · [linux文件类型2](posts/2016-03-30-linux文件类型2-1758337.md)
-- 03-30 · [linux正则表达式BRE](posts/2016-03-30-linux正则表达式BRE-1758538.md)
-- 03-29 · [CentOS镜像使用帮助--yum更新](posts/2016-03-29-CentOS镜像使用帮助--yum更新-1757931.md)
-- 03-29 · [Linux基础命令](posts/2016-03-29-Linux基础命令-1757934.md)
-- 03-29 · [Linux基础操作优化](posts/2016-03-29-Linux基础操作优化-1757932.md)
-- 03-29 · [Linux目录结构](posts/2016-03-29-Linux目录结构-1757935.md)
-- 03-29 · [linux基础命令练习1](posts/2016-03-29-linux基础命令练习1-1758200.md)
-- 03-29 · [linux文件类型](posts/2016-03-29-linux文件类型-1758015.md)
+- 06-14 · [CentOS 7.2 系统初始化与服务配置检查](posts/2016-06-14-centos7.2系统基本优化-1789146.md)
+- 05-26 · [CentOS Linux 6.8 发布回顾与内核更新](<posts/2016-05-26-CentOS Linux 6.8 正式发布 新版内核+大量更新-1783481.md>)
+- 05-25 · [GeoIP 数据库安装与 GeoLite2 迁移要点](posts/2016-05-25-GeoIP最快捷安装-1783283.md)
+- 05-24 · [Oracle 安装告警 INS-13014 与依赖排查](<posts/2016-05-24-[WARNING] [INS-13014] Target environment do not meet some optional req-1782765.md>)
+- 05-24 · [Memcached 多实例安装与 PHP 会话共享](posts/2016-05-24-memcache安装-1782523.md)
+- 05-23 · [MySQL 日志分类与 InnoDB、MyISAM 引擎对比](posts/2016-05-23-mysql日志+引擎笔记-1782212.md)
+- 05-20 · [MySQL 全量备份与 binlog 时间点恢复](posts/2016-05-20-mysql全备份+增量备份笔记总结-1775333.md)
+- 05-18 · [MySQL 双实例复制与同步状态检查](posts/2016-05-18-mysql主从复制-1774806.md)
+- 05-17 · [mysqldump 分库备份、恢复与 ERROR 1046 排查](<posts/2016-05-17-mysql备份与恢复+ERROR 1046-1774511.md>)
+- 05-16 · [MySQL 数据操作与字符集乱码排查](posts/2016-05-16-mysql数据库应用管理+乱码+字符集-1773918.md)
+- 05-15 · [MySQL 建库建表、字符集与账号授权](<posts/2016-05-15-mysql sql-1773728.md>)
+- 05-10 · [MySQL 服务启停、实例识别与账号管理](posts/2016-05-10-mysql基础操作-1771935.md)
+- 05-09 · [MySQL 5.5 安装与同机多实例部署](posts/2016-05-09-MySQL安装+多实例-1771596.md)
+- 04-27 · [CentOS 7 上的 MariaDB 初始密码与账号恢复注意事项](<posts/2016-04-27-centos7下mariadb 首次修改密码及忘记密码处理方法-1768386.md>)
+- 04-27 · [CentOS 7 与 RHEL 7 网卡改名及 MAC 绑定](<posts/2016-04-27-在CENTOS7 RHEL7修改网卡名称-1768380.md>)
+- 04-26 · [从源码搭建 LNMP 与配置 FastCGI 转发](<posts/2016-04-26-linux lnmp安装-1768044.md>)
+- 04-26 · [Nginx 虚拟主机、域名跳转与日志切割](posts/2016-04-26-nginx简单配置-1767844.md)
+- 04-25 · [Nginx 1.9 源码安装与启动验证](posts/2016-04-25-Nginx简单安装-1767646.md)
+- 04-20 · [编译 LAMP 环境并验证 PHP 与 MySQL 连接](posts/2016-04-20-lamp搭建-1765665.md)
+- 04-19 · [Apache 虚拟主机的域名、端口与 IP 匹配](<posts/2016-04-19-linux 虚拟主机-1765392.md>)
+- 04-17 · [用 sersync 监听文件变化并驱动 rsync](<posts/2016-04-17-Linux sersync-1764699.md>)
+- 04-17 · [在 CentOS 6.7 编译 Apache HTTP Server 2.4.20](<posts/2016-04-17-linux apache 2.4.20版本安装-1764833.md>)
+- 04-16 · [Linux 文本处理速查：grep、awk、sed、find 与 cut](<posts/2016-04-16-linux grep awk sed find cut-1764502.md>)
+- 04-15 · [Linux inotify 事件监听与队列溢出处理](<posts/2016-04-15-Linux inotify-1764193.md>)
+- 04-15 · [部署 inotify 与 rsync 实现跨主机文件推送](<posts/2016-04-15-linux inotify+rsync-1764262.md>)
+- 04-15 · [rsync 排除规则与删除同步预演](posts/2016-04-15-rsync深度实战-1764098.md)
+- 04-14 · [rsync 本地复制、SSH 传输与守护进程模式](<posts/2016-04-14-linux rsync-1763780.md>)
+- 04-12 · [SSH 公钥登录与批量文件分发权限控制](<posts/2016-04-12-linux ssh key免密码分发-1762853.md>)
+- 04-07 · [安装中文 man 手册并按章节查阅](<posts/2016-04-07-linux man中文手册-1761212.md>)
+- 04-07 · [Linux SSH 主机身份校验与文件传输](<posts/2016-04-07-linux ssh基本-1761324.md>)
+- 04-06 · [NFS 挂载参数测试与 autofs 按需挂载](posts/2016-04-06-linuxNFS优化及自动挂载autofs-1760940.md)
+- 04-03 · [Linux NFS 服务部署、导出权限与客户端挂载](<posts/2016-04-03-linux NFS网络文件系统-1759919.md>)
+- 04-01 · [Linux sudo 权限管理与集中日志审计](posts/2016-04-01-linux权限集中管理和行为日志审计-1759231.md)
+- 04-01 · [Linux 磁盘分区、文件系统与挂载检查](posts/2016-04-01-linux磁盘管理-1759336.md)
+- 04-01 · [Linux 主机名、DNS、路由与网络诊断](posts/2016-04-01-linux网络基础-1759297.md)
+- 03-31 · [Linux crond 调度与定时任务重叠检查](<posts/2016-03-31-Linux crond-1758943.md>)
+- 03-31 · [Linux 用户、用户组与 sudo 授权管理](posts/2016-03-31-linux用户管理-1759037.md)
+- 03-30 · [Linux 文件权限、umask 与访问控制列表](posts/2016-03-30-linux文件权限-1758598.md)
+- 03-30 · [Linux 软硬链接与已删除日志占用磁盘排查](posts/2016-03-30-linux文件类型2-1758337.md)
+- 03-30 · [Linux 基本正则与扩展正则：BRE 和 ERE 对照](posts/2016-03-30-linux正则表达式BRE-1758538.md)
+- 03-29 · [CentOS yum 镜像切换与历史仓库检查](posts/2016-03-29-CentOS镜像使用帮助--yum更新-1757931.md)
+- 03-29 · [Linux 基础命令：文件操作、文本检索与批量处理](posts/2016-03-29-Linux基础命令-1757934.md)
+- 03-29 · [CentOS 6 初始化回顾：服务、校时与资源限制](posts/2016-03-29-Linux基础操作优化-1757932.md)
+- 03-29 · [Linux 目录层次与常用系统配置文件](posts/2016-03-29-Linux目录结构-1757935.md)
+- 03-29 · [Linux 命令练习：筛选目录、过滤注释与统计行数](posts/2016-03-29-linux基础命令练习1-1758200.md)
+- 03-29 · [Linux 文件类型、inode 与磁盘空间耗尽](posts/2016-03-29-linux文件类型-1758015.md)
 
 #### cluster(41 篇)
 
 
 **2024 年**
 
-- 08-01 · [nvidia-docker + helm+cuda+gpu_burn](<posts/2024-08-01-nvidia-docker + helm+cuda+gpu_burn-11633590.md>)
-- 07-31 · [nvidia驱动安装](posts/2024-07-31-nvidia驱动安装-11622160.md)
-- 07-30 · [k8s kubeadm   v1.30.2部署](<posts/2024-07-30-k8s kubeadm v1.30.2部署-11608966.md>)
-- 07-30 · [rancher:v2.7.9 部署](<posts/2024-07-30-rancher v2.7.9 部署-11613483.md>)
+- 08-01 · [Kubernetes GPU 节点配置与 CUDA 压测](<posts/2024-08-01-nvidia-docker + helm+cuda+gpu_burn-11633590.md>)
+- 07-31 · [CentOS 7 安装 NVIDIA 驱动与内核模块排查](posts/2024-07-31-nvidia驱动安装-11622160.md)
+- 07-30 · [用 kubeadm 部署 Kubernetes 1.30.2 双节点集群](<posts/2024-07-30-k8s kubeadm v1.30.2部署-11608966.md>)
+- 07-30 · [用 Docker 单容器部署 Rancher 2.7.9](<posts/2024-07-30-rancher v2.7.9 部署-11613483.md>)
 
 **2023 年**
 
-- 06-19 · [rps和rfs优化脚本](posts/2023-06-19-rps和rfs优化脚本-6515750.md)
-- 06-01 · [docker部署influxdb](posts/2023-06-01-docker部署influxdb-6396307.md)
-- 04-14 · [爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。](<posts/2023-04-14-爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。-6190425.md>)
-- 04-10 · [centos7 设置服务器为网络中转](<posts/2023-04-10-centos7 设置服务器为网络中转-6181184.md>)
-- 03-21 · [centos7 tty模式不支持中文，需要去github找 修改后的内核](<posts/2023-03-21-centos7 tty模式不支持中文，需要去github找 修改后的内核-6140088.md>)
-- 03-16 · [华为交换机 配置vrp 路由分离](<posts/2023-03-16-华为交换机 配置vrp 路由分离-6125106.md>)
-- 03-14 · [交换机 策划路由](<posts/2023-03-14-交换机 策划路由-6120846.md>)
-- 03-14 · [数据库    添加   联合索引](<posts/2023-03-14-数据库 添加 联合索引-6120828.md>)
-- 02-01 · [ks.cfg 设置IP 和选择硬盘](<posts/2023-02-01-ks.cfg 设置IP 和选择硬盘-6031774.md>)
+- 06-19 · [Linux 网卡收包调优与 RPS、RFS 脚本分析](posts/2023-06-19-rps和rfs优化脚本-6515750.md)
+- 06-01 · [用 Docker Compose 部署并初始化 InfluxDB 2](posts/2023-06-01-docker部署influxdb-6396307.md)
+- 04-14 · [用 VMware 和爱快模拟 PPPoE 拨号](<posts/2023-04-14-爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。-6190425.md>)
+- 04-10 · [CentOS 7 多网卡 NAT 网关与 DHCP 服务](<posts/2023-04-10-centos7 设置服务器为网络中转-6181184.md>)
+- 03-21 · [CentOS 7 虚拟控制台中文显示问题排查](<posts/2023-03-21-centos7 tty模式不支持中文，需要去github找 修改后的内核-6140088.md>)
+- 03-16 · [华为 VRP 交换机的 VPN 实例与双出口路由隔离](<posts/2023-03-16-华为交换机 配置vrp 路由分离-6125106.md>)
+- 03-14 · [H3C 交换机按源网段配置策略路由](<posts/2023-03-14-交换机 策划路由-6120846.md>)
+- 03-14 · [MySQL 联合唯一索引与重复记录筛选误区](<posts/2023-03-14-数据库 添加 联合索引-6120828.md>)
+- 02-01 · [Kickstart 安装时交互选择 IP 地址与系统盘](<posts/2023-02-01-ks.cfg 设置IP 和选择硬盘-6031774.md>)
 
 **2022 年**
 
-- 09-07 · [k8s Storage Class 搭建/测试](<posts/2022-09-07-k8s Storage Class 搭建 测试-5658976.md>)
-- 09-07 · [k8s pv pvc nfs简单例子](<posts/2022-09-07-k8s pv pvc nfs简单例子-5658718.md>)
-- 09-07 · [k8s  部署nginx    Deployment/StatefulSet    sc](<posts/2022-09-07-k8s 部署nginx Deployment StatefulSet sc-5659413.md>)
-- 09-06 · [failed to get sandbox image 'k8s.gcr.io/pause:3.6': failed to pull image 'k8s.gcr.io/pause:3.6'](<posts/2022-09-06-failed to get sandbox image k8s.gcr.io pause 3.6 failed to pull image -5654959.md>)
-- 09-06 · [k8s  metrics-server 部署](<posts/2022-09-06-k8s metrics-server 部署-5655640.md>)
-- 09-06 · [k8s node NotReady Container runtime network not ready' networkReady='NetworkRe](<posts/2022-09-06-k8s node NotReady Container runtime network not ready networkReady= Ne-5654734.md>)
-- 09-06 · [k8s v1.25.0 删除node重新加入](<posts/2022-09-06-k8s v1.25.0 删除node重新加入-5654730.md>)
-- 09-06 · [k8s 部署 ingress-nginx](<posts/2022-09-06-k8s 部署 ingress-nginx-5656344.md>)
-- 09-06 · [k8s-ingress nginx 部署例子  DaemonSet+HostNetwork(+nodeSelector)](<posts/2022-09-06-k8s-ingress nginx 部署例子 DaemonSet+HostNetwork(+nodeSelector)-5656475.md>)
-- 09-05 · [calico 部署](<posts/2022-09-05-calico 部署-5652431.md>)
-- 09-05 · [k8s v1.25.0 更新证书](<posts/2022-09-05-k8s v1.25.0 更新证书-5651038.md>)
-- 09-02 · [kubeadm 安装部署k8s v1.25.0版本 master节点](<posts/2022-09-02-kubeadm 安装部署k8s v1.25.0版本 master节点-5644930.md>)
-- 09-02 · [kubernetes dashboard v2.6.1版本部署](<posts/2022-09-02-kubernetes dashboard v2.6.1版本部署-5645421.md>)
-- 09-01 · [k8s 命令自动补全](<posts/2022-09-01-k8s 命令自动补全-5641536.md>)
-- 06-09 · [minikube 部署使用](<posts/2022-06-09-minikube 部署使用-5370956.md>)
-- 04-18 · [运维基础架构 -- 1.open access server 搭建](<posts/2022-04-18-运维基础架构 -- 1.open access server 搭建-5214134.md>)
+- 09-07 · [Kubernetes 通过 StorageClass 动态分配 NFS 子目录](<posts/2022-09-07-k8s Storage Class 搭建 测试-5658976.md>)
+- 09-07 · [用 NFS 挂载演示 Kubernetes 静态 PV 与 PVC](<posts/2022-09-07-k8s pv pvc nfs简单例子-5658718.md>)
+- 09-07 · [Kubernetes 中的 NGINX 多副本共享 NFS 卷](<posts/2022-09-07-k8s 部署nginx Deployment StatefulSet sc-5659413.md>)
+- 09-06 · [排查 pause 镜像拉取失败导致的 Pod 沙箱创建错误](<posts/2022-09-06-failed to get sandbox image k8s.gcr.io pause 3.6 failed to pull image -5654959.md>)
+- 09-06 · [部署 Metrics Server 并排查节点指标缺失](<posts/2022-09-06-k8s metrics-server 部署-5655640.md>)
+- 09-06 · [排查 Calico 初始化失败导致的节点 NotReady](<posts/2022-09-06-k8s node NotReady Container runtime network not ready networkReady= Ne-5654734.md>)
+- 09-06 · [Kubernetes 1.25 节点移除后如何重新加入集群](<posts/2022-09-06-k8s v1.25.0 删除node重新加入-5654730.md>)
+- 09-06 · [以 DaemonSet 和主机网络部署 ingress-nginx](<posts/2022-09-06-k8s 部署 ingress-nginx-5656344.md>)
+- 09-06 · [用 Ingress 将域名和路径路由到 NGINX 服务](<posts/2022-09-06-k8s-ingress nginx 部署例子 DaemonSet+HostNetwork(+nodeSelector)-5656475.md>)
+- 09-05 · [部署 Calico 并验证 Pod 地址池与跨节点通信](<posts/2022-09-05-calico 部署-5652431.md>)
+- 09-05 · [Kubernetes 1.25 的 kubeadm 证书续期与验证](<posts/2022-09-05-k8s v1.25.0 更新证书-5651038.md>)
+- 09-02 · [在 CentOS 8.5 上部署 Kubernetes 1.25 单控制平面集群](<posts/2022-09-02-kubeadm 安装部署k8s v1.25.0版本 master节点-5644930.md>)
+- 09-02 · [Kubernetes Dashboard 2.6.1 部署与访问权限评估](<posts/2022-09-02-kubernetes dashboard v2.6.1版本部署-5645421.md>)
+- 09-01 · [在 Bash 中配置 kubectl 自动补全](<posts/2022-09-01-k8s 命令自动补全-5641536.md>)
+- 06-09 · [用 minikube 搭建本地集群并测试 httpbin](<posts/2022-06-09-minikube 部署使用-5370956.md>)
+- 04-18 · [运维基础架构（一）搭建 OpenVPN Access Server](<posts/2022-04-18-运维基础架构 -- 1.open access server 搭建-5214134.md>)
 
 **2021 年**
 
-- 10-25 · [confluence  wiki 接入 LDAP FreeIPA](<posts/2021-10-25-confluence wiki 接入 LDAP FreeIPA-4312251.md>)
-- 08-09 · [redash docker 最新版本 部署](<posts/2021-08-09-redash docker 最新版本 部署-3326827.md>)
-- 04-19 · [elasticsearch 7.x搭建集群和重启](<posts/2021-04-19-elasticsearch 7.x搭建集群和重启-2717713.md>)
-- 01-27 · [阿里云日志服务 send data to SLS fail, error_code:Request](<posts/2021-01-27-阿里云日志服务 send data to SLS fail, error_code Request-2607839.md>)
+- 10-25 · [Confluence 通过 LDAP 接入 FreeIPA 用户目录](<posts/2021-10-25-confluence wiki 接入 LDAP FreeIPA-4312251.md>)
+- 08-09 · [用 Docker Compose 部署 Redash 与查询任务队列](<posts/2021-08-09-redash docker 最新版本 部署-3326827.md>)
+- 04-19 · [Elasticsearch 7.3 三节点集群部署与重启](<posts/2021-04-19-elasticsearch 7.x搭建集群和重启-2717713.md>)
+- 01-27 · [阿里云 SLS 上报失败与 Logtail 接入点排查](<posts/2021-01-27-阿里云日志服务 send data to SLS fail, error_code Request-2607839.md>)
 
 **2018 年**
 
-- 09-01 · [gitlab 11.2.3 通过LDAP 调用FreeIPA 登录](<posts/2018-09-01-gitlab 11.2.3 通过LDAP 调用FreeIPA 登录-2168915.md>)
+- 09-01 · [GitLab 11.2.3 通过 LDAP 接入 FreeIPA](<posts/2018-09-01-gitlab 11.2.3 通过LDAP 调用FreeIPA 登录-2168915.md>)
 
 **2017 年**
 
-- 12-18 · [阿里云与IDC -- 专线互联](<posts/2017-12-18-阿里云与IDC -- 专线互联-2051756.md>)
+- 12-18 · [阿里云 VPC 与自建机房的专线互联及路由配置](<posts/2017-12-18-阿里云与IDC -- 专线互联-2051756.md>)
 
 **2016 年**
 
-- 12-26 · [集群一 HAProxy+keepalived+varnsh](<posts/2016-12-26-集群一 HAProxy+keepalived+varnsh-1886307.md>)
-- 12-26 · [集群三 php+memcached缓存服务器](<posts/2016-12-26-集群三 php+memcached缓存服务器-1886309.md>)
-- 12-26 · [集群二 nginx](<posts/2016-12-26-集群二 nginx-1886308.md>)
-- 12-26 · [集群四 mysql-5.7.16一键安装](<posts/2016-12-26-集群四 mysql-5.7.16一键安装-1886310.md>)
-- 06-01 · [LVS笔记](posts/2016-06-01-LVS笔记-1785317.md)
-- 05-31 · [个人画的第一幅图memcached](posts/2016-05-31-个人画的第一幅图memcached-1784994.md)
+- 12-26 · [集群搭建（一）HAProxy、Keepalived 与 Varnish 高可用入口](<posts/2016-12-26-集群一 HAProxy+keepalived+varnsh-1886307.md>)
+- 12-26 · [集群搭建（三）PHP、NFS 与 Memcached 缓存服务](<posts/2016-12-26-集群三 php+memcached缓存服务器-1886309.md>)
+- 12-26 · [集群搭建（二）编译 NGINX 并对接 PHP-FPM](<posts/2016-12-26-集群二 nginx-1886308.md>)
+- 12-26 · [集群搭建（四）MySQL 5.7.16 自动安装与实例配置](<posts/2016-12-26-集群四 mysql-5.7.16一键安装-1886310.md>)
+- 06-01 · [LVS 负载均衡与 DR 直接路由模式详解](posts/2016-06-01-LVS笔记-1785317.md)
+- 05-31 · [第一幅手绘架构图中的 Memcached 旁路缓存](posts/2016-05-31-个人画的第一幅图memcached-1784994.md)
 
 #### lnmp(33 篇)
 
@@ -325,11 +325,11 @@
 
 **2017 年**
 
-- 06-19 · [最快捷的自动化装机解决方案--比cobbler 方便10倍](<posts/2017-06-19-最快捷的自动化装机解决方案--比cobbler 方便10倍-1939779.md>)
+- 06-19 · [用 CloudBoot、IPMI 和 PXE 自动部署服务器](<posts/2017-06-19-最快捷的自动化装机解决方案--比cobbler 方便10倍-1939779.md>)
 
 **2016 年**
 
-- 05-07 · [COBBLER无人值守安装-----已用真实服务器测试](posts/2016-05-07-COBBLER无人值守安装-----已用真实服务器测试-1770950.md)
+- 05-07 · [用 Cobbler 在物理服务器上实现无人值守安装](posts/2016-05-07-COBBLER无人值守安装-----已用真实服务器测试-1770950.md)
 
 
 ### backend(158 篇)
@@ -700,26 +700,26 @@
 
 **2017 年**
 
-- 11-14 · [顺利通过阿里云云计算专业ACP考试认证](posts/2017-11-14-顺利通过阿里云云计算专业ACP考试认证-1981486.md)
-- 02-02 · [2017年马上要开始了](posts/2017-02-02-2017年马上要开始了-1894590.md)
+- 11-14 · [通过阿里云云计算 ACP 认证的备考回顾](posts/2017-11-14-顺利通过阿里云云计算专业ACP考试认证-1981486.md)
+- 02-02 · [写在 2017 年到来之前](posts/2017-02-02-2017年马上要开始了-1894590.md)
 
 **2016 年**
 
-- 07-13 · [参加云计算开源产业联盟成果发布会的一些照片](posts/2016-07-13-参加云计算开源产业联盟成果发布会的一些照片-1826181.md)
-- 05-19 · [庆祝自己博客访问上千，继续努力](posts/2016-05-19-庆祝自己博客访问上千，继续努力-1775211.md)
-- 04-27 · [你那么努力，吃了那么多苦，也没见你有多优秀啊？](posts/2016-04-27-你那么努力，吃了那么多苦，也没见你有多优秀啊？-1768419.md)
-- 04-08 · [为什么有些人很聪明?他们遇到问题时的思维方式与我们差别在哪呢?转自知乎](<posts/2016-04-08-为什么有些人很聪明 他们遇到问题时的思维方式与我们差别在哪呢 转自知乎-1761573.md>)
-- 04-08 · [我们这一代人的困惑](posts/2016-04-08-我们这一代人的困惑-1761572.md)
+- 07-13 · [云计算开源产业联盟成果发布会影像记录](posts/2016-07-13-参加云计算开源产业联盟成果发布会的一些照片-1826181.md)
+- 05-19 · [博客访问量破千，写给自己的小结](posts/2016-05-19-庆祝自己博客访问上千，继续努力-1775211.md)
+- 04-27 · [付出很多努力，为什么仍看不到进步？](posts/2016-04-27-你那么努力，吃了那么多苦，也没见你有多优秀啊？-1768419.md)
+- 04-08 · [聪明人如何思考和解决问题（知乎转载）](<posts/2016-04-08-为什么有些人很聪明 他们遇到问题时的思维方式与我们差别在哪呢 转自知乎-1761573.md>)
+- 04-08 · [我们这一代人的困惑（于宙 TEDx 演讲）](posts/2016-04-08-我们这一代人的困惑-1761572.md)
 - 04-08 · [极简主义](posts/2016-04-08-极简主义-1761570.md)
-- 04-08 · [知乎文章：旁观者 - 技术高手如何炼成](<posts/2016-04-08-知乎文章：旁观者 - 技术高手如何炼成-1761571.md>)
+- 04-08 · [技术高手如何炼成（知乎转载）](<posts/2016-04-08-知乎文章：旁观者 - 技术高手如何炼成-1761571.md>)
 
 #### security(2 篇)
 
 
 **2016 年**
 
-- 04-07 · [《信息安全技术信息系统安全等级保护指南》的个人总结](posts/2016-04-07-《信息安全技术信息系统安全等级保护指南》的个人总结-1761366.md)
-- 04-06 · [《卫生行业信息安全等级保护工作的指导意见》的个人总结](posts/2016-04-06-《卫生行业信息安全等级保护工作的指导意见》的个人总结-1761088.md)
+- 04-07 · [《信息安全技术 信息系统安全等级保护定级指南》学习笔记](posts/2016-04-07-《信息安全技术信息系统安全等级保护指南》的个人总结-1761366.md)
+- 04-06 · [《卫生行业信息安全等级保护工作的指导意见》学习笔记](posts/2016-04-06-《卫生行业信息安全等级保护工作的指导意见》的个人总结-1761088.md)
 
 
 ## 按年份总表
@@ -734,12 +734,12 @@
 
 | 日期 | 标题 | 分类 |
 | --- | --- | --- |
-| 2024-12-25 | [kvm的安装 部署 测试 网络](<posts/2024-12-25-kvm的安装 部署 测试 网络-12930481.md>) | Linux |
+| 2024-12-25 | [KVM 虚拟机安装、克隆与网桥配置](<posts/2024-12-25-kvm的安装 部署 测试 网络-12930481.md>) | Linux |
 | 2024-08-06 | [k8s 安装 proxy](<posts/2024-08-06-k8s 安装 proxy-11673646.md>) | kubernetes |
-| 2024-08-01 | [nvidia-docker + helm+cuda+gpu_burn](<posts/2024-08-01-nvidia-docker + helm+cuda+gpu_burn-11633590.md>) | cluster |
-| 2024-07-31 | [nvidia驱动安装](posts/2024-07-31-nvidia驱动安装-11622160.md) | cluster |
-| 2024-07-30 | [k8s kubeadm   v1.30.2部署](<posts/2024-07-30-k8s kubeadm v1.30.2部署-11608966.md>) | cluster |
-| 2024-07-30 | [rancher:v2.7.9 部署](<posts/2024-07-30-rancher v2.7.9 部署-11613483.md>) | cluster |
+| 2024-08-01 | [Kubernetes GPU 节点配置与 CUDA 压测](<posts/2024-08-01-nvidia-docker + helm+cuda+gpu_burn-11633590.md>) | cluster |
+| 2024-07-31 | [CentOS 7 安装 NVIDIA 驱动与内核模块排查](posts/2024-07-31-nvidia驱动安装-11622160.md) | cluster |
+| 2024-07-30 | [用 kubeadm 部署 Kubernetes 1.30.2 双节点集群](<posts/2024-07-30-k8s kubeadm v1.30.2部署-11608966.md>) | cluster |
+| 2024-07-30 | [用 Docker 单容器部署 Rancher 2.7.9](<posts/2024-07-30-rancher v2.7.9 部署-11613483.md>) | cluster |
 | 2024-07-05 | [p2p 点对点互拉带宽 第一版](<posts/2024-07-05-p2p 点对点互拉带宽 第一版-11359758.md>) | go |
 | 2024-04-26 | [go 下载限速器](<posts/2024-04-26-go 下载限速器-10611790.md>) | go |
 | 2024-04-09 | [ppp名字规范排序算法](posts/2024-04-09-ppp名字规范排序算法-10382879.md) | go |
@@ -753,8 +753,8 @@
 | 2023-08-10 | [vue 前端实现webssh 多窗口模式](<posts/2023-08-10-vue 前端实现webssh 多窗口模式-7037245.md>) | frontend |
 | 2023-07-13 | [go influxdb  批量写入  api](<posts/2023-07-13-go influxdb 批量写入 api-6711517.md>) | go |
 | 2023-07-11 | [更换GORM默认的SQLite驱动](posts/2023-07-11-更换GORM默认的SQLite驱动-6690830.md) | go |
-| 2023-06-19 | [rps和rfs优化脚本](posts/2023-06-19-rps和rfs优化脚本-6515750.md) | cluster |
-| 2023-06-01 | [docker部署influxdb](posts/2023-06-01-docker部署influxdb-6396307.md) | cluster |
+| 2023-06-19 | [Linux 网卡收包调优与 RPS、RFS 脚本分析](posts/2023-06-19-rps和rfs优化脚本-6515750.md) | cluster |
+| 2023-06-01 | [用 Docker Compose 部署并初始化 InfluxDB 2](posts/2023-06-01-docker部署influxdb-6396307.md) | cluster |
 | 2023-06-01 | [go 调用influxdb 保存CPU 使用率](<posts/2023-06-01-go 调用influxdb 保存CPU 使用率-6396335.md>) | go |
 | 2023-05-31 | [go 获取多核心CPU 使用率](<posts/2023-05-31-go 获取多核心CPU 使用率-6388467.md>) | go |
 | 2023-05-30 | [PCDN 华为服务器 终端 二维码 乱码 界面办法](<posts/2023-05-30-PCDN 华为服务器 终端 二维码 乱码 界面办法-6380678.md>) | go |
@@ -762,24 +762,24 @@
 | 2023-05-17 | [从网卡计数器计算 Docker 容器的收发流量](<posts/2023-05-17-docker 获取容器流量-6291868.md>) | shell |
 | 2023-05-09 | [用钉钉审批控制 Jenkins 构建流程](posts/2023-05-09-在jenkins构建时，先执行这个，钉钉审批通过，则继续执行，钉钉审批失败，则不执行简陋的审批工作流。-6258555.md) | shell |
 | 2023-05-08 | [用 Shell 按网卡名称生成配置并启用接口](<posts/2023-05-08-shell 根据网卡名字自动生成网卡文件，然后up。-6254471.md>) | shell |
-| 2023-04-14 | [爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。](<posts/2023-04-14-爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。-6190425.md>) | cluster |
-| 2023-04-10 | [centos7 设置服务器为网络中转](<posts/2023-04-10-centos7 设置服务器为网络中转-6181184.md>) | cluster |
+| 2023-04-14 | [用 VMware 和爱快模拟 PPPoE 拨号](<posts/2023-04-14-爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。-6190425.md>) | cluster |
+| 2023-04-10 | [CentOS 7 多网卡 NAT 网关与 DHCP 服务](<posts/2023-04-10-centos7 设置服务器为网络中转-6181184.md>) | cluster |
 | 2023-03-31 | [ppp拨号管理线路--自动检查默认脚本--优化版本1](posts/2023-03-31-ppp拨号管理线路--自动检查默认脚本--优化版本1-6161840.md) | python |
 | 2023-03-31 | [根据规则 生成mac地址。](<posts/2023-03-31-根据规则 生成mac地址。-6161915.md>) | go |
 | 2023-03-29 | [ppp拨号管理线路--自动检查默认脚本](posts/2023-03-29-ppp拨号管理线路--自动检查默认脚本-6157332.md) | lnmp |
-| 2023-03-21 | [centos7 tty模式不支持中文，需要去github找 修改后的内核](<posts/2023-03-21-centos7 tty模式不支持中文，需要去github找 修改后的内核-6140088.md>) | cluster |
+| 2023-03-21 | [CentOS 7 虚拟控制台中文显示问题排查](<posts/2023-03-21-centos7 tty模式不支持中文，需要去github找 修改后的内核-6140088.md>) | cluster |
 | 2023-03-16 | [go redis 基本使用](<posts/2023-03-16-go redis 基本使用-6125000.md>) | go |
 | 2023-03-16 | [go redis 生产者消费者](<posts/2023-03-16-go redis 生产者消费者-6125081.md>) | go |
 | 2023-03-16 | [go  redis  组订阅  并发 消费](<posts/2023-03-16-go redis 组订阅 并发 消费-6125408.md>) | go |
-| 2023-03-16 | [华为交换机 配置vrp 路由分离](<posts/2023-03-16-华为交换机 配置vrp 路由分离-6125106.md>) | cluster |
-| 2023-03-14 | [交换机 策划路由](<posts/2023-03-14-交换机 策划路由-6120846.md>) | cluster |
-| 2023-03-14 | [数据库    添加   联合索引](<posts/2023-03-14-数据库 添加 联合索引-6120828.md>) | cluster |
+| 2023-03-16 | [华为 VRP 交换机的 VPN 实例与双出口路由隔离](<posts/2023-03-16-华为交换机 配置vrp 路由分离-6125106.md>) | cluster |
+| 2023-03-14 | [H3C 交换机按源网段配置策略路由](<posts/2023-03-14-交换机 策划路由-6120846.md>) | cluster |
+| 2023-03-14 | [MySQL 联合唯一索引与重复记录筛选误区](<posts/2023-03-14-数据库 添加 联合索引-6120828.md>) | cluster |
 | 2023-02-21 | [拨号管理系统中的 PPP 会话与策略路由](posts/2023-02-21-拨号管理系统之创建ppp拨号-6076932.md) | shell |
 | 2023-02-20 | [拨号管理系统之0.1版本](posts/2023-02-20-拨号管理系统之0.1版本-6069335.md) | go |
 | 2023-02-20 | [拨号管理系统之go-ppp增删改查](posts/2023-02-20-拨号管理系统之go-ppp增删改查-6068228.md) | go |
 | 2023-02-20 | [拨号管理系统之ui输入框](posts/2023-02-20-拨号管理系统之ui输入框-6069029.md) | go |
-| 2023-02-09 | [h3c 交换机 策划路由](<posts/2023-02-09-h3c 交换机 策划路由-6047016.md>) | Linux |
-| 2023-02-01 | [ks.cfg 设置IP 和选择硬盘](<posts/2023-02-01-ks.cfg 设置IP 和选择硬盘-6031774.md>) | cluster |
+| 2023-02-09 | [H3C 交换机策略路由与 ACL 分流](<posts/2023-02-09-h3c 交换机 策划路由-6047016.md>) | Linux |
+| 2023-02-01 | [Kickstart 安装时交互选择 IP 地址与系统盘](<posts/2023-02-01-ks.cfg 设置IP 和选择硬盘-6031774.md>) | cluster |
 | 2023-01-30 | [go 控制台 根据提示选择 go-prompt](<posts/2023-01-30-go 控制台 根据提示选择 go-prompt-6026499.md>) | go |
 | 2023-01-09 | [centos实现 登录窗口 1个免密登录/其他还是root登录](<posts/2023-01-09-centos实现 登录窗口 1个免密登录 其他还是root登录-5997514.md>) | lnmp |
 
@@ -791,30 +791,30 @@
 | 2022-11-21 | [在 CentOS 上识别系统盘与数据盘类型](<posts/2022-11-21-centos 盘点硬盘类型-5873999.md>) | ops-basics |
 | 2022-11-21 | [用 Go 批量生成交换机端口的 IPv6 地址](<posts/2022-11-21-go 循环生成交换机 ipv6 地址-5874000.md>) | ops-basics |
 | 2022-11-14 | [go 获取网卡1分钟网速数据](<posts/2022-11-14-go 获取网卡1分钟网速数据-5849200.md>) | go |
-| 2022-11-09 | [自定义centos](posts/2022-11-09-自定义centos-5838986.md) | Linux |
-| 2022-09-07 | [k8s Storage Class 搭建/测试](<posts/2022-09-07-k8s Storage Class 搭建 测试-5658976.md>) | cluster |
-| 2022-09-07 | [k8s pv pvc nfs简单例子](<posts/2022-09-07-k8s pv pvc nfs简单例子-5658718.md>) | cluster |
-| 2022-09-07 | [k8s  部署nginx    Deployment/StatefulSet    sc](<posts/2022-09-07-k8s 部署nginx Deployment StatefulSet sc-5659413.md>) | cluster |
-| 2022-09-06 | [failed to get sandbox image 'k8s.gcr.io/pause:3.6': failed to pull image 'k8s.gcr.io/pause:3.6'](<posts/2022-09-06-failed to get sandbox image k8s.gcr.io pause 3.6 failed to pull image -5654959.md>) | cluster |
-| 2022-09-06 | [k8s  metrics-server 部署](<posts/2022-09-06-k8s metrics-server 部署-5655640.md>) | cluster |
-| 2022-09-06 | [k8s node NotReady Container runtime network not ready' networkReady='NetworkRe](<posts/2022-09-06-k8s node NotReady Container runtime network not ready networkReady= Ne-5654734.md>) | cluster |
-| 2022-09-06 | [k8s v1.25.0 删除node重新加入](<posts/2022-09-06-k8s v1.25.0 删除node重新加入-5654730.md>) | cluster |
-| 2022-09-06 | [k8s 部署 ingress-nginx](<posts/2022-09-06-k8s 部署 ingress-nginx-5656344.md>) | cluster |
-| 2022-09-06 | [k8s-ingress nginx 部署例子  DaemonSet+HostNetwork(+nodeSelector)](<posts/2022-09-06-k8s-ingress nginx 部署例子 DaemonSet+HostNetwork(+nodeSelector)-5656475.md>) | cluster |
-| 2022-09-05 | [calico 部署](<posts/2022-09-05-calico 部署-5652431.md>) | cluster |
-| 2022-09-05 | [k8s v1.25.0 更新证书](<posts/2022-09-05-k8s v1.25.0 更新证书-5651038.md>) | cluster |
-| 2022-09-02 | [kubeadm 安装部署k8s v1.25.0版本 master节点](<posts/2022-09-02-kubeadm 安装部署k8s v1.25.0版本 master节点-5644930.md>) | cluster |
-| 2022-09-02 | [kubernetes dashboard v2.6.1版本部署](<posts/2022-09-02-kubernetes dashboard v2.6.1版本部署-5645421.md>) | cluster |
-| 2022-09-01 | [k8s 命令自动补全](<posts/2022-09-01-k8s 命令自动补全-5641536.md>) | cluster |
+| 2022-11-09 | [定制 CentOS 安装镜像与 RPM 软件组](posts/2022-11-09-自定义centos-5838986.md) | Linux |
+| 2022-09-07 | [Kubernetes 通过 StorageClass 动态分配 NFS 子目录](<posts/2022-09-07-k8s Storage Class 搭建 测试-5658976.md>) | cluster |
+| 2022-09-07 | [用 NFS 挂载演示 Kubernetes 静态 PV 与 PVC](<posts/2022-09-07-k8s pv pvc nfs简单例子-5658718.md>) | cluster |
+| 2022-09-07 | [Kubernetes 中的 NGINX 多副本共享 NFS 卷](<posts/2022-09-07-k8s 部署nginx Deployment StatefulSet sc-5659413.md>) | cluster |
+| 2022-09-06 | [排查 pause 镜像拉取失败导致的 Pod 沙箱创建错误](<posts/2022-09-06-failed to get sandbox image k8s.gcr.io pause 3.6 failed to pull image -5654959.md>) | cluster |
+| 2022-09-06 | [部署 Metrics Server 并排查节点指标缺失](<posts/2022-09-06-k8s metrics-server 部署-5655640.md>) | cluster |
+| 2022-09-06 | [排查 Calico 初始化失败导致的节点 NotReady](<posts/2022-09-06-k8s node NotReady Container runtime network not ready networkReady= Ne-5654734.md>) | cluster |
+| 2022-09-06 | [Kubernetes 1.25 节点移除后如何重新加入集群](<posts/2022-09-06-k8s v1.25.0 删除node重新加入-5654730.md>) | cluster |
+| 2022-09-06 | [以 DaemonSet 和主机网络部署 ingress-nginx](<posts/2022-09-06-k8s 部署 ingress-nginx-5656344.md>) | cluster |
+| 2022-09-06 | [用 Ingress 将域名和路径路由到 NGINX 服务](<posts/2022-09-06-k8s-ingress nginx 部署例子 DaemonSet+HostNetwork(+nodeSelector)-5656475.md>) | cluster |
+| 2022-09-05 | [部署 Calico 并验证 Pod 地址池与跨节点通信](<posts/2022-09-05-calico 部署-5652431.md>) | cluster |
+| 2022-09-05 | [Kubernetes 1.25 的 kubeadm 证书续期与验证](<posts/2022-09-05-k8s v1.25.0 更新证书-5651038.md>) | cluster |
+| 2022-09-02 | [在 CentOS 8.5 上部署 Kubernetes 1.25 单控制平面集群](<posts/2022-09-02-kubeadm 安装部署k8s v1.25.0版本 master节点-5644930.md>) | cluster |
+| 2022-09-02 | [Kubernetes Dashboard 2.6.1 部署与访问权限评估](<posts/2022-09-02-kubernetes dashboard v2.6.1版本部署-5645421.md>) | cluster |
+| 2022-09-01 | [在 Bash 中配置 kubectl 自动补全](<posts/2022-09-01-k8s 命令自动补全-5641536.md>) | cluster |
 | 2022-08-11 | [用 frp 连接内网服务的部署与访问控制](<posts/2022-08-11-frp 部署使用 内网机器必备-5566644.md>) | ops-basics |
-| 2022-08-10 | [centos 自动 部署 系统 U盘](<posts/2022-08-10-centos 自动 部署 系统 U盘-5563487.md>) | Linux |
+| 2022-08-10 | [用 Kickstart 制作 CentOS 7 自动安装 U 盘](<posts/2022-08-10-centos 自动 部署 系统 U盘-5563487.md>) | Linux |
 | 2022-07-08 | [go 计算网络带宽95值](<posts/2022-07-08-go 计算网络带宽95值-5454845.md>) | go |
 | 2022-07-05 | [kubernetes-dashboard  部署](<posts/2022-07-05-kubernetes-dashboard 部署-5442988.md>) | python |
 | 2022-06-16 | [go 密码 token passwd  加密解密](<posts/2022-06-16-go 密码 token passwd 加密解密-5387561.md>) | go |
 | 2022-06-15 | [go 缩减编译后的文件 体积大小](<posts/2022-06-15-go 缩减编译后的文件 体积大小-5385060.md>) | go |
-| 2022-06-09 | [minikube 部署使用](<posts/2022-06-09-minikube 部署使用-5370956.md>) | cluster |
+| 2022-06-09 | [用 minikube 搭建本地集群并测试 httpbin](<posts/2022-06-09-minikube 部署使用-5370956.md>) | cluster |
 | 2022-06-06 | [tdengine 数据库 api 接口  sdk  go](<posts/2022-06-06-tdengine 数据库 api 接口 sdk go-5359730.md>) | go |
-| 2022-05-17 | [FRRouting  部署](<posts/2022-05-17-FRRouting 部署-5299286.md>) | Linux |
+| 2022-05-17 | [在 CentOS 上部署 FRRouting 并检查路由](<posts/2022-05-17-FRRouting 部署-5299286.md>) | Linux |
 | 2022-05-17 | [go 多平台打包工具 gox](<posts/2022-05-17-go 多平台打包工具 gox-5299065.md>) | go |
 | 2022-05-07 | [艺龙酒店开放接口 对接 go版本](<posts/2022-05-07-艺龙酒店开放接口 对接 go版本-5279203.md>) | go |
 | 2022-04-30 | [mysql 内网环境 连接慢  排坑](<posts/2022-04-30-mysql 内网环境 连接慢 排坑-5265475.md>) | lnmp |
@@ -823,7 +823,7 @@
 | 2022-04-24 | [运维基础架构（二）部署 Nexus Repository](<posts/2022-04-24-运维基础架构 -- 2 nexus 部署-5250545.md>) | ops-basics |
 | 2022-04-22 | [go 去除字符串中 多余空格](<posts/2022-04-22-go 去除字符串中 多余空格-5245113.md>) | go |
 | 2022-04-22 | [go 循环请求API接口 goto 执行重复代码](<posts/2022-04-22-go 循环请求API接口 goto 执行重复代码-5246799.md>) | go |
-| 2022-04-18 | [运维基础架构 -- 1.open access server 搭建](<posts/2022-04-18-运维基础架构 -- 1.open access server 搭建-5214134.md>) | cluster |
+| 2022-04-18 | [运维基础架构（一）搭建 OpenVPN Access Server](<posts/2022-04-18-运维基础架构 -- 1.open access server 搭建-5214134.md>) | cluster |
 | 2022-03-24 | [dockerfile  vue+go 发布 例子  docker-compose](<posts/2022-03-24-dockerfile vue+go 发布 例子 docker-compose-5146223.md>) | kubernetes |
 | 2022-03-18 | [vue3 多选传对象 到 go](<posts/2022-03-18-vue3 多选传对象 到 go-5118065.md>) | vue |
 | 2022-01-13 | [vue 自动补全输入框  多个输入框](<posts/2022-01-13-vue 自动补全输入框 多个输入框-4921590.md>) | vue |
@@ -837,20 +837,20 @@
 | 2021-12-21 | [clickhouse  go  例子](<posts/2021-12-21-clickhouse go 例子-4829377.md>) | go |
 | 2021-11-11 | [用 BPMN 定义流水线并在 Go 中解析节点属性](<posts/2021-11-11-BPMN 自定义流水线-4576944.md>) | autoops |
 | 2021-11-09 | [用 bpmn-js 构建 BPMN 2.0 流程编辑器](<posts/2021-11-09-BPMN 2.0 例子 （仅供参考）-4565367.md>) | autoops |
-| 2021-10-25 | [confluence  wiki 接入 LDAP FreeIPA](<posts/2021-10-25-confluence wiki 接入 LDAP FreeIPA-4312251.md>) | cluster |
+| 2021-10-25 | [Confluence 通过 LDAP 接入 FreeIPA 用户目录](<posts/2021-10-25-confluence wiki 接入 LDAP FreeIPA-4312251.md>) | cluster |
 | 2021-10-15 | [gocelery 测试例子(windows会有报错，建议linux执行)](<posts/2021-10-15-gocelery 测试例子(windows会有报错，建议linux执行)-4221137.md>) | go |
 | 2021-10-14 | [go 调用minio sdk](<posts/2021-10-14-go 调用minio sdk-4215331.md>) | go |
 | 2021-08-31 | [vue xterm 4版本 go gin webssh](<posts/2021-08-31-vue xterm 4版本 go gin webssh-3712190.md>) | go |
-| 2021-08-09 | [redash docker 最新版本 部署](<posts/2021-08-09-redash docker 最新版本 部署-3326827.md>) | cluster |
+| 2021-08-09 | [用 Docker Compose 部署 Redash 与查询任务队列](<posts/2021-08-09-redash docker 最新版本 部署-3326827.md>) | cluster |
 | 2021-08-06 | [gin-vue-admin 用户对应单角色 改多角色](<posts/2021-08-06-gin-vue-admin 用户对应单角色 改多角色-3301731.md>) | go |
 | 2021-08-04 | [go vue 工作流 开发模型](<posts/2021-08-04-go vue 工作流 开发模型-3270769.md>) | go |
 | 2021-07-15 | [go  获取钉钉通讯录 所有部门](<posts/2021-07-15-go 获取钉钉通讯录 所有部门-3103588.md>) | go |
 | 2021-07-02 | [go 根据jumpserver api 获取所有资产信息(后续可导入cmdb)](<posts/2021-07-02-go 根据jumpserver api 获取所有资产信息(后续可导入cmdb)-2970605.md>) | go |
 | 2021-06-22 | [go  编译npm 前端包 发版](<posts/2021-06-22-go 编译npm 前端包 发版-2939804.md>) | go |
 | 2021-06-21 | [go 读取ip文件 进行循环ping检查](<posts/2021-06-21-go 读取ip文件 进行循环ping检查-2933691.md>) | go |
-| 2021-04-19 | [elasticsearch 7.x搭建集群和重启](<posts/2021-04-19-elasticsearch 7.x搭建集群和重启-2717713.md>) | cluster |
+| 2021-04-19 | [Elasticsearch 7.3 三节点集群部署与重启](<posts/2021-04-19-elasticsearch 7.x搭建集群和重启-2717713.md>) | cluster |
 | 2021-01-28 | [vue element 动态添加 表单 中的行](<posts/2021-01-28-vue element 动态添加 表单 中的行-2609377.md>) | frontend |
-| 2021-01-27 | [阿里云日志服务 send data to SLS fail, error_code:Request](<posts/2021-01-27-阿里云日志服务 send data to SLS fail, error_code Request-2607839.md>) | cluster |
+| 2021-01-27 | [阿里云 SLS 上报失败与 Logtail 接入点排查](<posts/2021-01-27-阿里云日志服务 send data to SLS fail, error_code Request-2607839.md>) | cluster |
 | 2021-01-22 | [Nacos 1.4.1 之前存在鉴权漏洞，建议修复到最新版](<posts/2021-01-22-Nacos 1.4.1 之前存在鉴权漏洞，建议修复到最新版-2602035.md>) | go |
 
 ### 2020 年(12 篇)
@@ -860,7 +860,7 @@
 | 2020-12-11 | [阿里云 go sdk 获取 ecs 资产信息](<posts/2020-12-11-阿里云 go sdk 获取 ecs 资产信息-2563007.md>) | go |
 | 2020-12-01 | [AWS SDK GO版本 获取EC2资产信息 示例](<posts/2020-12-01-AWS SDK GO版本 获取EC2资产信息 示例-2557831.md>) | go |
 | 2020-12-01 | [有关解决GORM deleted_at 搜索问题的解决办法](<posts/2020-12-01-有关解决GORM deleted_at 搜索问题的解决办法-2557970.md>) | go |
-| 2020-10-24 | [jenkins 流水线控制 发布回滚jar包](<posts/2020-10-24-jenkins 流水线控制 发布回滚jar包-2543374.md>) | Linux |
+| 2020-10-24 | [用 Jenkins Pipeline 发布与回滚 JAR 包](<posts/2020-10-24-jenkins 流水线控制 发布回滚jar包-2543374.md>) | Linux |
 | 2020-09-20 | [Error: vue-loader requires @vue/compiler-sfc to be](<posts/2020-09-20-Error vue-loader requires @vue compiler-sfc to be-2536201.md>) | frontend |
 | 2020-09-20 | [运维平台工作流--简单示例](posts/2020-09-20-运维平台工作流--简单示例-2536208.md) | python |
 | 2020-08-20 | [运维平台 py/go 调用钉钉工作流api接口示例](<posts/2020-08-20-运维平台 py go 调用钉钉工作流api接口示例-2522252.md>) | python |
@@ -966,7 +966,7 @@
 | 2018-09-21 | [python3  列表内多个字典  相同项目 值计算合并](<posts/2018-09-21-python3 列表内多个字典 相同项目 值计算合并-2178785.md>) | python |
 | 2018-09-17 | [python3.6 通过调用 阿里云 API (非SDK方式) 查询 账单 例子](<posts/2018-09-17-python3.6 通过调用 阿里云 API (非SDK方式) 查询 账单 例子-2176032.md>) | python |
 | 2018-09-12 | [python3.6 通过API(SDK) 创建阿里云ECS主机 示例](<posts/2018-09-12-python3.6 通过API(SDK) 创建阿里云ECS主机 示例-2174407.md>) | python |
-| 2018-09-01 | [gitlab 11.2.3 通过LDAP 调用FreeIPA 登录](<posts/2018-09-01-gitlab 11.2.3 通过LDAP 调用FreeIPA 登录-2168915.md>) | cluster |
+| 2018-09-01 | [GitLab 11.2.3 通过 LDAP 接入 FreeIPA](<posts/2018-09-01-gitlab 11.2.3 通过LDAP 调用FreeIPA 登录-2168915.md>) | cluster |
 | 2018-08-27 | [Django 2.1  通过LDAP 调用 FreeIPA账户信息 例子](<posts/2018-08-27-Django 2.1 通过LDAP 调用 FreeIPA账户信息 例子-2165097.md>) | python |
 | 2018-08-27 | [python3.7: error while loading shared libraries: l](<posts/2018-08-27-python3.7 error while loading shared libraries l-2165075.md>) | python |
 | 2018-08-24 | [FreeIPA  4.7.0   服务端  部署](<posts/2018-08-24-FreeIPA 4.7.0 服务端 部署-2164114.md>) | python |
@@ -993,36 +993,36 @@
 | 2018-03-17 | [云主机管理系统的简易 CMDB 设计](posts/2018-03-17-新做了一个简单版本的CMDB云主机管理系统-2087835.md) | autoops |
 | 2018-02-27 | [安装 Jenkins 2.89.4 并发布 WAR 包](<posts/2018-02-27-jenkins 2.89.4 简单安装使用 发布war包-2073573.md>) | tomcat |
 | 2018-02-26 | [docker-ce 安装 | 基本使用](<posts/2018-02-26-docker-ce 安装 基本使用-2073186.md>) | kubernetes |
-| 2018-02-23 | [gitlab 10.4.4  Centos7 安装](<posts/2018-02-23-gitlab 10.4.4 Centos7 安装-2072267.md>) | Linux |
+| 2018-02-23 | [CentOS 7 安装 GitLab CE 10.4.4 与配置邮件](<posts/2018-02-23-gitlab 10.4.4 Centos7 安装-2072267.md>) | Linux |
 | 2018-02-13 | [在 Django 中使用 Celery 3 定时执行与异步调度任务](<posts/2018-02-13-Celery 3 版本 定时执行与 异步执行 Django 案例-2071544.md>) | autoops |
 | 2018-02-11 | [Tomcat 9.0.4 连接器参数与性能调优](<posts/2018-02-11-tomcat 9.0.4 性能调优-2071146.md>) | tomcat |
 | 2018-01-31 | [mysql-5.7.21 二进制安装 | Jemalloc内存优化 | 备份恢复｜修改密码](<posts/2018-01-31-mysql-5.7.21 二进制安装 Jemalloc内存优化 备份恢复｜修改密码-2067341.md>) | python |
 | 2018-01-30 | [应用上线架构图与请求链路](posts/2018-01-30-APP程序上线架构图-2066721.md) | tomcat |
-| 2018-01-30 | [Web压力测试](posts/2018-01-30-Web压力测试-2066839.md) | Linux |
-| 2018-01-30 | [内核TCP/IP优化](<posts/2018-01-30-内核TCP IP优化-2066868.md>) | Linux |
+| 2018-01-30 | [用 Webbench、ab 和 Siege 分析 Web 压测结果](posts/2018-01-30-Web压力测试-2066839.md) | Linux |
+| 2018-01-30 | [Linux TCP/IP 内核参数与连接状态调优](<posts/2018-01-30-内核TCP IP优化-2066868.md>) | Linux |
 | 2018-01-29 | [NGINX 与 Tomcat 集群的会话共享](<posts/2018-01-29-nginx+tomcat session 共享-2066415.md>) | tomcat |
 | 2018-01-25 | [让 Tomcat 9 以非 root 用户随系统启动](<posts/2018-01-25-tomcat9 用非root用户开机自启动-2065086.md>) | tomcat |
 | 2018-01-24 | [Tomcat 9 的 APR 模式与迁移注意事项](<posts/2018-01-24-tomcat9 更换运行模式为 Apr 模式-2064813.md>) | tomcat |
 | 2018-01-22 | [排查 Python 多进程中的 Worker 缺少 _config 属性错误](<posts/2018-01-22-'Worker' object has no attribute '_config'-2063631.md>) | ansible |
-| 2018-01-22 | [NFS 共享存储](<posts/2018-01-22-NFS 共享存储-2063689.md>) | Linux |
-| 2018-01-22 | [rsync+inotify](posts/2018-01-22-rsync+inotify-2063841.md) | Linux |
+| 2018-01-22 | [CentOS 7 NFS 共享存储与属主映射](<posts/2018-01-22-NFS 共享存储-2063689.md>) | Linux |
+| 2018-01-22 | [rsync 与 inotify 实时同步及定时补偿](posts/2018-01-22-rsync+inotify-2063841.md) | Linux |
 | 2018-01-16 | [mongodb 3.7.1 安装](<posts/2018-01-16-mongodb 3.7.1 安装-2061444.md>) | lnmp |
 | 2018-01-10 | [MySQL InnoDB Cluser  |  Mysql 5.7 集群](<posts/2018-01-10-MySQL InnoDB Cluser Mysql 5.7 集群-2059436.md>) | lnmp |
-| 2018-01-09 | [php 7.2 编译安装](<posts/2018-01-09-php 7.2 编译安装-2058926.md>) | Linux |
+| 2018-01-09 | [编译 PHP 7.2 并配置 PHP-FPM 进程池](<posts/2018-01-09-php 7.2 编译安装-2058926.md>) | Linux |
 | 2018-01-05 | [python 3.6.4 一键安装](<posts/2018-01-05-python 3.6.4 一键安装-2057765.md>) | python |
 | 2018-01-02 | [为 Web 应用封装 Ansible 2.4.2.0 的 Python API](<posts/2018-01-02-ansible (2.4.2.0) API python调用重写 适用于 web-2056727.md>) | ansible |
-| 2018-01-02 | [linux 面试题1 附答案](<posts/2018-01-02-linux 面试题1 附答案-2056571.md>) | Linux |
+| 2018-01-02 | [Linux 运维面试题一：MySQL、网络与高可用](<posts/2018-01-02-linux 面试题1 附答案-2056571.md>) | Linux |
 
 ### 2017 年(55 篇)
 
 | 日期 | 标题 | 分类 |
 | --- | --- | --- |
-| 2017-12-29 | [服务器性能分析](posts/2017-12-29-服务器性能分析-2055809.md) | Linux |
-| 2017-12-28 | [zabbix3.4  监控 DELL 硬件模板  | 中文汉化](<posts/2017-12-28-zabbix3.4 监控 DELL 硬件模板 中文汉化-2055499.md>) | Linux |
-| 2017-12-28 | [zabbix3.4.4  监控mysql 5.7.20 利用percona 1.1.7](<posts/2017-12-28-zabbix3.4.4 监控mysql 5.7.20 利用percona 1.1.7-2055492.md>) | Linux |
+| 2017-12-29 | [用 sysbench、fio 与 mtr 分析服务器性能](posts/2017-12-29-服务器性能分析-2055809.md) | Linux |
+| 2017-12-28 | [Zabbix 3.4 的 Dell iDRAC 硬件监控中文模板](<posts/2017-12-28-zabbix3.4 监控 DELL 硬件模板 中文汉化-2055499.md>) | Linux |
+| 2017-12-28 | [用 Percona 模板在 Zabbix 3.4 监控 MySQL 5.7](<posts/2017-12-28-zabbix3.4.4 监控mysql 5.7.20 利用percona 1.1.7-2055492.md>) | Linux |
 | 2017-12-26 | [Python3  django2.0  字段加密 解密 AES](<posts/2017-12-26-Python3 django2.0 字段加密 解密 AES-2054844.md>) | python |
 | 2017-12-20 | [Centos7.4 安装 Inception](<posts/2017-12-20-Centos7.4 安装 Inception-2052602.md>) | python |
-| 2017-12-18 | [阿里云与IDC -- 专线互联](<posts/2017-12-18-阿里云与IDC -- 专线互联-2051756.md>) | cluster |
+| 2017-12-18 | [阿里云 VPC 与自建机房的专线互联及路由配置](<posts/2017-12-18-阿里云与IDC -- 专线互联-2051756.md>) | cluster |
 | 2017-12-14 | [zabbix3.4.4  编译安装](<posts/2017-12-14-zabbix3.4.4 编译安装-2050520.md>) | lnmp |
 | 2017-12-01 | [nginx+tomcat  动静分离 的配置文件](<posts/2017-12-01-nginx+tomcat 动静分离 的配置文件-2046293.md>) | lnmp |
 | 2017-11-29 | [Mysql 5.7主从](<posts/2017-11-29-Mysql 5.7主从-2045634.md>) | lnmp |
@@ -1034,18 +1034,18 @@
 | 2017-11-17 | [用 NGINX 1.12.2 和 uWSGI 2.0.15 部署 Django 1.11.6](<posts/2017-11-17-django1.11.6+nginx1.12.2+uwsgi2.0.15 部署-1982769.md>) | autoops |
 | 2017-11-16 | [mysql-5.7.20  二进制安装 | 备份恢复](<posts/2017-11-16-mysql-5.7.20 二进制安装 备份恢复-1982428.md>) | lnmp |
 | 2017-11-15 | [PHP-7.1.11 YUM安装 | 编译安装](<posts/2017-11-15-PHP-7.1.11 YUM安装 编译安装-1982046.md>) | lnmp |
-| 2017-11-14 | [顺利通过阿里云云计算专业ACP考试认证](posts/2017-11-14-顺利通过阿里云云计算专业ACP考试认证-1981486.md) | essays |
+| 2017-11-14 | [通过阿里云云计算 ACP 认证的备考回顾](posts/2017-11-14-顺利通过阿里云云计算专业ACP考试认证-1981486.md) | essays |
 | 2017-11-13 | [nginx-1.12.2 安装| 配置文件 | 日志切割 | 启动文件](<posts/2017-11-13-nginx-1.12.2 安装 配置文件 日志切割 启动文件-1981306.md>) | lnmp |
 | 2017-10-26 | [阿里云云计算ACP考试知识点(标红为重点)](posts/2017-10-26-阿里云云计算ACP考试知识点(标红为重点)-1976334.md) | openstack |
 | 2017-10-19 | [阿里云云计算工程师ACP学习笔记--知识点总结](posts/2017-10-19-阿里云云计算工程师ACP学习笔记--知识点总结-1974241.md) | openstack |
-| 2017-09-25 | [tomcat8 安装部署--一键版本](<posts/2017-09-25-tomcat8 安装部署--一键版本-1968487.md>) | Linux |
+| 2017-09-25 | [Linux 下安装 JDK 8 与 Tomcat 8.0](<posts/2017-09-25-tomcat8 安装部署--一键版本-1968487.md>) | Linux |
 | 2017-08-11 | [利用zabbix api 带入 组ID 和 监控项目键值  获取所有主机的值](<posts/2017-08-11-利用zabbix api 带入 组ID 和 监控项目键值 获取所有主机的值-1955480.md>) | python |
 | 2017-08-10 | [django 基本user列子](<posts/2017-08-10-django 基本user列子-1955038.md>) | python |
 | 2017-08-08 | [django+echarts+ajax异步+显示优化--基本例子](posts/2017-08-08-django+echarts+ajax异步+显示优化--基本例子-1954409.md) | python |
 | 2017-08-03 | [Python批量发邮件--加附件/抄送](<posts/2017-08-03-Python批量发邮件--加附件 抄送-1953223.md>) | python |
 | 2017-07-17 | [在 Web 应用中调用 Ansible 2.x API](<posts/2017-07-17-ansible2.x 版本api 调用（适用于web开发使用）-1948209.md>) | ansible |
 | 2017-06-19 | [python 发邮件：sina普通版    |  zabbix版本](<posts/2017-06-19-python 发邮件：sina普通版 zabbix版本-1939844.md>) | python |
-| 2017-06-19 | [最快捷的自动化装机解决方案--比cobbler 方便10倍](<posts/2017-06-19-最快捷的自动化装机解决方案--比cobbler 方便10倍-1939779.md>) | cobbler |
+| 2017-06-19 | [用 CloudBoot、IPMI 和 PXE 自动部署服务器](<posts/2017-06-19-最快捷的自动化装机解决方案--比cobbler 方便10倍-1939779.md>) | cobbler |
 | 2017-06-16 | [AutoOps 1.8 版本记录](<posts/2017-06-16-AutoOps 1.8 版本-1937439.md>) | autoops |
 | 2017-05-13 | [day22  session登录](<posts/2017-05-13-day22 session登录-1925359.md>) | python |
 | 2017-04-05 | [day21  登录cookie](<posts/2017-04-05-day21 登录cookie-1913161.md>) | python |
@@ -1068,9 +1068,9 @@
 | 2017-02-08 | [mysql-5.7.16一键安装/配置优化](<posts/2017-02-08-mysql-5.7.16一键安装 配置优化-1896153.md>) | lnmp |
 | 2017-02-08 | [nginx1.10.3一键安装/系统内核优化/配置文件优化/https/日志切割](<posts/2017-02-08-nginx1.10.3一键安装 系统内核优化 配置文件优化 https 日志切割-1895932.md>) | lnmp |
 | 2017-02-08 | [php7.1.1一键安装/配置文件简单优化](<posts/2017-02-08-php7.1.1一键安装 配置文件简单优化-1896152.md>) | lnmp |
-| 2017-02-02 | [2017年马上要开始了](posts/2017-02-02-2017年马上要开始了-1894590.md) | essays |
+| 2017-02-02 | [写在 2017 年到来之前](posts/2017-02-02-2017年马上要开始了-1894590.md) | essays |
 | 2017-01-25 | [用 Zabbix 监控 H3C 10508 交换机的光功率](<posts/2017-01-25-zabbix 监控h3c 10508 交换机光衰值-1894209.md>) | zabbix |
-| 2017-01-22 | [iptables 默认服务器配置](<posts/2017-01-22-iptables 默认服务器配置-1893677.md>) | Linux |
+| 2017-01-22 | [iptables 服务器规则与默认策略检查](<posts/2017-01-22-iptables 默认服务器配置-1893677.md>) | Linux |
 | 2017-01-13 | [Ansible 学习笔记（一）安装与常用模块](<posts/2017-01-13-自动化运维工具ansible--笔记一之简介安装 常用模块-1891703.md>) | ansible |
 
 ### 2016 年(112 篇)
@@ -1087,10 +1087,10 @@
 | 2016-12-26 | [Python笔记一  基础概念与基础认识](<posts/2016-12-26-Python笔记一 基础概念与基础认识-1886268.md>) | python |
 | 2016-12-26 | [python笔记三 函数](<posts/2016-12-26-python笔记三 函数-1886270.md>) | python |
 | 2016-12-26 | [python笔记二 基础](<posts/2016-12-26-python笔记二 基础-1886269.md>) | python |
-| 2016-12-26 | [集群一 HAProxy+keepalived+varnsh](<posts/2016-12-26-集群一 HAProxy+keepalived+varnsh-1886307.md>) | cluster |
-| 2016-12-26 | [集群三 php+memcached缓存服务器](<posts/2016-12-26-集群三 php+memcached缓存服务器-1886309.md>) | cluster |
-| 2016-12-26 | [集群二 nginx](<posts/2016-12-26-集群二 nginx-1886308.md>) | cluster |
-| 2016-12-26 | [集群四 mysql-5.7.16一键安装](<posts/2016-12-26-集群四 mysql-5.7.16一键安装-1886310.md>) | cluster |
+| 2016-12-26 | [集群搭建（一）HAProxy、Keepalived 与 Varnish 高可用入口](<posts/2016-12-26-集群一 HAProxy+keepalived+varnsh-1886307.md>) | cluster |
+| 2016-12-26 | [集群搭建（三）PHP、NFS 与 Memcached 缓存服务](<posts/2016-12-26-集群三 php+memcached缓存服务器-1886309.md>) | cluster |
+| 2016-12-26 | [集群搭建（二）编译 NGINX 并对接 PHP-FPM](<posts/2016-12-26-集群二 nginx-1886308.md>) | cluster |
+| 2016-12-26 | [集群搭建（四）MySQL 5.7.16 自动安装与实例配置](<posts/2016-12-26-集群四 mysql-5.7.16一键安装-1886310.md>) | cluster |
 | 2016-10-22 | [python-day1-login练习](posts/2016-10-22-python-day1-login练习-1864611.md) | python |
 | 2016-10-09 | [python 数据类型基础](<posts/2016-10-09-python 数据类型基础-1859683.md>) | python |
 | 2016-09-05 | [平台升级报告与发布复盘](posts/2016-09-05-XX平台升级报告-1846566.md) | ops-basics |
@@ -1106,7 +1106,7 @@
 | 2016-07-28 | [openstack学习笔记九 cinder基础配置](<posts/2016-07-28-openstack学习笔记九 cinder基础配置-1830981.md>) | openstack |
 | 2016-07-25 | [openstack部署实战第2版之Open vSwitch](<posts/2016-07-25-openstack部署实战第2版之Open vSwitch-1829871.md>) | openstack |
 | 2016-07-21 | [openstack学习笔记八 glance安装配置](<posts/2016-07-21-openstack学习笔记八 glance安装配置-1828592.md>) | openstack |
-| 2016-07-13 | [参加云计算开源产业联盟成果发布会的一些照片](posts/2016-07-13-参加云计算开源产业联盟成果发布会的一些照片-1826181.md) | essays |
+| 2016-07-13 | [云计算开源产业联盟成果发布会影像记录](posts/2016-07-13-参加云计算开源产业联盟成果发布会的一些照片-1826181.md) | essays |
 | 2016-07-09 | [openstack学习笔记七 swift安装](<posts/2016-07-09-openstack学习笔记七 swift安装-1812861.md>) | openstack |
 | 2016-07-06 | [排查 sendEmail 的 IO::Socket::SSL 报错](<posts/2016-07-06-sendEmail报错：at usr share perl5 vendor_perl IO Socket SSL.pm-1811246.md>) | zabbix |
 | 2016-07-05 | [7月份 北京有关openstack的会议](<posts/2016-07-05-7月份 北京有关openstack的会议-1796068.md>) | openstack |
@@ -1119,26 +1119,26 @@
 | 2016-07-04 | [openstack学习笔记二 网络设置基础](<posts/2016-07-04-openstack学习笔记二 网络设置基础-1795705.md>) | openstack |
 | 2016-07-01 | [Shell 中 IFS 的字段拆分示例](<posts/2016-07-01-shell IFS例子-1795015.md>) | shell |
 | 2016-06-29 | [Zabbix Agent 常见报错与排查方法](posts/2016-06-29-zabbix_agentd报错汇总-1794376.md) | zabbix |
-| 2016-06-14 | [centos7.2系统基本优化](posts/2016-06-14-centos7.2系统基本优化-1789146.md) | Linux |
-| 2016-06-01 | [LVS笔记](posts/2016-06-01-LVS笔记-1785317.md) | cluster |
-| 2016-05-31 | [个人画的第一幅图memcached](posts/2016-05-31-个人画的第一幅图memcached-1784994.md) | cluster |
+| 2016-06-14 | [CentOS 7.2 系统初始化与服务配置检查](posts/2016-06-14-centos7.2系统基本优化-1789146.md) | Linux |
+| 2016-06-01 | [LVS 负载均衡与 DR 直接路由模式详解](posts/2016-06-01-LVS笔记-1785317.md) | cluster |
+| 2016-05-31 | [第一幅手绘架构图中的 Memcached 旁路缓存](posts/2016-05-31-个人画的第一幅图memcached-1784994.md) | cluster |
 | 2016-05-31 | [企业级nginx服务优化合集](posts/2016-05-31-企业级nginx服务优化合集-1784987.md) | lnmp |
 | 2016-05-30 | [LNMP_6.8+1.11.0+5.6.12+5.6.22](posts/2016-05-30-LNMP_6.8+1.11.0+5.6.12+5.6.22-1784440.md) | lnmp |
 | 2016-05-30 | [nginx重点优化合集一](posts/2016-05-30-nginx重点优化合集一-1784366.md) | lnmp |
-| 2016-05-26 | [CentOS Linux 6.8 正式发布 新版内核+大量更新](<posts/2016-05-26-CentOS Linux 6.8 正式发布 新版内核+大量更新-1783481.md>) | Linux |
-| 2016-05-25 | [GeoIP最快捷安装](posts/2016-05-25-GeoIP最快捷安装-1783283.md) | Linux |
-| 2016-05-24 | [[WARNING] [INS-13014] Target environment do not meet some optional requirements.](<posts/2016-05-24-[WARNING] [INS-13014] Target environment do not meet some optional req-1782765.md>) | Linux |
-| 2016-05-24 | [memcache安装](posts/2016-05-24-memcache安装-1782523.md) | Linux |
-| 2016-05-23 | [mysql日志+引擎笔记](posts/2016-05-23-mysql日志+引擎笔记-1782212.md) | Linux |
-| 2016-05-20 | [mysql全备份+增量备份笔记总结](posts/2016-05-20-mysql全备份+增量备份笔记总结-1775333.md) | Linux |
-| 2016-05-19 | [庆祝自己博客访问上千，继续努力](posts/2016-05-19-庆祝自己博客访问上千，继续努力-1775211.md) | essays |
-| 2016-05-18 | [mysql主从复制](posts/2016-05-18-mysql主从复制-1774806.md) | Linux |
-| 2016-05-17 | [mysql备份与恢复+ERROR 1046](<posts/2016-05-17-mysql备份与恢复+ERROR 1046-1774511.md>) | Linux |
-| 2016-05-16 | [mysql数据库应用管理+乱码+字符集](posts/2016-05-16-mysql数据库应用管理+乱码+字符集-1773918.md) | Linux |
-| 2016-05-15 | [mysql sql](<posts/2016-05-15-mysql sql-1773728.md>) | Linux |
-| 2016-05-10 | [mysql基础操作](posts/2016-05-10-mysql基础操作-1771935.md) | Linux |
-| 2016-05-09 | [MySQL安装+多实例](posts/2016-05-09-MySQL安装+多实例-1771596.md) | Linux |
-| 2016-05-07 | [COBBLER无人值守安装-----已用真实服务器测试](posts/2016-05-07-COBBLER无人值守安装-----已用真实服务器测试-1770950.md) | cobbler |
+| 2016-05-26 | [CentOS Linux 6.8 发布回顾与内核更新](<posts/2016-05-26-CentOS Linux 6.8 正式发布 新版内核+大量更新-1783481.md>) | Linux |
+| 2016-05-25 | [GeoIP 数据库安装与 GeoLite2 迁移要点](posts/2016-05-25-GeoIP最快捷安装-1783283.md) | Linux |
+| 2016-05-24 | [Oracle 安装告警 INS-13014 与依赖排查](<posts/2016-05-24-[WARNING] [INS-13014] Target environment do not meet some optional req-1782765.md>) | Linux |
+| 2016-05-24 | [Memcached 多实例安装与 PHP 会话共享](posts/2016-05-24-memcache安装-1782523.md) | Linux |
+| 2016-05-23 | [MySQL 日志分类与 InnoDB、MyISAM 引擎对比](posts/2016-05-23-mysql日志+引擎笔记-1782212.md) | Linux |
+| 2016-05-20 | [MySQL 全量备份与 binlog 时间点恢复](posts/2016-05-20-mysql全备份+增量备份笔记总结-1775333.md) | Linux |
+| 2016-05-19 | [博客访问量破千，写给自己的小结](posts/2016-05-19-庆祝自己博客访问上千，继续努力-1775211.md) | essays |
+| 2016-05-18 | [MySQL 双实例复制与同步状态检查](posts/2016-05-18-mysql主从复制-1774806.md) | Linux |
+| 2016-05-17 | [mysqldump 分库备份、恢复与 ERROR 1046 排查](<posts/2016-05-17-mysql备份与恢复+ERROR 1046-1774511.md>) | Linux |
+| 2016-05-16 | [MySQL 数据操作与字符集乱码排查](posts/2016-05-16-mysql数据库应用管理+乱码+字符集-1773918.md) | Linux |
+| 2016-05-15 | [MySQL 建库建表、字符集与账号授权](<posts/2016-05-15-mysql sql-1773728.md>) | Linux |
+| 2016-05-10 | [MySQL 服务启停、实例识别与账号管理](posts/2016-05-10-mysql基础操作-1771935.md) | Linux |
+| 2016-05-09 | [MySQL 5.5 安装与同机多实例部署](posts/2016-05-09-MySQL安装+多实例-1771596.md) | Linux |
+| 2016-05-07 | [用 Cobbler 在物理服务器上实现无人值守安装](posts/2016-05-07-COBBLER无人值守安装-----已用真实服务器测试-1770950.md) | cobbler |
 | 2016-05-06 | [企业级nginx服务优化（三 )Apache+防盗链](<posts/2016-05-06-企业级nginx服务优化（三 )Apache+防盗链-1770655.md>) | lnmp |
 | 2016-05-06 | [企业级nginx服务优化（二 )](<posts/2016-05-06-企业级nginx服务优化（二 )-1770627.md>) | lnmp |
 | 2016-05-06 | [企业级nginx服务优化（四 )伪静态+php.ini](<posts/2016-05-06-企业级nginx服务优化（四 )伪静态+php.ini-1770778.md>) | lnmp |
@@ -1147,45 +1147,45 @@
 | 2016-05-04 | [LAMP与LNMP加速与缓存优化(一)2](posts/2016-05-04-LAMP与LNMP加速与缓存优化(一)2-1770130.md) | lnmp |
 | 2016-05-03 | [LAMP与LNMP加速与缓存优化(一)1](posts/2016-05-03-LAMP与LNMP加速与缓存优化(一)1-1769879.md) | lnmp |
 | 2016-04-28 | [nginx代理负载均衡简单](posts/2016-04-28-nginx代理负载均衡简单-1768714.md) | lnmp |
-| 2016-04-27 | [centos7下mariadb 首次修改密码及忘记密码处理方法](<posts/2016-04-27-centos7下mariadb 首次修改密码及忘记密码处理方法-1768386.md>) | Linux |
+| 2016-04-27 | [CentOS 7 上的 MariaDB 初始密码与账号恢复注意事项](<posts/2016-04-27-centos7下mariadb 首次修改密码及忘记密码处理方法-1768386.md>) | Linux |
 | 2016-04-27 | [nginx 修改并隐藏版本号](<posts/2016-04-27-nginx 修改并隐藏版本号-1768379.md>) | lnmp |
 | 2016-04-27 | [nginx.conf基本配置与参数说明](posts/2016-04-27-nginx.conf基本配置与参数说明-1768378.md) | lnmp |
-| 2016-04-27 | [你那么努力，吃了那么多苦，也没见你有多优秀啊？](posts/2016-04-27-你那么努力，吃了那么多苦，也没见你有多优秀啊？-1768419.md) | essays |
-| 2016-04-27 | [在CENTOS7/RHEL7修改网卡名称](<posts/2016-04-27-在CENTOS7 RHEL7修改网卡名称-1768380.md>) | Linux |
-| 2016-04-26 | [linux  lnmp安装](<posts/2016-04-26-linux lnmp安装-1768044.md>) | Linux |
-| 2016-04-26 | [nginx简单配置](posts/2016-04-26-nginx简单配置-1767844.md) | Linux |
-| 2016-04-25 | [Nginx简单安装](posts/2016-04-25-Nginx简单安装-1767646.md) | Linux |
-| 2016-04-20 | [lamp搭建](posts/2016-04-20-lamp搭建-1765665.md) | Linux |
-| 2016-04-19 | [linux 虚拟主机](<posts/2016-04-19-linux 虚拟主机-1765392.md>) | Linux |
-| 2016-04-17 | [Linux  sersync](<posts/2016-04-17-Linux sersync-1764699.md>) | Linux |
-| 2016-04-17 | [linux apache 2.4.20版本安装](<posts/2016-04-17-linux apache 2.4.20版本安装-1764833.md>) | Linux |
-| 2016-04-16 | [linux grep awk sed  find  cut](<posts/2016-04-16-linux grep awk sed find cut-1764502.md>) | Linux |
-| 2016-04-15 | [Linux inotify](<posts/2016-04-15-Linux inotify-1764193.md>) | Linux |
-| 2016-04-15 | [linux  inotify+rsync](<posts/2016-04-15-linux inotify+rsync-1764262.md>) | Linux |
-| 2016-04-15 | [rsync深度实战](posts/2016-04-15-rsync深度实战-1764098.md) | Linux |
-| 2016-04-14 | [linux rsync](<posts/2016-04-14-linux rsync-1763780.md>) | Linux |
-| 2016-04-12 | [linux ssh key免密码分发](<posts/2016-04-12-linux ssh key免密码分发-1762853.md>) | Linux |
-| 2016-04-08 | [为什么有些人很聪明?他们遇到问题时的思维方式与我们差别在哪呢?转自知乎](<posts/2016-04-08-为什么有些人很聪明 他们遇到问题时的思维方式与我们差别在哪呢 转自知乎-1761573.md>) | essays |
-| 2016-04-08 | [我们这一代人的困惑](posts/2016-04-08-我们这一代人的困惑-1761572.md) | essays |
+| 2016-04-27 | [付出很多努力，为什么仍看不到进步？](posts/2016-04-27-你那么努力，吃了那么多苦，也没见你有多优秀啊？-1768419.md) | essays |
+| 2016-04-27 | [CentOS 7 与 RHEL 7 网卡改名及 MAC 绑定](<posts/2016-04-27-在CENTOS7 RHEL7修改网卡名称-1768380.md>) | Linux |
+| 2016-04-26 | [从源码搭建 LNMP 与配置 FastCGI 转发](<posts/2016-04-26-linux lnmp安装-1768044.md>) | Linux |
+| 2016-04-26 | [Nginx 虚拟主机、域名跳转与日志切割](posts/2016-04-26-nginx简单配置-1767844.md) | Linux |
+| 2016-04-25 | [Nginx 1.9 源码安装与启动验证](posts/2016-04-25-Nginx简单安装-1767646.md) | Linux |
+| 2016-04-20 | [编译 LAMP 环境并验证 PHP 与 MySQL 连接](posts/2016-04-20-lamp搭建-1765665.md) | Linux |
+| 2016-04-19 | [Apache 虚拟主机的域名、端口与 IP 匹配](<posts/2016-04-19-linux 虚拟主机-1765392.md>) | Linux |
+| 2016-04-17 | [用 sersync 监听文件变化并驱动 rsync](<posts/2016-04-17-Linux sersync-1764699.md>) | Linux |
+| 2016-04-17 | [在 CentOS 6.7 编译 Apache HTTP Server 2.4.20](<posts/2016-04-17-linux apache 2.4.20版本安装-1764833.md>) | Linux |
+| 2016-04-16 | [Linux 文本处理速查：grep、awk、sed、find 与 cut](<posts/2016-04-16-linux grep awk sed find cut-1764502.md>) | Linux |
+| 2016-04-15 | [Linux inotify 事件监听与队列溢出处理](<posts/2016-04-15-Linux inotify-1764193.md>) | Linux |
+| 2016-04-15 | [部署 inotify 与 rsync 实现跨主机文件推送](<posts/2016-04-15-linux inotify+rsync-1764262.md>) | Linux |
+| 2016-04-15 | [rsync 排除规则与删除同步预演](posts/2016-04-15-rsync深度实战-1764098.md) | Linux |
+| 2016-04-14 | [rsync 本地复制、SSH 传输与守护进程模式](<posts/2016-04-14-linux rsync-1763780.md>) | Linux |
+| 2016-04-12 | [SSH 公钥登录与批量文件分发权限控制](<posts/2016-04-12-linux ssh key免密码分发-1762853.md>) | Linux |
+| 2016-04-08 | [聪明人如何思考和解决问题（知乎转载）](<posts/2016-04-08-为什么有些人很聪明 他们遇到问题时的思维方式与我们差别在哪呢 转自知乎-1761573.md>) | essays |
+| 2016-04-08 | [我们这一代人的困惑（于宙 TEDx 演讲）](posts/2016-04-08-我们这一代人的困惑-1761572.md) | essays |
 | 2016-04-08 | [极简主义](posts/2016-04-08-极简主义-1761570.md) | essays |
-| 2016-04-08 | [知乎文章：旁观者 - 技术高手如何炼成](<posts/2016-04-08-知乎文章：旁观者 - 技术高手如何炼成-1761571.md>) | essays |
-| 2016-04-07 | [linux man中文手册](<posts/2016-04-07-linux man中文手册-1761212.md>) | Linux |
-| 2016-04-07 | [linux ssh基本](<posts/2016-04-07-linux ssh基本-1761324.md>) | Linux |
-| 2016-04-07 | [《信息安全技术信息系统安全等级保护指南》的个人总结](posts/2016-04-07-《信息安全技术信息系统安全等级保护指南》的个人总结-1761366.md) | security |
-| 2016-04-06 | [linuxNFS优化及自动挂载autofs](posts/2016-04-06-linuxNFS优化及自动挂载autofs-1760940.md) | Linux |
-| 2016-04-06 | [《卫生行业信息安全等级保护工作的指导意见》的个人总结](posts/2016-04-06-《卫生行业信息安全等级保护工作的指导意见》的个人总结-1761088.md) | security |
-| 2016-04-03 | [linux NFS网络文件系统](<posts/2016-04-03-linux NFS网络文件系统-1759919.md>) | Linux |
-| 2016-04-01 | [linux权限集中管理和行为日志审计](posts/2016-04-01-linux权限集中管理和行为日志审计-1759231.md) | Linux |
-| 2016-04-01 | [linux磁盘管理](posts/2016-04-01-linux磁盘管理-1759336.md) | Linux |
-| 2016-04-01 | [linux网络基础](posts/2016-04-01-linux网络基础-1759297.md) | Linux |
-| 2016-03-31 | [Linux crond](<posts/2016-03-31-Linux crond-1758943.md>) | Linux |
-| 2016-03-31 | [linux用户管理](posts/2016-03-31-linux用户管理-1759037.md) | Linux |
-| 2016-03-30 | [linux文件权限](posts/2016-03-30-linux文件权限-1758598.md) | Linux |
-| 2016-03-30 | [linux文件类型2](posts/2016-03-30-linux文件类型2-1758337.md) | Linux |
-| 2016-03-30 | [linux正则表达式BRE](posts/2016-03-30-linux正则表达式BRE-1758538.md) | Linux |
-| 2016-03-29 | [CentOS镜像使用帮助--yum更新](posts/2016-03-29-CentOS镜像使用帮助--yum更新-1757931.md) | Linux |
-| 2016-03-29 | [Linux基础命令](posts/2016-03-29-Linux基础命令-1757934.md) | Linux |
-| 2016-03-29 | [Linux基础操作优化](posts/2016-03-29-Linux基础操作优化-1757932.md) | Linux |
-| 2016-03-29 | [Linux目录结构](posts/2016-03-29-Linux目录结构-1757935.md) | Linux |
-| 2016-03-29 | [linux基础命令练习1](posts/2016-03-29-linux基础命令练习1-1758200.md) | Linux |
-| 2016-03-29 | [linux文件类型](posts/2016-03-29-linux文件类型-1758015.md) | Linux |
+| 2016-04-08 | [技术高手如何炼成（知乎转载）](<posts/2016-04-08-知乎文章：旁观者 - 技术高手如何炼成-1761571.md>) | essays |
+| 2016-04-07 | [安装中文 man 手册并按章节查阅](<posts/2016-04-07-linux man中文手册-1761212.md>) | Linux |
+| 2016-04-07 | [Linux SSH 主机身份校验与文件传输](<posts/2016-04-07-linux ssh基本-1761324.md>) | Linux |
+| 2016-04-07 | [《信息安全技术 信息系统安全等级保护定级指南》学习笔记](posts/2016-04-07-《信息安全技术信息系统安全等级保护指南》的个人总结-1761366.md) | security |
+| 2016-04-06 | [NFS 挂载参数测试与 autofs 按需挂载](posts/2016-04-06-linuxNFS优化及自动挂载autofs-1760940.md) | Linux |
+| 2016-04-06 | [《卫生行业信息安全等级保护工作的指导意见》学习笔记](posts/2016-04-06-《卫生行业信息安全等级保护工作的指导意见》的个人总结-1761088.md) | security |
+| 2016-04-03 | [Linux NFS 服务部署、导出权限与客户端挂载](<posts/2016-04-03-linux NFS网络文件系统-1759919.md>) | Linux |
+| 2016-04-01 | [Linux sudo 权限管理与集中日志审计](posts/2016-04-01-linux权限集中管理和行为日志审计-1759231.md) | Linux |
+| 2016-04-01 | [Linux 磁盘分区、文件系统与挂载检查](posts/2016-04-01-linux磁盘管理-1759336.md) | Linux |
+| 2016-04-01 | [Linux 主机名、DNS、路由与网络诊断](posts/2016-04-01-linux网络基础-1759297.md) | Linux |
+| 2016-03-31 | [Linux crond 调度与定时任务重叠检查](<posts/2016-03-31-Linux crond-1758943.md>) | Linux |
+| 2016-03-31 | [Linux 用户、用户组与 sudo 授权管理](posts/2016-03-31-linux用户管理-1759037.md) | Linux |
+| 2016-03-30 | [Linux 文件权限、umask 与访问控制列表](posts/2016-03-30-linux文件权限-1758598.md) | Linux |
+| 2016-03-30 | [Linux 软硬链接与已删除日志占用磁盘排查](posts/2016-03-30-linux文件类型2-1758337.md) | Linux |
+| 2016-03-30 | [Linux 基本正则与扩展正则：BRE 和 ERE 对照](posts/2016-03-30-linux正则表达式BRE-1758538.md) | Linux |
+| 2016-03-29 | [CentOS yum 镜像切换与历史仓库检查](posts/2016-03-29-CentOS镜像使用帮助--yum更新-1757931.md) | Linux |
+| 2016-03-29 | [Linux 基础命令：文件操作、文本检索与批量处理](posts/2016-03-29-Linux基础命令-1757934.md) | Linux |
+| 2016-03-29 | [CentOS 6 初始化回顾：服务、校时与资源限制](posts/2016-03-29-Linux基础操作优化-1757932.md) | Linux |
+| 2016-03-29 | [Linux 目录层次与常用系统配置文件](posts/2016-03-29-Linux目录结构-1757935.md) | Linux |
+| 2016-03-29 | [Linux 命令练习：筛选目录、过滤注释与统计行数](posts/2016-03-29-linux基础命令练习1-1758200.md) | Linux |
+| 2016-03-29 | [Linux 文件类型、inode 与磁盘空间耗尽](posts/2016-03-29-linux文件类型-1758015.md) | Linux |

@@ -1,5 +1,5 @@
 ---
-title: "elasticsearch 7.x搭建集群和重启"
+title: "Elasticsearch 7.3 三节点集群部署与重启"
 date: "2021-04-19 14:28:28"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/2717713"
@@ -10,9 +10,32 @@ source: "https://blog.51cto.com/hequan/2717713"
 
 > **技术备注**
 >
-> 示例基于 Elasticsearch 7.3.2 与 CentOS 7 编写；CentOS 7 已于 2024 年 6 月 30 日 EOL，Elasticsearch 7.x 也已停止更新，建议生产环境迁移至 Rocky Linux/AlmaLinux 并升级到 Elasticsearch 8.x（需处理安全认证与 TLS 默认开启的变化）。原文配置片段缺少 `cluster.name` 与 `node.name` 的键名，且 `discovery.zen.*` 参数在 7.x 中已被 `discovery.seed_hosts` / `cluster.initial_master_nodes` 取代。
+> 本文保留 Elasticsearch 7.3.2 的历史配置。新版已移除 `synced flush`，重启流程应按目标版本核对。避免开放通配的跨域访问或匿名管理端口，分片分配策略需记录原值并在维护后恢复。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["发现种子"]
+    B["首次选主"]
+    C["集群标识"]
+    D["逐台重启"]
+    E["分片恢复"]
+    F["健康复核"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## 实践要点
+
+首次选主成功后，从各节点配置移除 `cluster.initial_master_nodes`，已有集群重启时不要重复引导。滚动重启前记录集群 UUID、节点数和未分配分片数。每台返回后先核对 UUID 与分片恢复进度，再继续下一台。
+
+## 示例
 
 ```shell
 yum install java-11-openjdk-devel.x86_64
@@ -21,13 +44,16 @@ echo vm.max_map_count=655360 >> /etc/sysctl.conf
 sysctl -p
 
 wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.3.2-linux-x86_64.tar.gz
-tar -zxvf elasticsearch-7.3.2.tar.gz
+tar -zxvf elasticsearch-7.3.2-linux-x86_64.tar.gz
 mv elasticsearch-7.3.2 /data
 adduser es
 chown -R es /data/elasticsearch-7.3.2
 
-bin/elasticsearch
+```
 
+`elasticsearch.yml`
+
+```yaml
 cluster.name: es-cluster
 node.name: test1
 node.master: true
@@ -49,6 +75,10 @@ http.cors.allow-origin: "*"
 ```
 
 ```shell
+bin/elasticsearch
+```
+
+```shell
 curl -XGET http://192.168.100.101:9200/_cat/health?v
 
 curl -XGET http://192.168.100.103:9200/_cat/nodes?v
@@ -57,7 +87,7 @@ curl -XGET http://192.168.100.101:9200/_cat/indices?v
 
 curl -XPUT http://192.168.100.102:9200/cmdb/user/4 -d "{\"email\":\"test@\",\"name\":\"test\",\"username\":\"@test\"}"  -H "Content-Type: application/json"
 
-curl -XGET http://192.168.100.101:9200/cmdb/user/1
+curl -XGET http://192.168.100.101:9200/cmdb/user/4
 ```
 
 ```shell
@@ -91,3 +121,8 @@ curl -XPUT http://192.168.100.102:9200/_cluster/settings -d '{
 状态为: green
 curl -XGET http://192.168.100.101:9200/_cat/health?v
 ```
+
+## 参考资料
+
+- [Elasticsearch 集群首次引导](https://www.elastic.co/docs/deploy-manage/distributed-architecture/discovery-cluster-formation/modules-discovery-bootstrap-cluster)
+- [51CTO 原文](https://blog.51cto.com/hequan/2717713)

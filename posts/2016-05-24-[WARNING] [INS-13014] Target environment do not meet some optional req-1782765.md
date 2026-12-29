@@ -1,24 +1,38 @@
 ---
-title: "[WARNING] [INS-13014] Target environment do not meet some optional requirements."
+title: "Oracle 安装告警 INS-13014 与依赖排查"
 date: "2016-05-24 23:16:29"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1782765"
 ---
 > **内容介绍**
 >
-> 本文记录 Oracle 安装过程中出现 [INS-13014] 警告的排查过程：通过查看
-> installActions 日志定位到交换空间校验失败（PRVF-7575），以及缺少
-> compat-libstdc++-33、libaio-devel、libgcc、unixODBC-devel、pdksh 等
-> 依赖包的问题。
+> 本文记录 Oracle 安装过程中出现 [INS-13014] 警告的排查过程：通过查看 installActions 日志定位到交换空间校验失败（PRVF-7575），以及缺少 compat-libstdc++-33、libaio-devel、libgcc、unixODBC-devel、pdksh 等依赖包的问题。
 
 > **技术备注**
 >
-> INS-13014 只是“可选条件未满足”的汇总警告，日志中 Severity 为 IGNORABLE
-> 的项可在安装界面勾选 Ignore All 跳过；RHEL/CentOS 6 起官方源已无 pdksh，
-> 安装 ksh 即可满足该项；i386（32 位）依赖是 Oracle 11g x86_64 的老要求，
-> 现代系统建议直接用对应版本的 oracle preinstall RPM 一键配齐依赖与内核参数。
+> `INS-13014` 汇总了未满足的可选条件。日志中标记 `IGNORABLE` 的项目仍需根据目标数据库版本、系统架构及厂商要求逐项判断，不能一律忽略或直接安装其他版本的软件包。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["INS-13014 告警"]
+    B["installActions 日志"]
+    C["交换空间校验"]
+    D["依赖包校验"]
+    E["复查安装条件"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> E
+```
+
+## 实践要点
+
+从同一次安装的日志中按检查编号整理出期望值、实际值和严重级别。把 `PRVF-7575` 的交换空间差额与缺包列表分开处理，重新检查时逐项比对结果，避免笼统地忽略全部告警。
 
 ## 1. 安装报警
 
@@ -80,3 +94,8 @@ INFO: 包: pdksh-5.2.14: 此先决条件将测试系统是否具有程序包 "pd
 INFO: Severity:IGNORABLE
 INFO: OverallStatus:VERIFICATION_FAILED
 ```
+
+## 参考资料
+
+- [Oracle 安装程序 INS 错误目录](https://docs.oracle.com/en/database/oracle/oracle-database/19/errmg/INS-00001.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1782765)

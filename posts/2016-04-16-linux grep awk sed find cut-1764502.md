@@ -1,28 +1,41 @@
 ---
-title: "linux grep awk sed  find  cut"
+title: "Linux 文本处理速查：grep、awk、sed、find 与 cut"
 date: "2016-04-16 16:12:06"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1764502"
 ---
 > **内容介绍**
 >
-> 文本处理五件套速查笔记:grep 的基础正则（^ $ . * [] \? \{m,n\} \< \> \(\)
-> 分组等）与 -v/-o/-i/-A/-B/-C/-E 等选项;sed 的 -n/-e/-f/-r/-i 选项和
-> a/c/d/i/p/s 动作;awk 详解——语法结构、BEGIN/END、-F/-v 参数、
-> NR/FNR/FS/OFS/NF/RS/ORS 内置变量、关联数组与多维数组、读取 shell 变量、
-> getline、输出重定向、管道与 system 调用 shell 命令;find 按名称/权限/属主/
-> 类型/大小/时间（-amin/-atime/-cmin/-ctime/-mmin/-mtime）查找与 -exec/-ok;
-> cut 按字节（-b）、字符（-c）、域（-d/-f）三种定位方式的详细示例与缺陷。
+> 文本处理五件套速查笔记:grep 的基础正则（^ $ . * [] \? \{m,n\} \< \> \(\)分组等）与 -v/-o/-i/-A/-B/-C/-E 等选项;sed 的 -n/-e/-f/-r/-i 选项和 a/c/d/i/p/s 动作;awk 详解——语法结构、BEGIN/END、-F/-v 参数、NR/FNR/FS/OFS/NF/RS/ORS 内置变量、关联数组与多维数组、读取 shell 变量、getline、输出重定向、管道与 system 调用 shell 命令;find 按名称/权限/属主/类型/大小/时间（-amin/-atime/-cmin/-ctime/-mmin/-mtime）查找与 -exec/-ok; cut 按字节（-b）、字符（-c）、域（-d/-f）三种定位方式的详细示例与缺陷。
 
 > **技术备注**
 >
-> 内容取自 2009 年前后的经典教程（鸟哥私房菜、《UNIX Shells By Example》等）,
-> 命令本身沿用至今。三点更新:现代发行版已默认为 grep 配置 `--color=auto` 别名;
-> 文中"awk 数组遍历顺序与 python 字典一致"的说法基于 Python 3.6 之前,Python
-> 3.7+ 字典已保证按插入顺序遍历;示例中 `sort +1` 为旧式语法,GNU sort 应写作
-> `sort -k2`。
+> 内容取自 2009 年前后的经典教程（鸟哥私房菜、《UNIX Shells By Example》等）,命令本身沿用至今。三点更新:现代发行版已默认为 grep 配置 `--color=auto` 别名;文中"awk 数组遍历顺序与 python 字典一致"的说法基于 Python 3.6 之前,Python 3.7+ 字典已保证按插入顺序遍历;示例中 `sort +1` 为旧式语法,GNU sort 应写作 `sort -k2`。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["find 定位文件"]
+    B["grep 筛选行"]
+    C["sed 替换文本"]
+    D["awk 按字段处理"]
+    E["cut 提取列"]
+    F["结果核对"]
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    C --> F
+    D --> F
+    E --> F
+```
+
+## 实践要点
+
+给 `awk` 和 `cut` 同一行输入 `alpha  beta`，两词间保留两个空格。默认 `awk` 的第二列为 `beta`，而 `cut -d ' ' -f2` 返回空字段，区别来自对连续分隔符的处理。
 
 ## 1. grep
 
@@ -770,3 +783,8 @@ Try `cut --help' for more information.
 猜出来了吧?对,就是在处理多空格时。
 
 如果文件里面的某些域是由若干个空格来间隔的,那么用 cut 就有点麻烦了,因为 cut 只擅长处理"以一个字符间隔"的文本内容。
+
+## 参考资料
+
+- [POSIX awk 字段处理规则](https://man7.org/linux/man-pages/man1/awk.1p.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/1764502)

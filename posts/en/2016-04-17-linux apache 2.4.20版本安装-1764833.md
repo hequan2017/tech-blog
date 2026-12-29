@@ -1,5 +1,5 @@
 ---
-title: "Installing Apache 2.4.20 on Linux"
+title: "Building Apache HTTP Server 2.4.20 on CentOS 6.7"
 date: "2016-04-17 20:48:01"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1764833"
@@ -7,22 +7,35 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post documents the complete process of building Apache httpd 2.4.20 from source on CentOS 6.7 (64-bit):
-> first installing base dependencies such as gcc, gcc-c++, make, and zlib-devel via yum, and explaining the roles
-> of the three dependency packages apr, apr-util, and apr-iconv; then building and installing apr 1.5.2,
-> apr-iconv 1.2.1, apr-util 1.5.4, and pcre 8.38 in turn; then compiling httpd 2.4.20 with options such as
-> --enable-deflate/expires/headers/rewrite, --enable-modules=most, and --with-mpm=worker; and finally verifying
-> the version with apachectl -v, starting the service, and opening port 80 in /etc/sysconfig/iptables.
+> This post documents the complete process of building Apache httpd 2.4.20 from source on CentOS 6.7 (64-bit): first installing base dependencies such as gcc, gcc-c++, make, and zlib-devel via yum, and explaining the roles of the three dependency packages apr, apr-util, and apr-iconv; then building and installing apr 1.5.2, apr-iconv 1.2.1, apr-util 1.5.4, and pcre 8.38 in turn; then compiling httpd 2.4.20 with options such as --enable-deflate/expires/headers/rewrite, --enable-modules=most, and --with-mpm=worker; and finally verifying the version with apachectl -v, starting the service, and opening port 80 in /etc/sysconfig/iptables.
 
 > **Technical notes**
 >
-> CentOS 6 reached end of life (EOL) in November 2020; Apache 2.4.20 is a 2016 release, and since then the
-> 2.4.x line has fixed multiple security vulnerabilities, so production environments should use the latest 2.4.x.
-> The mirror download direct links in this post no longer work; Apache source packages can be obtained from the
-> official archive at archive.apache.org. The iptables syntax in the firewall section applies only to systems
-> with the iptables service enabled; newer distributions default to firewalld.
+> CentOS 6 reached end of life (EOL) in November 2020; Apache 2.4.20 is a 2016 release, and since then the 2.4.x line has fixed multiple security vulnerabilities, so production environments should use the latest 2.4.x. The mirror download direct links in this post no longer work; Apache source packages can be obtained from the official archive at archive.apache.org. The iptables syntax in the firewall section applies only to systems with the iptables service enabled; newer distributions default to firewalld.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["APR and APR-util"]
+    B["PCRE"]
+    C["httpd configuration"]
+    D["worker MPM"]
+    E["Module list"]
+    F["Startup check"]
+    A --> C
+    B --> C
+    C --> D
+    C --> E
+    D --> F
+    E --> F
+```
+
+## Practical notes
+
+Use `httpd -V` and `httpd -M` from the same installation to inspect build settings and loaded modules. If the configuration contains rewrite rules, check for `rewrite_module` in that list before testing syntax.
 
 ## 1. Environment and Base Dependencies
 
@@ -166,3 +179,8 @@ Add the following after the `:OUTPUT ACCEPT [0:0]` line:
 -A OUTPUT -p tcp --sport 80 -j ACCEPT
 -A INPUT -p tcp --dport 80 -j ACCEPT
 ```
+
+## References
+
+- [Apache httpd options and module checks](https://httpd.apache.org/docs/2.4/programs/httpd.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1764833)

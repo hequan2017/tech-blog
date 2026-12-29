@@ -1,5 +1,5 @@
 ---
-title: "confluence  wiki 接入 LDAP FreeIPA"
+title: "Confluence 通过 LDAP 接入 FreeIPA 用户目录"
 date: "2021-10-25 15:06:03"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/4312251"
@@ -14,7 +14,26 @@ source: "https://blog.51cto.com/hequan/4312251"
 
 ---
 
-### 搭建freeipa
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Confluence 目录"]
+    B["LDAP 绑定"]
+    C["FreeIPA"]
+    D["用户和组同步"]
+    E["空间授权"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+用专用只读账号测试目录绑定，再以普通用户验证组同步和页面访问。若连接测试通过但用户列表为空，核对 Base DN 和用户过滤条件。若用户可登录却看不到目标空间，继续检查同步后的组名与空间权限。
+
+## 搭建freeipa
 
 ```shell
 docker run --name dev-freeipa -ti -h ipa.example.com --read-only \
@@ -38,3 +57,8 @@ ipa user-find --all
 
 > 3个ok 就可以。
 > ![6.png](assets/4312251/06_1635145507860136.png)
+
+## 参考资料
+
+- [Confluence 连接 LDAP 目录](https://confluence.atlassian.com/doc/connecting-to-an-ldap-directory-229838241.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/4312251)

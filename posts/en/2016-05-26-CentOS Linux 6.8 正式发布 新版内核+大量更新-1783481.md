@@ -1,5 +1,5 @@
 ---
-title: "CentOS Linux 6.8 Officially Released: New Kernel and Numerous Updates"
+title: "CentOS Linux 6.8 Release and Kernel Updates"
 date: "2016-05-26 15:27:54"
 category: "Linux"
 source: "https://blog.51cto.com/hequan/1783481"
@@ -7,20 +7,32 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post republishes the news of the official release of CentOS Linux 6.8:
-> built on RHEL 6.8, shipped with the Linux 2.6.32 kernel, XFS supporting up to
-> 300TB of storage, and NetworkManager now using libreswan instead of
-> Openswan; SSLv2/SSLv3 are disabled by default, TLS 1.2 is supported, and
-> applications such as LibreOffice and Squid have been updated.
+> This post republishes the news of the official release of CentOS Linux 6.8: built on RHEL 6.8, shipped with the Linux 2.6.32 kernel, XFS supporting up to 300TB of storage, and NetworkManager now using libreswan instead of Openswan; SSLv2/SSLv3 are disabled by default, TLS 1.2 is supported, and applications such as LibreOffice and Squid have been updated.
 
 > **Technical notes**
 >
-> CentOS 6.8 is a legacy release; the CentOS 6 series reached EOL in
-> November 2020. Production environments are advised to migrate to Rocky
-> Linux, AlmaLinux, or Ubuntu LTS. The download link in this post now points
-> to the CentOS official latest-release page.
+> CentOS 6.8 is a legacy release; the CentOS 6 series reached EOL in November 2020. Production environments are advised to migrate to Rocky Linux, AlmaLinux, or Ubuntu LTS. The download link in this post now points to the CentOS official latest-release page.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["RHEL 6.8"]
+    B["CentOS Linux 6.8"]
+    C["Kernel and storage"]
+    D["Networking and TLS"]
+    E["Desktop and apps"]
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+```
+
+## Practical notes
+
+For an inventory, record `/etc/centos-release`, `uname -r` and the installed kernel packages. The running kernel may still be the one loaded at the previous boot even after a package update. Reconcile both versions before migration.
 
 ## 1. Release Overview
 
@@ -49,3 +61,8 @@ In addition, many applications now support TLS 1.2 (Transport Layer Security), s
 ```text
 https://www.centos.org/download/
 ```
+
+## References
+
+- [CentOS Linux end-of-life notice](https://www.centos.org/centos-linux-eol/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1783481)

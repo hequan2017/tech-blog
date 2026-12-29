@@ -1,5 +1,5 @@
 ---
-title: "Integrating Confluence Wiki with LDAP FreeIPA"
+title: "Connecting Confluence to FreeIPA over LDAP"
 date: "2021-10-25 15:06:03"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/4312251"
@@ -15,7 +15,26 @@ lang: "en"
 
 ---
 
-### Setting up FreeIPA
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Confluence directory"]
+    B["LDAP bind"]
+    C["FreeIPA"]
+    D["User and group sync"]
+    E["Space permissions"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Test the directory bind with a dedicated read-only account, then check group synchronization and page access as an ordinary user. For an empty user list after a successful bind, review the base DN and user filter. If login works but a space is missing, compare synchronized group names with space permissions.
+
+## Setting up FreeIPA
 
 ```shell
 docker run --name dev-freeipa -ti -h ipa.example.com --read-only \
@@ -39,3 +58,8 @@ ipa user-find --all
 
 > Three OKs and it is good to go.
 > ![6.png](../assets/4312251/06_1635145507860136.png)
+
+## References
+
+- [Connecting Confluence to an LDAP directory](https://confluence.atlassian.com/doc/connecting-to-an-ldap-directory-229838241.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/4312251)

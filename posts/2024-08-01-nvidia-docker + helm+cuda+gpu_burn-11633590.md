@@ -1,25 +1,38 @@
 ---
-title: "nvidia-docker + helm+cuda+gpu_burn"
+title: "Kubernetes GPU 节点配置与 CUDA 压测"
 date: "2024-08-01 17:51:49"
 category: "cluster"
 source: "https://blog.51cto.com/hequan/11633590"
 ---
 > **内容介绍**
 >
-> 本文记录 Kubernetes GPU 节点的环境搭建过程：先安装
-> nvidia-container-toolkit 与 nvidia-docker2，配置 Docker 和
-> containerd 使用 NVIDIA 运行时；再安装 Helm 二进制与 CUDA 12.4
-> 工具链；最后用 gpu-burn 对 GPU 做 100 秒双精度压测验证。
+> 本文记录 Kubernetes GPU 节点的环境搭建过程：先安装 nvidia-container-toolkit 与 nvidia-docker2，配置 Docker 和 containerd 使用 NVIDIA 运行时；再安装 Helm 二进制与 CUDA 12.4 工具链；最后用 gpu-burn 对 GPU 做 100 秒双精度压测验证。
 
 > **技术备注**
 >
-> nvidia-docker 项目已更名为 NVIDIA Container Toolkit，nvidia-docker2
-> 为旧包名，新环境只需安装 nvidia-container-toolkit 即可，文中的
-> nvidia-docker.repo 源地址现已停用。gpu-burn 是开源 GPU 压测工具，
-> `-d` 表示双精度、`100` 为持续秒数；文中仅安装 Helm 二进制，
-> 未涉及 chart 部署。新版 K8s 默认运行时为 containerd，请留意配置。
+> 这里同时安装了 Docker 和 containerd，集群实际使用哪个运行时取决于 kubelet 配置的 CRI 端点。新环境请按驱动和运行时版本选择 NVIDIA Container Toolkit。文中只安装了 Helm 二进制，未部署 GPU 设备插件。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["宿主驱动"]
+    B["容器工具包"]
+    C["容器运行时"]
+    D["设备插件"]
+    E["GPU 工作负载"]
+    A --> B
+    B --> C
+    A --> D
+    C --> E
+    D --> E
+```
+
+## 实践要点
+
+把验证分成宿主机、容器和调度三步。宿主机压测通过后，在测试容器中核对可见的 GPU，再查看节点的可分配资源。若节点没有上报 `nvidia.com/gpu`，先检查 [GPU 设备插件](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/)，重复跑压测无法验证调度链路。
 
 ## 1. 安装 NVIDIA 容器运行时
 
@@ -106,3 +119,8 @@ cd gpu-burn
 make
 ./gpu_burn -d 100
 ```
+
+## 参考资料
+
+- [NVIDIA 容器工具包安装指南](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/11633590)
