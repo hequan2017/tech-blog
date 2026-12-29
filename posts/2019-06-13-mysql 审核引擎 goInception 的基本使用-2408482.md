@@ -1,20 +1,39 @@
 ---
-title: "mysql 审核引擎 goInception 的基本使用"
+title: "用 goInception 审核 MySQL 语句与核对备份"
 date: "2019-06-13 15:46:41"
 category: "go"
 source: "https://blog.51cto.com/hequan/2408482"
 ---
 > **内容介绍**
 >
-> 本文演示 MySQL SQL 审核引擎 goInception 的安装与基本调用：从源码编译启动服务，在配置里开启备份库，然后用 Python（pymysql + prettytable）模拟 MySQL 客户端连接 goInception 的 4000 端口，通过 inception_magic_start/commit 语法提交建表和插入语句，获得逐条的审核/执行结果与备份信息。
+> 用 Python 连接 goInception，读取 SQL 的逐条审核、执行和备份结果。
 
 > **技术备注**
 >
-> goInception 是 inception 的 Go 重写版，目前仍在维护（hanchuanchuan/goInception）。文中 `go build` 的编译方式至今适用，但官方也提供 Docker 镜像和预编译包，可免去 `make parser` 步骤。示例里把审核+执行+备份一条龙跑通的做法至今通用；生产环境注意备份库账号权限与连接串里明文密码的问题。
+> 原例中的 `--execute=1` 会执行写操作，`--backup=1` 不能替代恢复验证。下方仅保留隔离环境的历史调用方式，密码已改为占位符。
 
 ---
 
-### mysql 审核引擎 goInception 的基本使用
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Python 客户端"]
+    B["goInception"]
+    C["审核结果"]
+    D["获批执行"]
+    E["业务库"]
+    F["备份库"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## 实践要点
+
+先对照输出中的 `order_id` 找到建表和插入两行，再分别核对错误级别、受影响行数与备份库。某条语句执行成功不代表整批都能恢复。用独立测试库验证回滚后表结构和数据是否符合预期。
 
 #### 官网地址
 
@@ -38,8 +57,8 @@ vim config/config.toml
 
 backup_host="127.0.0.1"
 backup_port=3306
-backup_user="root"
-backup_password="123456"
+backup_user="backup_test"
+backup_password="<TEST_PASSWORD>"
 ```
 
 #### 启动
@@ -62,7 +81,7 @@ import pymysql
 import prettytable as pt
 tb = pt.PrettyTable()
 
-sql = '''/*--user=root;--password=123456;--host=192.168.100.90;--check=0;--port=3306;--execute=1;--backup=1;*/
+sql = '''/*--user=review_test;--password=<TEST_PASSWORD>;--host=192.168.100.90;--check=0;--port=3306;--execute=1;--backup=1;*/
 inception_magic_start;
 use go;
 create table t1(id int primary key,c1 int,c2 int );
@@ -72,12 +91,11 @@ inception_magic_commit;'''
 conn = pymysql.connect(host='127.0.0.1', user='', passwd='',
                        db='', port=4000, charset="utf8mb4")
 cur = conn.cursor()
-ret = cur.execute(sql)
+cur.execute(sql)
 result = cur.fetchall()
+tb.field_names = [i[0] for i in cur.description]
 cur.close()
 conn.close()
-
-tb.field_names = [i[0] for i in cur.description]
 for row in result:
     tb.add_row(row)
 print(tb)
@@ -96,3 +114,8 @@ print(tb)
 |          |          |             | Backup Successfully  |               |                                                    |               |                        |                        |              |         |             |
 +----------+----------+-------------+----------------------+---------------+----------------------------------------------------+---------------+------------------------+------------------------+--------------+---------+-------------+
 ```
+
+## 参考资料
+
+- [goInception 项目与使用说明](https://github.com/hanchuanchuan/goInception)
+- [51CTO 原文](https://blog.51cto.com/hequan/2408482)

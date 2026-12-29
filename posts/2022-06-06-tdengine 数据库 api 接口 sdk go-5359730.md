@@ -1,30 +1,45 @@
 ---
-title: "tdengine 数据库 api 接口  sdk  go"
+title: "Go 通过 database/sql 查询 TDengine 时序数据"
 date: "2022-06-06 11:48:10"
 category: "go"
 source: "https://blog.51cto.com/hequan/5359730"
 ---
 > **内容介绍**
 >
-> 一段 Go 最小示例：通过 `database/sql` 标准接口访问 TDengine 时序数据库，
-> 以 HTTP 连接串（6041 端口）打开连接，切换到 `teledb` 库后查询表
-> `teledb.d1001`，逐行 Scan 并打印时间戳与三列数据；依赖社区的纯 Go 驱动
-> `wenj91/taos-driver`。
+> 通过 Go 的 `database/sql` 和早期社区驱动查询 TDengine 的 `teledb.d1001`，读取时间戳与三个测量值。
 
 > **技术备注**
 >
-> 以 2026 年视角看：文中 `wenj91/taos-driver` 是 TDengine 2.x 时代的社区纯
-> Go 驱动——driver 名虽为 `taosSql`，实际走的是 RESTful 接口（6041）。官方
-> Go 连接器已迭代至 `github.com/taosdata/driver-go/v3`，提供 `taosWS`
-> （WebSocket，v3 推荐）与 `taosRestful`（REST）等无需客户端库的连接方式，
-> 新项目建议直接使用官方驱动。
+> 示例连接串为占位值，实际连接应使用只读账号并妥善保管凭据。驱动名称与连接串语法需要配套，迁移时请核对官方驱动文档。
 
 ---
 
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Go 应用"]
+    B["SQL 连接池"]
+    C["TDengine 驱动"]
+    D["REST 接口"]
+    E["结果集"]
+    F["逐行读取"]
+    G["迭代错误检查"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
+
+## 实践要点
+
+先用空结果集和一条已知数据分别验证查询。空表应正常结束，类型不匹配应在 Scan 阶段报告错误，迭代中断则通过 `rows.Err()` 检查，避免把不完整的数据当成完整结果。
+
 ## 1. 连接与查询示例
 
-完整示例：`sql.Open("taosSql", ...)` 以 HTTP 连接串连接 TDengine（6041 为
-taosAdapter 提供的 REST 端口），随后切库、查询并逐行打印结果。
+查询使用完整表名 `teledb.d1001`，避免依赖连接池中某条连接的默认数据库。
 
 ```go
 package main
@@ -37,19 +52,19 @@ import (
 )
 
 func main() {
-    var taosUri = "root:taosdata@http(192.168.X.X:6041)/teledb"
+    var taosUri = "reader:REDACTED@http(192.168.X.X:6041)/teledb"
     taos, err := sql.Open("taosSql", taosUri)
     if err != nil {
         fmt.Println(err)
         return
     }
     defer taos.Close()
-    taos.Exec("use teledb")
     rows, err := taos.Query("select * from teledb.d1001;")
     if err != nil {
         fmt.Println("failed to select from table, err:", err)
         return
     }
+    defer rows.Close()
     for rows.Next() {
         var r struct {
             ts time.Time
@@ -64,5 +79,14 @@ func main() {
         }
         fmt.Println(r.ts, r.a, r.b, r.c)
     }
+    if err := rows.Err(); err != nil {
+        fmt.Println(err)
+    }
 }
 ```
+
+## 参考资料
+
+- [Go 数据库连接池与结果集](https://pkg.go.dev/database/sql)
+- [TDengine 官方 Go 驱动](https://github.com/taosdata/driver-go)
+- [51CTO 原文](https://blog.51cto.com/hequan/5359730)

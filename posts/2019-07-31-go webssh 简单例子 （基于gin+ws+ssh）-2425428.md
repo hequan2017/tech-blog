@@ -1,25 +1,39 @@
 ---
-title: "go webssh  简单例子 （基于gin+ws+ssh）"
+title: "用 Gin、WebSocket 和 SSH 构建浏览器终端"
 date: "2019-07-31 22:00:42"
 category: "go"
 source: "https://blog.51cto.com/hequan/2425428"
 ---
 > **内容介绍**
 >
-> 本文介绍作者的开源小项目 go-webssh:从 dejavuzhou/felix 项目中抽出
-> webssh 模块修改而成,基于 gin + websocket + crypto/ssh,在浏览器网页
-> 里连接 Linux 服务器终端。使用时修改 core/ssh.go 里的账号、密码、地址
-> (也可改成密钥登录),go run main.go 启动;前端提供 vue 版
-> (index.vue,记得改后端地址)与普通 index.html 版本两种选择。
+> 介绍从 felix 项目提取的 go-webssh 模块，使用 Gin 和 WebSocket 将浏览器会话连接到受控的 SSH 目标。
 
 > **技术备注**
 >
-> 原文两处项目地址的 `github.com/` 前缀被编辑器吃掉,已补全。示例用
-> ssh.InsecureIgnoreHostKey() 跳过主机密钥校验,生产环境应改用
-> HostKeyCallback 正常校验;项目基于 2019 年前后的 gin / x/crypto 依赖,
-> 现在编译前需自行升级依赖版本。
+> 示例将连接函数改为显式接收受管账号、受信主机文件和认证方式。接入旧项目时同步调整调用方，并由后端映射目标主机。连接由调用方关闭。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["浏览器"]
+    B["Gin 认证"]
+    C["目标授权"]
+    D["WebSocket 会话"]
+    E["SSH 客户端"]
+    F["Linux 主机"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## 实践要点
+
+分别验证未登录、无目标权限和浏览器主动断开三种情况。前两种应在建立 SSH 连接前被拒绝，最后一种应释放后端会话。浏览器只能选择已获授权的目标标识，无需接收服务器凭据。
 
 ## 1. 项目地址
 
@@ -29,27 +43,29 @@ go-webssh:https://github.com/hequan2017/go-webssh (go 语言版 webssh)。
 
 本项目代码来自 https://github.com/dejavuzhou/felix ,只是把里面的 webssh 拿出来,修改了一下,做成 webssh,特此说明。有需要可以查看此项目。
 
-安装:修改 core/ssh.go 里面的账号密码地址等信息。也可以自己修改成用密钥登录:
+替换 `core/ssh.go` 中的示例连接逻辑时，沿用项目包名，服务器的公钥应通过可信渠道预先核对。
 
 ```go
-func NewSshClient() (*ssh.Client, error) {
-	config := &ssh.ClientConfig{
-		Timeout:         time.Second * 5,
-		User:            "root",
-		HostKeyCallback: ssh.InsecureIgnoreHostKey(), //这个可以， 但是不够安全
-		//HostKeyCallback: hostKeyCallBackFunc(h.Host),
-	}
-	//if h.Type == "password" {
-	config.Auth = []ssh.AuthMethod{ssh.Password("123456")}
-	//} else {
-	//	config.Auth = []ssh.AuthMethod{publicKeyAuthFunc(h.Key)}
-	//}
-	addr := fmt.Sprintf("%s:%d", "192.168.100.200", 22)
-	c, err := ssh.Dial("tcp", addr, config)
+package webssh
+
+import (
+	"golang.org/x/crypto/ssh"
+	"golang.org/x/crypto/ssh/knownhosts"
+	"time"
+)
+
+func NewSshClient(user, hostsFile string, auth ssh.AuthMethod) (*ssh.Client, error) {
+	check, err := knownhosts.New(hostsFile)
 	if err != nil {
 		return nil, err
 	}
-	return c, nil
+	config := &ssh.ClientConfig{
+		Timeout:         5 * time.Second,
+		User:            user,
+		HostKeyCallback: check,
+		Auth:            []ssh.AuthMethod{auth},
+	}
+	return ssh.Dial("tcp", "test.example.com:22", config)
 }
 ```
 
@@ -67,3 +83,8 @@ go run main.go
 也可以自己弄个普通 index.html,放一个 websocket 连接即可。
 
 web/html 是普通版本 index.html,未测试,仅供参考!
+
+## 参考资料
+
+- [Go SSH 客户端配置](https://pkg.go.dev/golang.org/x/crypto/ssh#ClientConfig)
+- [51CTO 原文](https://blog.51cto.com/hequan/2425428)

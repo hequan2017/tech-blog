@@ -1,5 +1,5 @@
 ---
-title: "A Simple go webssh Example (Based on gin+ws+ssh)"
+title: "A Browser Terminal with Gin, WebSocket and SSH"
 date: "2019-07-31 22:00:42"
 category: "go"
 source: "https://blog.51cto.com/hequan/2425428"
@@ -7,24 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post introduces the author's small open-source project go-webssh, extracted
-> from the webssh module of the dejavuzhou/felix project and modified. Built on
-> gin + websocket + crypto/ssh, it connects to a Linux server terminal from a web
-> page in the browser. To use it, change the account, password, and address in
-> core/ssh.go (you can also switch to key-based login), then start it with
-> go run main.go; the frontend offers two options: a vue version
-> (index.vue, remember to change the backend address) and a plain index.html version.
+> The go-webssh module extracted from felix connects a browser session to an approved SSH target using Gin and WebSocket.
 
 > **Technical notes**
 >
-> In the original post, the `github.com/` prefix of the two project URLs was
-> stripped by the editor; it has been restored here. The example uses
-> ssh.InsecureIgnoreHostKey() to skip host key verification; in production you
-> should use a HostKeyCallback that verifies properly. The project is based on
-> gin / x/crypto dependencies from around 2019, so before building it now you
-> need to upgrade the dependency versions yourself.
+> The connection helper now accepts a managed user, a trusted hosts file and an authentication method. Update the caller accordingly, map authorized targets on the backend and close the returned client when the session ends.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Browser"]
+    B["Gin authentication"]
+    C["Host authorization"]
+    D["WebSocket session"]
+    E["SSH client"]
+    F["Linux host"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## Practical notes
+
+Test an unauthenticated visitor, a user without target access and a browser disconnect. Reject the first two before dialing SSH and release the backend session on disconnect. Expose approved target identifiers to the browser without disclosing server credentials.
 
 ## 1. Project address
 
@@ -34,27 +44,29 @@ go-webssh: https://github.com/hequan2017/go-webssh (the Go version of webssh).
 
 The code of this project comes from https://github.com/dejavuzhou/felix; I only took the webssh part out of it, modified it a bit, and turned it into a webssh — noted here for attribution. Feel free to check out that project if needed.
 
-Installation: change the account, password, address, and other information in core/ssh.go. You can also modify it yourself to log in with a key:
+When adapting the connection helper to `core/ssh.go`, retain the project package name and verify the server key through a trusted channel in advance.
 
 ```go
-func NewSshClient() (*ssh.Client, error) {
-	config := &ssh.ClientConfig{
-		Timeout:         time.Second * 5,
-		User:            "root",
-		HostKeyCallback: ssh.InsecureIgnoreHostKey(), // This works, but it is not secure enough
-		//HostKeyCallback: hostKeyCallBackFunc(h.Host),
-	}
-	//if h.Type == "password" {
-	config.Auth = []ssh.AuthMethod{ssh.Password("123456")}
-	//} else {
-	//	config.Auth = []ssh.AuthMethod{publicKeyAuthFunc(h.Key)}
-	//}
-	addr := fmt.Sprintf("%s:%d", "192.168.100.200", 22)
-	c, err := ssh.Dial("tcp", addr, config)
+package webssh
+
+import (
+	"golang.org/x/crypto/ssh"
+	"golang.org/x/crypto/ssh/knownhosts"
+	"time"
+)
+
+func NewSshClient(user, hostsFile string, auth ssh.AuthMethod) (*ssh.Client, error) {
+	check, err := knownhosts.New(hostsFile)
 	if err != nil {
 		return nil, err
 	}
-	return c, nil
+	config := &ssh.ClientConfig{
+		Timeout:         5 * time.Second,
+		User:            user,
+		HostKeyCallback: check,
+		Auth:            []ssh.AuthMethod{auth},
+	}
+	return ssh.Dial("tcp", "test.example.com:22", config)
 }
 ```
 
@@ -72,3 +84,8 @@ I used vue for my tests; you can put it into your own project. It is in web/vue/
 You can also make a plain index.html yourself and just put in a websocket connection.
 
 web/html is the plain index.html version; it is untested and for reference only!
+
+## References
+
+- [Go SSH client configuration](https://pkg.go.dev/golang.org/x/crypto/ssh#ClientConfig)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2425428)

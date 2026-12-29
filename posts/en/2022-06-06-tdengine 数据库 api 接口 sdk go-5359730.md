@@ -1,5 +1,5 @@
 ---
-title: "TDengine Database API SDK in Go"
+title: "Querying TDengine Time-Series Data with Go database/sql"
 date: "2022-06-06 11:48:10"
 category: "go"
 source: "https://blog.51cto.com/hequan/5359730"
@@ -7,30 +7,40 @@ lang: "en"
 ---
 > **About this post**
 >
-> A minimal Go example: accessing the TDengine time-series database through the
-> standard `database/sql` interface, opening a connection with an HTTP connection
-> string (port 6041), switching to the `teledb` database, querying the table
-> `teledb.d1001`, then scanning row by row and printing the timestamp together
-> with three data columns; it relies on the community pure-Go driver
-> `wenj91/taos-driver`.
+> Query TDengine's `teledb.d1001` through Go's `database/sql` and a legacy community driver, scanning a timestamp and three measurements.
 
 > **Technical notes**
 >
-> From a 2026 perspective: `wenj91/taos-driver` in this post is a community
-> pure-Go driver from the TDengine 2.x era — although the driver name is
-> `taosSql`, it actually goes through the RESTful interface (port 6041). The
-> official Go connector has since evolved to `github.com/taosdata/driver-go/v3`,
-> which offers connection methods that require no client library, such as
-> `taosWS` (WebSocket, recommended in v3) and `taosRestful` (REST); new projects
-> are advised to use the official driver directly.
+> The connection string is a placeholder. Use a read-only account and protect its credentials. Driver names and connection strings must match, so consult the official connector documentation when migrating.
 
 ---
 
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Go application"]
+    B["SQL connection pool"]
+    C["TDengine driver"]
+    D["REST interface"]
+    E["Result set"]
+    F["Scan rows"]
+    G["Check iteration errors"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
+
+## Practical notes
+
+Test an empty result set and a single known row. An empty table should complete normally. Distinguish type errors from Scan and iteration failures from `rows.Err()` so partial results cannot pass as complete.
+
 ## 1. Connection and Query Example
 
-Full example: `sql.Open("taosSql", ...)` connects to TDengine with an HTTP
-connection string (6041 is the REST port provided by taosAdapter), then switches
-the database, queries, and prints the results row by row.
+Use the qualified name `teledb.d1001` so the query is independent of the default database on any one pooled connection.
 
 ```go
 package main
@@ -43,19 +53,19 @@ import (
 )
 
 func main() {
-    var taosUri = "root:taosdata@http(192.168.X.X:6041)/teledb"
+    var taosUri = "reader:REDACTED@http(192.168.X.X:6041)/teledb"
     taos, err := sql.Open("taosSql", taosUri)
     if err != nil {
         fmt.Println(err)
         return
     }
     defer taos.Close()
-    taos.Exec("use teledb")
     rows, err := taos.Query("select * from teledb.d1001;")
     if err != nil {
         fmt.Println("failed to select from table, err:", err)
         return
     }
+    defer rows.Close()
     for rows.Next() {
         var r struct {
             ts time.Time
@@ -70,5 +80,14 @@ func main() {
         }
         fmt.Println(r.ts, r.a, r.b, r.c)
     }
+    if err := rows.Err(); err != nil {
+        fmt.Println(err)
+    }
 }
 ```
+
+## References
+
+- [Go database connection pools and rows](https://pkg.go.dev/database/sql)
+- [Official TDengine Go driver](https://github.com/taosdata/driver-go)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/5359730)

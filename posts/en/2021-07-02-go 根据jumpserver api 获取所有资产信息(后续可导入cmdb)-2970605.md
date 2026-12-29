@@ -1,5 +1,5 @@
 ---
-title: "go: Fetch All Asset Information via the JumpServer API (for Later Import into a CMDB)"
+title: "Processing JumpServer Asset Responses in Go for CMDB Imports"
 date: "2021-07-02 15:23:54"
 category: "go"
 source: "https://blog.51cto.com/hequan/2970605"
@@ -7,87 +7,75 @@ lang: "en"
 ---
 > **About this post**
 >
-> Automatically pull all asset information through the JumpServer REST API: first call `/api/v1/authentication/auth/` to log in and obtain a Token, then access the paginated `/api/v1/assets/assets/` endpoint with `Authorization: Bearer <token>`, and finally parse the JSON with `gjson`/`gofasion` and print the hostnames, making it easy to import into a CMDB later.
+> The original project retrieved authorized assets from the JumpServer API for a CMDB import. Two local fixtures demonstrate page processing, ID validation and deduplication.
 
 > **Technical notes**
 >
-> The example is based on the JumpServer v2 API (2021). Since JumpServer v3, the API paths, authentication method, and pagination fields have all changed, so refer to the official API documentation for the corresponding version. The import paths for `gofasion` and `gjson` were truncated in the original source; they should actually be `github.com/Anderson-Lu/gofasion/gofasion` and `github.com/tidwall/gjson`.
+> The example runs offline with synthetic `id` and `hostname` fields. Adapt the pagination envelope to the installed version, verify page completeness and keep tokens and full asset responses out of logs.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Authorized response"]
+    B["Page parsing"]
+    C["Field checks"]
+    D["Deduplicate by ID"]
+    E["CMDB import preview"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Use two sanitized pages with one repeated asset and two distinct IDs sharing a hostname. Deduplicate by stable ID and reconcile the resulting count. Report records without an ID separately.
+
+## Validate two local asset pages
 
 ```go
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
-	"net/http"
-	"time"
-
-	"github.com/Anderson-Lu/gofasion/gofasion"
-	"github.com/tidwall/gjson"
 )
 
-// Get sends a GET request
-// url:      the request URL
-// response: the response body
-func Get(url string,token string) interface{} {
-
-	client := &http.Client{Timeout: 5 * time.Second}
-	resp, err := http.NewRequest("GET", url, nil)
-	resp.Header.Set("Authorization", fmt.Sprintf("Bearer %s",token))
-
-	if err != nil {
-		panic(err)
-	}
-	response, _ := (resp)
-
-	body, _ := ioutil.ReadAll(response.Body)
-	return string(body)
+type Asset struct {
+	ID       string `json:"id"`
+	Hostname string `json:"hostname"`
 }
 
-// Post sends a POST request
-// url:         the request URL
-// data:        the data submitted by the POST request
-// contentType: the request body format, e.g. application/json
-// content:     the response body
-func Post(url string, data interface{}, contentType string) string {
-
-	// Timeout: 5 seconds
-	client := &http.Client{Timeout: 5 * time.Second}
-	jsonStr, _ := json.Marshal(data)
-	resp, err := client.Post(url, contentType, bytes.NewBuffer(jsonStr))
-	if err != nil {
-		panic(err)
+func main() {
+	pages := []string{
+		`[{"id":"a","hostname":"web"},{"id":"b","hostname":"db"}]`,
+		`[{"id":"b","hostname":"db"},{"id":"c","hostname":"web"},{"hostname":"test"}]`,
 	}
-	defer resp.Body.Close()
-
-	result, _ := ioutil.ReadAll(resp.Body)
-
-	return string(result)
-}
-
-func main()  {
-	info :=  map[string]string{
-		"username":"root",
-		"password":"123456",
+	byID := make(map[string]Asset)
+	missing := 0
+	for _, page := range pages {
+		var assets []Asset
+		if err := json.Unmarshal([]byte(page), &assets); err != nil {
+			panic(err)
+		}
+		for _, asset := range assets {
+			if asset.ID == "" {
+				missing++
+				continue
+			}
+			byID[asset.ID] = asset
+		}
 	}
-
-	re := Post("http://192.168.1.1/api/v1/authentication/auth/",info,"application/json")
-	value := gjson.Get(re, "token")
-	token := value.String()
-
-	jmsHost :=Get("http://192.168.1.1/api/v1/assets/assets/",token)
-	fmt.Println(jmsHost)
-
-	data := gofasion.NewFasion(jmsHost)
-	dataHost := data.Array()
-	for _,v :=range dataHost {
-		fmt.Println(v)
-		fmt.Println(v.Get("hostname").ValueStr())
-	}
-
+	fmt.Printf("unique=%d missing=%d\n", len(byID), missing)
 }
 ```
+
+Expect `unique=3 missing=1`. The two `web` hosts have different IDs, and the duplicate `b` is counted once.
+
+## References
+
+- [JSON decoding in Go](https://pkg.go.dev/encoding/json)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2970605)

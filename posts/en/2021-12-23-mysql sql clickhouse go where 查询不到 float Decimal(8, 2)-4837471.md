@@ -1,5 +1,5 @@
 ---
-title: "mysql sql clickhouse go: WHERE fails to match float Decimal(8, 2)"
+title: "Preserving Decimal Precision in ClickHouse Equality Queries from Go"
 date: "2021-12-23 16:44:11"
 category: "go"
 source: "https://blog.51cto.com/hequan/4837471"
@@ -7,14 +7,50 @@ lang: "en"
 ---
 > **About this post**
 >
-> Notes on a ClickHouse query pitfall: when the column type is `Decimal(8, 2)` or Float, a plain equality condition on the Go side, `Where("test = ?", value)`, often fails to match any data. The fix is to perform an explicit type conversion in the query condition, using `toFloat64(test)` to cast the column to a float before comparing.
+> A Go equality query against a ClickHouse `Decimal(8, 2)` column missed an expected row. Check the column type, bound parameter type and scale before choosing the comparison.
 
 > **Technical notes**
 >
-> The root cause is a precision/type mismatch between ClickHouse's Decimal/Float and the parameters passed in from Go, which makes equality comparisons unreliable. Besides `toFloat64`, safer approaches include unifying numeric precision at table creation time, or using `toDecimal64` to align with the parameter. Also note that `toFloat64` prevents the column from using an index (partition key/primary key), so evaluate the scan cost carefully on large tables.
+> Conversion to floating point can lose exact decimal values. The original `toFloat64(test)` experiment is unreliable for exact matches. The cast syntax below targets ClickHouse.
 
 ---
 
-```go
-db.Where("toFloat64(test) = ?", test)
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Decimal text"]
+    B["Scale check"]
+    C["Decimal parameter"]
+    D["Fixed-point column"]
+    E["Equality test"]
+    F["Matching rows"]
+    A --> B
+    B --> C
+    C --> E
+    D --> E
+    E --> F
 ```
+
+## Practical notes
+
+Use `1.14`, `1.15` and `1.16` in a `Decimal(8, 2)` column and supply the query value as decimal text `"1.15"`. Only the middle row should match. Reject or round `"1.159"` according to the business rule before querying.
+
+## 1. Keep the decimal column and cast the parameter
+
+```go
+value := "1.15"
+db.Where("test = CAST(? AS Decimal(8, 2))", value)
+```
+
+The placeholder follows the original query builder. Preserve the input as decimal text, validate its range and scale, and bind it as a parameter. Avoid passing it through `float64` or concatenating it into SQL.
+
+## 2. When the source column is floating point
+
+Compare within a tolerance defined by the application and test its boundaries. When cent-level accuracy is required, store values at a consistent decimal scale or as integer cents.
+
+## References
+
+- [ClickHouse fixed-point types and precision](https://clickhouse.com/docs/reference/data-types/decimal)
+- [ClickHouse numeric type conversions](https://clickhouse.com/docs/sql-reference/functions/type-conversion-functions)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/4837471)

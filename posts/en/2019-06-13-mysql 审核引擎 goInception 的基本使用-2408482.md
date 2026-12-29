@@ -1,5 +1,5 @@
 ---
-title: "Basic Usage of goInception, a MySQL Audit Engine"
+title: "Reviewing MySQL Statements and Verifying Backups with goInception"
 date: "2019-06-13 15:46:41"
 category: "go"
 source: "https://blog.51cto.com/hequan/2408482"
@@ -7,15 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post demonstrates how to install goInception, a MySQL SQL audit engine, and invoke it in its most basic form: build the service from source and start it, enable the backup database in the configuration, then use Python (pymysql + prettytable) to act as a MySQL client connecting to goInception on port 4000, submit table-creation and insert statements via the inception_magic_start/commit syntax, and get per-statement audit/execution results along with backup information.
+> Connect to goInception from Python and inspect per-statement review, execution and backup results.
 
 > **Technical notes**
 >
-> goInception is a Go rewrite of inception and is still actively maintained (hanchuanchuan/goInception). The `go build` compilation approach shown here still works today, but the project also offers Docker images and prebuilt packages, which spare you the `make parser` step. The all-in-one audit + execute + backup flow in the example remains generally applicable; in production, pay attention to the backup database account privileges and to plaintext passwords in the connection string.
+> The historical lab uses `--execute=1`, which performs writes. The `--backup=1` flag cannot prove recoverability. Passwords below are placeholders.
 
 ---
 
-### Basic Usage of goInception, a MySQL Audit Engine
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Python client"]
+    B["goInception"]
+    C["Review result"]
+    D["Approved execution"]
+    E["Target database"]
+    F["Backup database"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## Practical notes
+
+Match the create and insert statements by `order_id` and compare error levels, affected rows and backup databases. One successful row cannot establish recoverability for the whole batch. Verify the resulting schema and data after a restore in a separate test database.
 
 #### Official Website
 
@@ -39,8 +58,8 @@ vim config/config.toml
 
 backup_host="127.0.0.1"
 backup_port=3306
-backup_user="root"
-backup_password="123456"
+backup_user="backup_test"
+backup_password="<TEST_PASSWORD>"
 ```
 
 #### Starting the Service
@@ -63,7 +82,7 @@ import pymysql
 import prettytable as pt
 tb = pt.PrettyTable()
 
-sql = '''/*--user=root;--password=123456;--host=192.168.100.90;--check=0;--port=3306;--execute=1;--backup=1;*/
+sql = '''/*--user=review_test;--password=<TEST_PASSWORD>;--host=192.168.100.90;--check=0;--port=3306;--execute=1;--backup=1;*/
 inception_magic_start;
 use go;
 create table t1(id int primary key,c1 int,c2 int );
@@ -73,12 +92,11 @@ inception_magic_commit;'''
 conn = pymysql.connect(host='127.0.0.1', user='', passwd='',
                        db='', port=4000, charset="utf8mb4")
 cur = conn.cursor()
-ret = cur.execute(sql)
+cur.execute(sql)
 result = cur.fetchall()
+tb.field_names = [i[0] for i in cur.description]
 cur.close()
 conn.close()
-
-tb.field_names = [i[0] for i in cur.description]
 for row in result:
     tb.add_row(row)
 print(tb)
@@ -97,3 +115,8 @@ print(tb)
 |          |          |             | Backup Successfully  |               |                                                    |               |                        |                        |              |         |             |
 +----------+----------+-------------+----------------------+---------------+----------------------------------------------------+---------------+------------------------+------------------------+--------------+---------+-------------+
 ```
+
+## References
+
+- [goInception project documentation](https://github.com/hanchuanchuan/goInception)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2408482)

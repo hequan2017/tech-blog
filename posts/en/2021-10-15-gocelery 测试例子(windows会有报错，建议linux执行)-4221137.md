@@ -1,5 +1,5 @@
 ---
-title: "gocelery Test Example (Errors on Windows; Run on Linux Instead)"
+title: "Registering and Testing GoCelery Tasks with Redis"
 date: "2021-10-15 10:58:13"
 category: "go"
 source: "https://blog.51cto.com/hequan/4221137"
@@ -7,19 +7,38 @@ lang: "en"
 ---
 > **About this post**
 >
-> Demonstrates the basic usage of the Go Celery client/server (`gocelery`): the server uses Redis as both Broker and Backend, registers the `worker.add` task, and starts the Worker; the client likewise connects to Redis and dispatches tasks with random arguments to the queue. Python Celery can also act as a client to invoke the Go Worker, enabling a cross-language task queue.
+> Demonstrates the basic usage of the Go Celery client/server (`gocelery`): the server uses Redis as both Broker and Backend, registers the `worker.add` task, and starts the Worker; the client likewise connects to Redis and dispatches tasks with fixed arguments to the queue. Python Celery can also act as a client to invoke the Go Worker, enabling a cross-language task queue.
 
 > **Technical notes**
 >
-> The examples are based on `gocelery/gocelery` and `gomodule/redigo`; the import paths in the original text are truncated and should actually be `github.com/gocelery/gocelery` and `github.com/gomodule/redigo/redis`. `gocelery` has not been actively maintained for years and has compatibility issues on Windows, so it is recommended to run it in a Linux environment, or consider more actively maintained Go task queues such as `Asynq` and `Machinery`.
+> The sample uses a local test Redis instance and one worker. Match task names, argument types and serialization formats on both sides. The author observed a problem on Windows, so record the OS and dependency versions when reproducing it.
 
 ---
 
-### celery
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Go client"]
+    B["Redis broker"]
+    C["GoCelery worker"]
+    D["Addition task"]
+    E["Result backend"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Start with a single `worker.add` submission using 2 and 3 and expect one task with result 5. After enqueueing, check the worker log and result backend separately to distinguish delivery from execution.
+
+## celery
 
 > Python can also call the Go server; see GitHub for the details.
 
-### server
+## server
 
 ```go
 package main
@@ -36,7 +55,7 @@ func main() {
 	// create redis connection pool
 	redisPool := &redis.Pool{
 		Dial: func() (redis.Conn, error) {
-			c, err := redis.DialURL("redis://127.0.0.1:6379")
+			c, err := redis.DialURL("redis://127.0.0.1:6379/0")
 			if err != nil {
 				return nil, err
 			}
@@ -45,11 +64,14 @@ func main() {
 	}
 
 	// initialize celery client
-	cli, _ := gocelery.NewCeleryClient(
+	cli, err := gocelery.NewCeleryClient(
 		gocelery.NewRedisBroker(redisPool),
 		&gocelery.RedisCeleryBackend{Pool: redisPool},
-		500, // number of workers
+		1, // number of workers
 	)
+	if err != nil {
+		panic(err)
+	}
 
 	// task
 	add := func(a, b int) int {
@@ -64,22 +86,20 @@ func main() {
 	cli.StartWorker()
 
 	// wait for client request
-	time.Sleep(1000000 * time.Hour)
+	time.Sleep(time.Minute)
 
-	//// stop workers gracefully (blocking call)
+	// stop workers gracefully (blocking call)
 	cli.StopWorker()
 
 }
 ```
 
-### client
+## client
 
 ```go
 package main
 
 import (
-	"math/rand"
-
 	"github.com/gocelery/gocelery"
 	"github.com/gomodule/redigo/redis"
 )
@@ -87,7 +107,7 @@ import (
 func main() {
 	redisPool1 := &redis.Pool{
 		Dial: func() (redis.Conn, error) {
-			c, err := redis.DialURL("redis://127.0.0.1:6379")
+			c, err := redis.DialURL("redis://127.0.0.1:6379/0")
 			if err != nil {
 				return nil, err
 			}
@@ -96,29 +116,30 @@ func main() {
 	}
 
 	// initialize celery client
-	cli, _ := gocelery.NewCeleryClient(
+	cli, err := gocelery.NewCeleryClient(
 		gocelery.NewRedisBroker(redisPool1),
 		&gocelery.RedisCeleryBackend{Pool: redisPool1},
 		1,
 	)
-
-	// prepare arguments
-	taskName := "worker.add"
-	argA := rand.Intn(10)
-	argB := rand.Intn(10)
-
-	// run task
-	_, err := cli.Delay(taskName, argA, argB)
 	if err != nil {
 		panic(err)
 	}
 
-	//// get results from backend with timeout
-	//res, err := asyncResult.Get(10 * time.Second)
-	//if err != nil {
-	//	panic(err)
-	//}
-	//
-	//fmt.Printf("result: %+v of type %+v", res, reflect.TypeOf(res))
+	// prepare arguments
+	taskName := "worker.add"
+	argA := 2
+	argB := 3
+
+	// run task
+	_, err = cli.Delay(taskName, argA, argB)
+	if err != nil {
+		panic(err)
+	}
+
 }
 ```
+
+## References
+
+- [GoCelery tasks and Redis examples](https://github.com/gocelery/gocelery)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/4221137)
