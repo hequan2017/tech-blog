@@ -64,7 +64,7 @@ enabled=1
 gpgcheck=0
 ```
 
-```shell
+```text
 yum clean all
 yum makecache
 [root@h3 yum.repos.d]# yum install -y rabbitmq-server.noarch
@@ -72,7 +72,7 @@ yum makecache
 
 ### 1.2 启动并确认端口
 
-```shell
+```text
 [root@h3 ~]# systemctl start rabbitmq-server.service
 [root@h3 ~]# systemctl enable rabbitmq-server.service
 [root@h3 ~]# netstat -lntup | grep 5672
@@ -82,7 +82,7 @@ tcp6       0      0 :::5672                 :::*                    LISTEN      
 
 keystone.conf 中 rabbit 相关默认配置（各组件通过它连接消息队列）：
 
-```shell
+```text
 [root@h1 keystone]# egrep -v '^$|^#' keystone.conf | grep rabbit
 [oslo_messaging_rabbit]
 rabbit_host = localhost
@@ -97,7 +97,7 @@ rabbit_ha_queues = False
 
 RabbitMQ 自身的配置文件：
 
-```shell
+```text
 [root@h3 ~]# cd /etc/rabbitmq/
 [root@h3 rabbitmq]# ls
 rabbitmq.config            # 配置文件
@@ -107,7 +107,7 @@ NODE_PORT=5672
 
 ### 1.3 启用 Web 管理插件
 
-```shell
+```text
 [root@h3 rabbitmq]# rabbitmq-plugins list    # 查看插件
 [root@h3 rabbitmq]# rabbitmq-plugins enable rabbitmq_management   # 启用管理插件
 The following plugins have been enabled:
@@ -133,7 +133,7 @@ tcp        0      0 0.0.0.0:15672   0.0.0.0:*               LISTEN      1976/bea
 
 查看控制节点网卡/OVS 网桥设置是否有问题，并确认开启了转发功能：
 
-```shell
+```text
 [root@h1 ~]# ovs-vsctl show
 c34056d1-7b80-437f-b73c-5bf05258d303
     Bridge br-ex
@@ -161,7 +161,7 @@ c34056d1-7b80-437f-b73c-5bf05258d303
 
 ### 2.2 计算节点配置 metadata_host
 
-```shell
+```text
 [root@h2 ~]# cd /etc/nova/
 [root@h2 nova]# grep metadata nova.conf
 #  Number of metadata items allowed per instance (integer value)

@@ -183,6 +183,9 @@ kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/v0.10.0/Docume
 
 ```shell
 kubectl get nodes
+```
+
+```text
 NAME         STATUS   ROLES    AGE   VERSION
 k8s-master   Ready    master   50m   v1.14.2
 k8s-node1    Ready    <none>   46m   v1.14.2

@@ -148,7 +148,8 @@ cd /data/ssl/
 Create certificate.sh
 
 ```shell
-vim certificate.sh
+#!/bin/bash
+umask 077
 cat > ca-config.json <<EOF
 {
   "signing": {
@@ -277,7 +278,7 @@ cfssl gencert -ca=ca.pem -ca-key=ca-key.pem -config=ca-config.json -profile=kube
 
 Modify as follows, then run it:
 
-```shell
+```text
 50      "192.168.1.107",
 51      "192.168.1.111",
 52      "192.168.1.14",
@@ -285,7 +286,7 @@ Modify as follows, then run it:
 
 Generated certificates:
 
-```shell
+```text
 admin -key.pem   ca.csr       ca.pem               kube-proxy-key.pem  server-csr.json
 admin.csr       admin.pem       ca-csr.json  kube-proxy.csr       kube-proxy.pem      server-key.pem
 admin-csr.json  ca-config.json  ca-key.pem   kube-proxy-csr.json  server.csr          server.pem
@@ -295,30 +296,21 @@ admin-csr.json  ca-config.json  ca-key.pem   kube-proxy-csr.json  server.csr    
 
 #### 4 Deploy Etcd
 
+Stage [etcd v3.2.12](https://github.com/coreos/etcd/releases/tag/v3.2.12) under `/data/etcd` on each host. The original `ca*pem` glob and recursive copy would have distributed the CA private key to workers and have been removed. Provide each member with the public CA certificate and its own certificate and key. Keep the control-plane signing key separate.
+
 ```shell
-Binary package download URL: https://github.com/coreos/etcd/releases/tag/v3.2.12
-
-3 nodes
-
-mkdir /data/etcd/
+mkdir -p /data/etcd/
 cd /data/etcd/
 
 mkdir /opt/kubernetes/{bin,cfg,ssl}  -p
 tar zxvf etcd-v3.2.12-linux-amd64.tar.gz
 cd etcd-v3.2.12-linux-amd64/
 cp etcd etcdctl  /opt/kubernetes/bin/
-
-cd /data/ssl
-cp ca*pem  server*pem  /opt/kubernetes/ssl/
-
-scp -r /opt/kubernetes/*  192.168.1.111:/opt/kubernetes
-scp -r /opt/kubernetes/*  192.168.1.14:/opt/kubernetes
 ```
 
-```shell
-cd /data/etcd
-vim
+The missing script names have been supplied here by component. Save this part as `etcd.sh`. Select only the invocation matching each host below.
 
+```shell
 #!/bin/bash
 
 ETCD_NAME=${1:-"etcd01"}
@@ -376,24 +368,29 @@ EOF
 systemctl daemon-reload
 systemctl enable etcd
 systemctl restart etcd
+```
 
-chmod +x
-master: ./  etcd01 192.168.1.107  etcd01=https://192.168.1.107:2380,etcd02=https://192.168.1.111:2380,etcd03=https://192.168.1.14:2380
-node1:./  etcd02 192.168.1.111  etcd01=https://192.168.1.107:2380,etcd02=https://192.168.1.111:2380,etcd03=https://192.168.1.14:2380
-node2:./  etcd03 192.168.1.14  etcd01=https://192.168.1.107:2380,etcd02=https://192.168.1.111:2380,etcd03=https://192.168.1.14:2380
+```text
+# master
+bash ./etcd.sh etcd01 192.168.1.107  etcd01=https://192.168.1.107:2380,etcd02=https://192.168.1.111:2380,etcd03=https://192.168.1.14:2380
+# node1
+bash ./etcd.sh etcd02 192.168.1.111  etcd01=https://192.168.1.107:2380,etcd02=https://192.168.1.111:2380,etcd03=https://192.168.1.14:2380
+# node2
+bash ./etcd.sh etcd03 192.168.1.14  etcd01=https://192.168.1.107:2380,etcd02=https://192.168.1.111:2380,etcd03=https://192.168.1.14:2380
 
 tailf /var/log/messages
 ps -ef | grep etcd
 ```
 
 ```shell
-Check cluster status:
 cd /opt/kubernetes/ssl
 /opt/kubernetes/bin/etcdctl \
 --ca-file=ca.pem --cert-file=server.pem --key-file=server-key.pem \
 --endpoints="https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379" \
 cluster-health
+```
 
+```text
 member 21ab2aeb56731588 is healthy: got healthy result from https://192.168.1.111:2379
 member 5997140dfeb3820d is healthy: got healthy result from https://192.168.1.14:2379
 member 9a57e056c2e030b8 is healthy: got healthy result from https://192.168.1.107:2379
@@ -410,9 +407,12 @@ Write the allocated subnet into etcd for flanneld to use:
 cd /opt/kubernetes/ssl
 
 /opt/kubernetes/bin/etcdctl \
-> --ca-file=ca.pem --cert-file=server.pem --key-file=server-key.pem \
-> --endpoints="https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379" \
-> set /coreos.com/network/config '{ "Network": "172.17.0.0/16", "Backend": {"Type": "vxlan"}}'
+--ca-file=ca.pem --cert-file=server.pem --key-file=server-key.pem \
+--endpoints="https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379" \
+set /coreos.com/network/config '{ "Network": "172.17.0.0/16", "Backend": {"Type": "vxlan"}}'
+```
+
+```json
 { "Network": "172.17.0.0/16", "Backend": {"Type": "vxlan"}}
 ```
 
@@ -428,9 +428,12 @@ Configure flanneld — perform on all three nodes:
 mkdir /data/flanneld
 cd /data/flanneld
 tar xf flannel-v0.10.0-linux-amd64.tar.gz
-mv flanneld   /opt/kubernetes/bin/
+mv flanneld mk-docker-opts.sh /opt/kubernetes/bin/
+```
 
-vim
+Save `flanneld.sh` separately. Check that `mk-docker-opts.sh` from the release is at the path referenced by the service. The historical script overwrites the Docker service unit and restarts the daemon. Review it only for an isolated lab.
+
+```shell
 #!/bin/bash
 
 ETCD_ENDPOINTS=${1:-"http://127.0.0.1:2379"}
@@ -494,9 +497,10 @@ systemctl daemon-reload
 systemctl enable flanneld
 systemctl restart flanneld
 systemctl restart docker
+```
 
-chmod +x
-./  https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379
+```text
+bash ./flanneld.sh https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379
 cat /run/flannel/subnet.env
 DOCKER_OPT_BIP="--bip=172.17.1.1/24"
 DOCKER_OPT_IPMASQ="--ip-masq=false"
@@ -506,15 +510,15 @@ DOCKER_NETWORK_OPTIONS=" --bip=172.17.1.1/24 --ip-masq=false --mtu=1450"
 
 Check the configuration:
 
-```shell
+```text
 cd /opt/kubernetes/ssl
-/opt/kubernetes/bin/etcdctl --ca-file=ca.pem --cert-file=server.pem --key-file=server-key.pem --endpoints="https://192.168.1.107:2379,https://192.168.0.212:2379,https://192.168.0.213:2379"  ls /coreos.com/network/subnets
+/opt/kubernetes/bin/etcdctl --ca-file=ca.pem --cert-file=server.pem --key-file=server-key.pem --endpoints="https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379"  ls /coreos.com/network/subnets
 
 /coreos.com/network/subnets/172.17.1.0-24
 /coreos.com/network/subnets/172.17.66.0-24
 /coreos.com/network/subnets/172.17.87.0-24
 
-/opt/kubernetes/bin/etcdctl --ca-file=ca.pem --cert-file=server.pem --key-file=server-key.pem --endpoints="https://192.168.1.107:2379,https://192.168.0.212:2379,https://192.168.0.213:2379"  get /coreos.com/network/subnets/172.17.1.0-24
+/opt/kubernetes/bin/etcdctl --ca-file=ca.pem --cert-file=server.pem --key-file=server-key.pem --endpoints="https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379"  get /coreos.com/network/subnets/172.17.1.0-24
 
 {"PublicIP":"192.168.1.107","BackendType":"vxlan","BackendData":{"VtepMAC":"4a:e5:53:6d:4a:66"}}
 
@@ -534,9 +538,11 @@ Run on the master node:
 - Create the kubelet kubeconfig
 - Create the kube-proxy kubeconfig
 
+Prepare the configuration under `/data/ssl` on the control plane. Make sure the matching `kubectl` binary is on PATH and verify `KUBE_APISERVER` before starting.
+
 ```shell
-cd /data/ssl/
-vim           ## change the IP on line 10
+cd /data/ssl || exit 1
+umask 077
 
 # Create the TLS Bootstrapping Token
 export BOOTSTRAP_TOKEN=$(head -c 16 /dev/urandom | od -An -t x | tr -d ' ')
@@ -592,26 +598,23 @@ kubectl config set-context default \
   --kubeconfig=kube-proxy.kubeconfig
 
 kubectl config use-context default --kubeconfig=kube-proxy.kubeconfig
+```
 
-##  The kubectl binary is inside kubernetes-server-linux-amd64.tar.gz; download it from the official site. The deployment below also needs this package
-mv kubectl  /usr/bin/
-chmod +x /usr/bin/kubectl
-sh
-
+```text
    kube-proxy-csr.json  kube-proxy.kubeconfig
 kube-proxy.csr  kube-proxy-key.pem   kube-proxy.pem bootstrap.kubeconfig
 ```
 
 ```shell
-scp *kubeconfig root@192.168.1.111:/opt/kubernetes/cfg
-scp *kubeconfig root@192.168.1.14:/opt/kubernetes/cfg
+scp bootstrap.kubeconfig kube-proxy.kubeconfig root@192.168.1.111:/opt/kubernetes/cfg
+scp bootstrap.kubeconfig kube-proxy.kubeconfig root@192.168.1.14:/opt/kubernetes/cfg
 ```
 
 ---
 
 #### 7 Get the K8S Binary Packages
 
-```shell
+```text
 https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.10.md#v1101
 
 kubernetes-server-linux-amd64.tar.gz
@@ -631,8 +634,9 @@ node
 - kubelet
 - kube-proxy
 
+`apiserver.sh`
+
 ```shell
-vi m
 #!/bin/bash
 
 MASTER_ADDRESS=${1:-"192.168.1.107"}
@@ -685,8 +689,9 @@ systemctl enable kube-apiserver
 systemctl restart kube-apiserver
 ```
 
+`controller-manager.sh`
+
 ```shell
-vi m
 #!/bin/bash
 
 MASTER_ADDRESS=${1:-"127.0.0.1"}
@@ -726,8 +731,9 @@ systemctl enable kube-controller-manager
 systemctl restart kube-controller-manager
 ```
 
+`scheduler.sh`
+
 ```shell
-vi m
 #!/bin/bash
 
 MASTER_ADDRESS=${1:-"127.0.0.1"}
@@ -762,23 +768,23 @@ systemctl restart kube-scheduler
 
 #### 8 Run the Master Components
 
-```shell
+```text
 mv kube-apiserver kube-controller-manager kube-scheduler kubectl /opt/kubernetes/bin
-chmod +x /opt/kubernetes/bin/* && chmod +x *.sh
+chmod +x /opt/kubernetes/bin/*
 
-cp ssl/token.csv /opt/kubernetes/cfg/
+cp /data/ssl/token.csv /opt/kubernetes/cfg/
 ls /opt/kubernetes/ssl/
 ca-key.pem  ca.pem  server-key.pem  server.pem
 
-./ 192.168.1.107 https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379
-./ 127.0.0.1
-./ 127.0.0.1
+bash ./apiserver.sh 192.168.1.107 https://192.168.1.107:2379,https://192.168.1.111:2379,https://192.168.1.14:2379
+bash ./controller-manager.sh 127.0.0.1
+bash ./scheduler.sh 127.0.0.1
 
 echo "export PATH=$PATH:/opt/kubernetes/bin" >> /etc/profile
 source /etc/profile
 ```
 
-Create the user:
+Bind the bootstrap identity to the node bootstrap role.
 
 ```shell
 kubectl create clusterrolebinding  kubelet-bootstrap --clusterrole=system:node-bootstrapper  --user=kubelet-bootstrap
@@ -788,6 +794,9 @@ Check:
 
 ```shell
 kubectl get cs
+```
+
+```text
 NAME                 STATUS    MESSAGE              ERROR
 controller-manager   Healthy   ok
 scheduler            Healthy   ok
@@ -797,6 +806,8 @@ etcd-2               Healthy   {"health": "true"}
 ```
 
 #### 9 Run the Node Components
+
+`kubelet.sh`
 
 ```shell
 #!/bin/bash
@@ -840,6 +851,11 @@ EOF
 systemctl daemon-reload
 systemctl enable kubelet
 systemctl restart kubelet
+```
+
+`kube-proxy.sh`
+
+```shell
 #!/bin/bash
 
 NODE_ADDRESS=${1:-"192.168.1.111"}
@@ -874,20 +890,24 @@ systemctl restart kube-proxy
 
 Repeat these steps on node1 and node2:
 
-```shell
+```text
 mv kubelet kube-proxy /opt/kubernetes/bin
-chmod +x /opt/kubernetes/bin/* && chmod +x *.sh
-./ 192.168.1.111 10.10.10.2
-./ 192.168.1.111
+chmod +x /opt/kubernetes/bin/*
 
-node2
-./ 192.168.1.14 10.10.10.2
-./ 192.168.1.14
+# node1
+bash ./kubelet.sh 192.168.1.111 10.10.10.2
+bash ./kube-proxy.sh 192.168.1.111
+
+# node2
+bash ./kubelet.sh 192.168.1.14 10.10.10.2
+bash ./kube-proxy.sh 192.168.1.14
 ```
 
 master:
 
-```shell
+The transcript shows a CSR approved in the lab. Verify the requester, node identity and certificate contents independently before deciding whether to approve a request.
+
+```text
 kubectl get csr
 NAME                                                   AGE       REQUESTOR           CONDITION
 node-csr-OBBWrBrJEDjmG2Cnu62ZGfRPfElYXbzrBOdwZoNP9GY   2m        kubelet-bootstrap   Pending

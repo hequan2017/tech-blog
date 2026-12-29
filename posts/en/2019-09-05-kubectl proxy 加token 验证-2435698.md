@@ -150,11 +150,7 @@ go run main.go  # start the wrapper proxy, listens on 127.0.0.1:8000 by default
 
 There are two main places to modify:
 
-```go
-if ctx.Req.Header.Get("token") != "1234" {  // enter your token password here
-
-	return url.Parse("http://127.0.0.1:8089")  // your local proxy endpoint here
-```
+In the complete example, locate the `ctx.Req.Header.Get("token")` check and the local upstream address passed to `url.Parse`. They belong to separate code paths. Do not use the fixed example token for real authentication.
 
 ## 4. Making requests
 

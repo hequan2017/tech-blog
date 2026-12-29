@@ -149,11 +149,7 @@ go run main.go  # 启动封装代理，默认监听 127.0.0.1:8000
 
 主要修改的地方有 2 个：
 
-```go
-if ctx.Req.Header.Get("token") != "1234" {  // 这里是输入你的 token 密码
-
-	return url.Parse("http://127.0.0.1:8089")  // 这里是你本地的 proxy 接口
-```
+在上方完整代码中分别查看 `ctx.Req.Header.Get("token")` 的校验条件与 `url.Parse` 解析的本地上游地址。这两处属于不同代码路径。示例中的固定令牌不能用于实际身份认证。
 
 ## 4. 请求
 

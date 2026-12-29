@@ -43,7 +43,7 @@ Open test connections through ports 6446 and 6447 and record the selected member
 
 ### **Core Architecture**
 
-```shell
+```text
 * MySQL 5.7 introduced Group Replication, which enables automatic primary election among a group of MySQL servers, forming a one-primary, multiple-replica structure. With advanced configuration, a multi-primary, multi-replica structure can be achieved.
 * MySQL Router is a lightweight, transparent middleware that automatically picks up the cluster state, plans SQL statements, and dispatches them to appropriate MySQL backends for execution.
 * MySQL Shell is an interactive program that supports both JavaScript and SQL, allowing you to configure an InnoDB Cluster quickly.
@@ -57,7 +57,7 @@ Open test connections through ports 6446 and 6447 and record the selected member
 
 - This setup uses 3 machines in total; set the hostnames and hosts file  |  configure the report_host field in my.cnf on each server to its own hostname
 
-```shell
+```text
 192.168.10.123 db1
 192.168.10.124 db2
 192.168.10.125 db3
@@ -65,7 +65,7 @@ Open test connections through ports 6446 and 6447 and record the selected member
 
 - Install mysql5.7.21; you can refer to the installation post below — that is exactly what I used when building mine.
 
-```shell
+```text
 http://blog.51cto.com/hequan/2067341
 ```
 
@@ -78,20 +78,13 @@ yum install mysql-shell-1.0.11-1.el7.x86_64.rpm  -y
 
 - Set up permissions for the relevant user; in production you do not have to use the root user
 
-```shell
-grant all   privileges  on *.*  to 'root'@'%'  identified by '123456';
-GRANT ALL PRIVILEGES ON mysql_innodb_cluster_metadata.* TO root@'%' WITH GRANT OPTION;
-GRANT RELOAD, SHUTDOWN, PROCESS, FILE, SUPER, REPLICATION SLAVE, REPLICATION CLIENT, \
-CREATE USER ON *.* TO root@'%' WITH GRANT OPTION;
-GRANT SELECT ON *.* TO root@'%' WITH GRANT OPTION;
-flush privileges;
-```
+The old lab gave `root@%` global access from any host using a fixed password. Use a dedicated cluster administration account, restrict its source addresses to the member hosts and match privileges to the MySQL Shell version.
 
 ---
 
 ### mysqlsh
 
-```shell
+```text
 [root@db1 ~]#  mysqlsh
 
 ## Check the MySQL configuration file (do this on all 3 hosts)
@@ -131,7 +124,7 @@ The instance 'db1:3306' is valid for Cluster usage
 }
 ```
 
-```shell
+```text
 ## Log in
 mysqlsh --uri root@db1:3306
 
@@ -172,7 +165,7 @@ wget https://cdn.mysql.com//Downloads/MySQL-Router/mysql-router-2.1.4-1.el7.x86_
 yum install -y mysql-router-2.1.4-1.el7.x86_64.rpm
 ```
 
-```shell
+```text
 ## This command updates the configuration in /etc/mysqlrouter/mysqlrouter.conf; it can run on another machine — here db2 was chosen
 
 [root@db2 ~]# mysqlrouter --bootstrap root@db1:3306 --user mysqlrouter
@@ -220,7 +213,7 @@ select @@hostname;
 
 ### Failure Simulation
 
-```shell
+```text
 ## Shut down the db1 database; automatic failover as follows:
 
 "topology": {
@@ -247,7 +240,7 @@ select @@hostname;
             }
 ```
 
-```shell
+```text
 ## Restart db2 and run the commands
 
 mysql> show databases;
@@ -276,7 +269,7 @@ cluster.rejoinInstance('root@db2:3306')
 The instance 'db2:3306' was successfully added to the MySQL Cluster.
 ```
 
-```shell
+```text
 ## All nodes were restarted; rejoin
 
 mysqlsh --uri root@db1:3306
@@ -297,21 +290,13 @@ The cluster was successfully rebooted.
 
 ### Error Summary:
 
-```
+```text
 ERROR: Error joining instance to cluster: 'db2:3306' - Query failed. MySQL Error (3092): The server is not configured properly to be an active member of the group. Please see more details on error log.. Query: START group_replication (RuntimeError)
-
-## Log in to the db2 database and run reset master;
 ```
 
-```shell
-## If "status": "NO_QUORUM" appears, run the repair and rejoin
-## Not tested yet
+Error 3092 indicates that the member could not join the replication group. Check its error log. The original suggestion to run `RESET MASTER` would erase binary logs and GTID history and is unsafe as a generic fix.
 
-cluster.forceQuorumUsingPartitionOf("db1:3306")
-
-mysql-js> cluster.rejoinInstance('root@db2:3306')
-mysql-js> cluster.rejoinInstance('root@db3:3306')
-```
+Do not automatically run `forceQuorumUsingPartitionOf` on `NO_QUORUM`. The original recovery sequence was untested. Isolate other partitions and confirm they cannot accept writes, compare executed GTID sets and check backups. Stop if independent writers could still exist.
 
 ---
 
@@ -319,7 +304,7 @@ mysql-js> cluster.rejoinInstance('root@db3:3306')
 
 > Official documentation:   https://dev.mysql.com/doc/refman/5.7/en/mysql-innodb-cluster-userguide.html
 
-```shell
+```text
 Node states
 
     * ONLINE  - The node is in a normal state.

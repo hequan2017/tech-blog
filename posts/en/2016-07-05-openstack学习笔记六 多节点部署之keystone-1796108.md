@@ -61,7 +61,7 @@ Analogy of each concept via "staying at a hotel":
 
 First source the admin credentials, then look at the endpoint list:
 
-```shell
+```text
 [root@h1 ~]# source  keystonerc_admin
 [root@h1 ~(keystone_admin)]# keystone  endpoint-list
 +----------------------------------+-----------+-------------------------------------------------+-------------------------------------------------+--------------------------------------------+----------------------------------+
@@ -83,7 +83,7 @@ First source the admin credentials, then look at the endpoint list:
 
 ### Services
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone service-list     services
 +----------------------------------+------------+--------------+--------------------------------+
 |                id                |    name    |     type     |          description           |
@@ -104,7 +104,7 @@ First source the admin credentials, then look at the endpoint list:
 
 ### Roles
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone  role-list            roles
 +----------------------------------+---------------+
 |                id                |     name      |
@@ -127,7 +127,7 @@ First source the admin credentials, then look at the endpoint list:
 
 ### Users
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone  user-list    users
 +----------------------------------+------------+---------+----------------------+
 |                id                |    name    | enabled |        email         |
@@ -161,7 +161,7 @@ First source the admin credentials, then look at the endpoint list:
 
 ### Tenants
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone tenant-list                tenants
 +----------------------------------+----------+---------+
 |                id                |   name   | enabled |
@@ -195,7 +195,7 @@ Installation approach:
 
 ### 3.1 Base Environment
 
-```shell
+```text
 192.168.1.204            h4                     ##  keystone
 
 systemctl   stop    NetworkManager
@@ -207,7 +207,7 @@ systemctl   disable  NetworkManager
 
 ### 3.2 Initialize the Database
 
-```shell
+```text
 [root@h4 ~]# openstack-db --init --service  keystone  --rootpw  123456    --password  keystone
 keystone default DB is not mysql.  Would you like to reset to mysql now? (y/n): y
 mysql-server is not installed.  Would you like to install it now? (y/n): y
@@ -225,7 +225,7 @@ MariaDB [(none)]> show databases;
 
 Generate a token and check the current directory:
 
-```shell
+```text
 [root@h4 keystone]# openssl   rand -hex 10
 EXAMPLE_BOOTSTRAP_TOKEN
 
@@ -249,7 +249,7 @@ connection = mysql://keystone:keystone@192.168.1.204/keystone    ### uses the us
 
 ### 3.4 Start the Service
 
-```shell
+```text
 [root@h4 keystone]# systemctl   list-unit-files  | grep keyston
 openstack-keystone.service             disabled
 
@@ -261,18 +261,21 @@ openstack-keystone.service             disabled
 
 There are no users yet, only the token. Create the `keystone_token` file:
 
+The historical bootstrap environment used a file named `keystone_token`. The command `cat keystone_token` only reads a file. Store the following settings separately with restricted access and revoke the token after bootstrap.
+
 ```shell
-cat keystone_token               ## create the file
 export   SERVICE_TOKEN=EXAMPLE_BOOTSTRAP_TOKEN
 export   SERVICE_ENDPOINT=http://192.168.1.204:35357/v2.0
 export PS1='[\u@\h \W(keystone_token)]\$ '
+```
 
-source keystone_token
+```shell
+source ./keystone_token
 ```
 
 Confirm the service and port are up:
 
-```shell
+```text
 [root@h4 ~]# ps aux | grep keystone
 keystone  3343  1.5  1.6 321844 68704 ?        Ss   20:10   0:05 /usr/bin/python2 /usr/bin/keystone-all
 
@@ -282,7 +285,7 @@ tcp        0      0 0.0.0.0:35357           0.0.0.0:*               LISTEN      
 
 Register the keystone service:
 
-```shell
+```text
 [root@h4 ~]# keystone service-list
 
 [root@h4 ~]# keystone service-create --name keystone --type identity  --description="keystone"
@@ -301,7 +304,7 @@ Register the keystone service:
 
 For the endpoint URL parameters you can first find a template to copy from — look at an existing endpoint and service on h1:
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone  endpoint-list
 | e3d9a4fa64bd441ea3fe143b1d72b8a4 | RegionOne |          http://192.168.1.201:5000/v2.0         |          http://192.168.1.201:5000/v2.0         |      http://192.168.1.201:35357/v2.0       | 02ce8247c5924913a73422bcf5275c40 |
 
@@ -311,7 +314,7 @@ For the endpoint URL parameters you can first find a template to copy from — l
 
 Following the template, substitute h4's own addresses:
 
-```shell
+```text
 [root@h4 ~]# keystone  endpoint-create  --service-id  e0c6163cb7dd42098225f13a3fa4220e \
   --publicurl  'http://192.168.1.204:5000/v2.0' \
   --internalurl 'http://192.168.1.204:5000/v2.0' \
@@ -332,7 +335,7 @@ Following the template, substitute h4's own addresses:
 
 Create the admin tenant, role, and user and grant the assignment:
 
-```shell
+```text
 [root@h4 ~]# keystone tenant-create  --name  admin
 +-------------+----------------------------------+
 |   Property  |              Value               |
@@ -367,14 +370,14 @@ Create the admin tenant, role, and user and grant the assignment:
 
 Switch to the admin account to log in:
 
-```shell
+```text
 [root@h4 ~]# cp keystone_token keystone_token_admin
 [root@h4 ~(keystone_admin)]# cat keystone_token_admin
 unset   SERVICE_TOKEN
 unset   SERVICE_ENDPOINT
 export OS_TENANT_NAME=admin
 export OS_USERNAME=admin
-export OS_PASSWORD=123456
+export OS_PASSWORD='<ADMIN_PASSWORD>'
 export OS_AUTH_URL=http://192.168.1.204:35357/v2.0
 export PS1='[\u@\h \W(keystone_admin)]\$ '
 

@@ -12,7 +12,7 @@ source: "https://blog.51cto.com/hequan/1886307"
 >
 > CentOS 7 已于 2024 年 6 月 30 日停止维护(EOL),建议迁移至 Rocky Linux 9 / AlmaLinux 9 或国产 openEuler。
 >
-> 报警邮件脚本 changemail.py 为 Python 2 语法（`from email.MIMEText`、`reload(sys)`、`print 'OK'`），Python 3 下需改为 `from email.mime.text import MIMEText` 并删除 setdefaultencoding。
+> 原版 `changemail.py` 使用 Python 2。下方示例改为 Python 3，通过隐式 TLS 连接支持该模式的 SMTP 服务。为 Keepalived 通知脚本单独配置 `SMTP_USER` 和 `SMTP_PASSWORD`，并替换收发地址与服务器名。
 >
 > VCL 为 Varnish 4.0 语法（`import directors`、`vcl_backend_response`），新版 Varnish（6/7.x）语法细节有调整，升级时需对照官方升级说明。
 
@@ -171,58 +171,41 @@ systemctl status  keepalived.service
 报警邮件设置 `/etc/keepalived/changemail.py`：
 
 ```python
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 import smtplib
+import ssl
+import os
 import socket
 import time
-from email.MIMEText import MIMEText
-from email.Utils import formatdate
-from email.Header import Header
+from email.mime.text import MIMEText
+from email.utils import formatdate
+from email.header import Header
 import sys
 # 发送邮件的相关信息，根据实际情况填写
 smtpHost = 'XXXXXXXXXXXXXXXXXXX'
-smtpPort = '25'
-sslPort  = '110'
+sslPort = 465
 fromMail = 'XXXXXXXXXXXXXXXXX'
 toMail   = 'XXXXXXXXXXXX'
-username = 'XXXXXXXXXX'
-password = 'XXXXXXX'
-# 解决中文问题
-reload(sys)
-sys.setdefaultencoding('utf8')
-# 邮件标题和内容
+username = os.environ['SMTP_USER']
+password = os.environ['SMTP_PASSWORD']
 subject = socket.gethostname() + " HA status has been changed"
 body    = (time.strftime("%Y-%m-%d %H:%M:%S")) + " vrrp transition, " + socket.gethostname() + " changed to be " + sys.argv[1]
 # 初始化邮件
 encoding = 'utf-8'
-mail = MIMEText(body.encode(encoding), 'plain', encoding)
+mail = MIMEText(body, 'plain', encoding)
 mail['Subject'] = Header(subject, encoding)
 mail['From'] = fromMail
 mail['To'] = toMail
 mail['Date'] = formatdate()
 try:
-    # 连接 smtp 服务器，明文/SSL/TLS 三种方式，根据你使用的 SMTP 支持情况选择一种
-    # 普通方式，通信过程不加密
-    smtp = smtplib.SMTP(smtpHost, smtpPort)
-    smtp.ehlo()
-    smtp.login(username, password)
-    # tls 加密方式，通信过程加密，邮件数据安全，使用正常的 smtp 端口
-    #smtp = smtplib.SMTP(smtpHost, smtpPort)
-    #smtp.ehlo()
-    #smtp.starttls()
-    #smtp.ehlo()
-    #smtp.login(username, password)
-    # 纯粹的 ssl 加密方式，通信过程加密，邮件数据安全
-    #smtp = smtplib.SMTP_SSL(smtpHost, sslPort)
-    #smtp.ehlo()
-    #smtp.login(username, password)
-    # 发送邮件
-    smtp.sendmail(fromMail, toMail, mail.as_string())
-    smtp.close()
-    print 'OK'
-except Exception:
-    print 'Error: unable to send email'
+    with smtplib.SMTP_SSL(smtpHost, sslPort, timeout=10,
+                          context=ssl.create_default_context()) as smtp:
+        smtp.login(username, password)
+        smtp.sendmail(fromMail, toMail, mail.as_string())
+    print('OK')
+except (OSError, smtplib.SMTPException):
+    sys.exit('Error: unable to send email')
 ```
 
 ```shell

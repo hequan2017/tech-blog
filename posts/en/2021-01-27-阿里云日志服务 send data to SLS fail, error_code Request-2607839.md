@@ -37,17 +37,15 @@ Match the collector’s effective endpoint to the project region and network. If
 
 ## Example
 
-```shell
+```text
 send data to SLS fail, error_code:RequestError	error_message:address is null.	endpoint:http://
-Edit /usr/local/ilogtail/user_log_config.json
+```
 
- "defaultEndpoint" :   private network by default, change it to the public domain name
+Check `defaultEndpoint` in `/usr/local/ilogtail/user_log_config.json` first. This host could not reach the private endpoint. Use the public endpoint in the same region only if outbound access is authorized. These restart commands use the original service name.
 
- Then restart the service.
-
-  sudo /etc/init.d/ilogtaild stop
-  sudo /etc/init.d/ilogtaild start
-
+```shell
+sudo /etc/init.d/ilogtaild stop
+sudo /etc/init.d/ilogtaild start
 ```
 
 ![Alibaba Cloud Log Service overview page, with the public access domain name marked in a red box](../assets/2607839/01_e1b84e5836dd9fa186002f3292e85c39.jpg)

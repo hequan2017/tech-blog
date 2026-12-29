@@ -49,7 +49,7 @@ yum install python-openstackclient
 
 Install MariaDB:
 
-```bash
+```text
 yum install mariadb mariadb-server python2-PyMySQL
 [root@controller ~]# vim /etc/my.cnf.d/openstack.cnf
 ```
@@ -74,7 +74,7 @@ Install the NoSQL database (MongoDB) (Controller Node):
 
 Note: only the Telemetry service uses it.
 
-```bash
+```text
 yum install mongodb-server mongodb
 [root@controller ~]# vim /etc/mongod.conf
 ```
@@ -303,7 +303,7 @@ export OS_PROJECT_DOMAIN_NAME=default
 export OS_USER_DOMAIN_NAME=default
 export OS_PROJECT_NAME=admin
 export OS_USERNAME=admin
-export OS_PASSWORD=admin
+export OS_PASSWORD='<ADMIN_PASSWORD>'
 export OS_AUTH_URL=http://controller:35357/v3
 export OS_AUTH_TYPE=password
 export OS_IDENTITY_API_VERSION=3
@@ -459,7 +459,7 @@ expire_on_commit=expire_on_commit, _conf=conf)
 
 Start the services and upload the cirros test image:
 
-```bash
+```text
 systemctl enable openstack-glance-api.service openstack-glance-registry.service
 systemctl start openstack-glance-api.service openstack-glance-registry.service
 wget http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img

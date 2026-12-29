@@ -76,7 +76,7 @@ Three machines: h1 is the control node (h1 has rabbitmq+keystone+swift+cinder+gl
 
 First register the neutron user, service, and endpoint in keystone:
 
-```bash
+```text
 [root@h1 ~(key)]# keystone user-create --name neutron --pass hequan
 [root@h1 ~(key)]# keystone user-role-add --user neutron --role admin --tenant services
 [root@h1 ~(key)]# keystone service-create --name neutron --type network --description "neutron"
@@ -105,10 +105,10 @@ First register the neutron user, service, and endpoint in keystone:
 Install neutron and the ml2 plugin on the control node (ml2 is the core network plugin, responsible for tenant isolation; its role is to decide whether VLAN or VXLAN is used):
 
 ```bash
-[root@h1 ~(key)]# yum install openstack-neutron.noarch openstack-neutron-ml2.noarch
+yum install openstack-neutron.noarch openstack-neutron-ml2.noarch
 ```
 
-```bash
+```text
 [root@h1 neutron(key)]# ls
 conf.d          metadata_agent.ini  plugins
 dhcp_agent.ini  neutron.conf        policy.json
@@ -205,7 +205,7 @@ heartbeat_timeout_threshold=0
 
 Edit the ml2_conf.ini configuration file:
 
-```bash
+```text
 [root@h1 ml2(key)]# pwd
 /etc/neutron/plugins/ml2
 [root@h1 ml2(key)]# grep -vE "^$|^#" ml2_conf.ini
@@ -230,10 +230,12 @@ enable_security_group = True
 
 Create the symlink, initialize the database, and start the service:
 
-```bash
+This transcript records a failed initialization. A missing migration table together with a failed sanity check calls for verifying the database connection, Neutron release and migration logs. Start the service only after the schema checks pass.
+
+```text
 [root@h1 neutron(key)]# ln -s /etc/neutron/plugins/ml2/ml2_conf.ini plugin.ini   ## create a symlink, in the neutron directory
 [root@h1 ~(key)]# openstack-db --init --service neutron --password hequan --rootpw 123456   ## create the database
-ERROR 1146 (42S02) at line 1: Table 'neutron.migrate_version' doesn't exist    ## ignore this error
+ERROR 1146 (42S02) at line 1: Table 'neutron.migrate_version' doesn't exist
 Final sanity check failed.
 Please file a bug report on  against the openstack-neutron package.
 [root@h1 neutron(key)]# systemctl start neutron-server.service
@@ -244,7 +246,7 @@ Please file a bug report on  against the openstack-neutron package.
 
 NICs on the network node: eth0 serves the internal network, and eth1 is attached to the external network.
 
-```bash
+```text
 [root@h2 ~]# hostname
 h2.hequan.lol
 ```
@@ -257,21 +259,21 @@ eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500    ## attached to the
 ```
 
 ```bash
-[root@h2 ~]# systemctl stop NetworkManager.service
-[root@h2 ~]# systemctl disable NetworkManager.service
+systemctl stop NetworkManager.service
+systemctl disable NetworkManager.service
 ```
 
 After configuring yum (see the earlier posts), install neutron and the Open vSwitch agent:
 
 ```bash
-[root@h2 ~]# yum install openstack-neutron.noarch openstack-neutron-openvswitch.noarch -y
-[root@h2 ~]# systemctl start openvswitch
-[root@h2 ~]# systemctl enable openvswitch
+yum install openstack-neutron.noarch openstack-neutron-openvswitch.noarch -y
+systemctl start openvswitch
+systemctl enable openvswitch
 ```
 
 Create the bridges:
 
-```bash
+```text
 [root@h2 ~]# ovs-vsctl add-br br-ex
 [root@h2 ~]# ovs-vsctl add-br br-int
 [root@h2 ~]# ovs-vsctl add-br br-tun
@@ -285,9 +287,9 @@ br-tun
 Copy the neutron.conf written above on the control node to the network node:
 
 ```bash
-[root@h2 neutron]# mv neutron.conf neutron.conf.bak
+mv neutron.conf neutron.conf.bak
 ## copy the neutron.conf written above to this directory
-[root@h2 neutron]# chown root.neutron neutron.conf
+chown root.neutron neutron.conf
 ```
 
 Configure dhcp_agent.ini (DHCP service):
@@ -337,7 +339,7 @@ cache_url = memory://?default_ttl=5
 Configure the external network bridge br-ex and eth1:
 
 ```bash
-[root@h2 network-scripts]# cat ifcfg-br-ex
+cat ifcfg-br-ex
 ```
 
 ```ini
@@ -353,7 +355,7 @@ DNS1=202.106.0.20
 ```
 
 ```bash
-[root@h2 network-scripts]# cat ifcfg-eth1
+cat ifcfg-eth1
 ```
 
 ```ini
@@ -366,7 +368,7 @@ BOOTPROTO=none
 ```
 
 ```bash
-[root@h2 network-scripts]# systemctl restart network
+systemctl restart network
 ```
 
 Configure openvswitch_agent.ini (VXLAN tunnel mode):
@@ -385,15 +387,15 @@ tunnel_types = vxlan
 Start the agent services:
 
 ```bash
-[root@h2 ml2]# systemctl start neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
-[root@h2 ml2]# systemctl enable neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
+systemctl start neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
+systemctl enable neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
 ```
 
 ## 4. Verifying Agent Status
 
 Check the agent list on the control node:
 
-```bash
+```text
 [root@h1 ~(key)]# neutron agent-list
 +--------------------------------------+--------------------+---------------+-------+----------------+---------------------------+
 | id                                   | agent_type         | host          | alive | admin_state_up | binary                    |

@@ -39,7 +39,7 @@ flowchart LR
 
 实验环境：
 
-```shell
+```text
 [root@hequan ~]# uname -r
 3.10.0-327.22.2.el7.x86_64
 [root@hequan ~]# cat /etc/redhat-release
@@ -48,7 +48,7 @@ CentOS Linux release 7.2.1511 (Core)
 
 安装编译依赖，以普通用户构建 RPM（去掉 kmod 内核模块依赖，直接使用系统内核自带的 datapath）：
 
-```shell
+```text
 yum -y install wget openssl-devel kernel-devel
 yum groupinstall "Development Tools"
 [root@hequan ~]# adduser ovswitch
@@ -88,7 +88,7 @@ d8fb371e-5b17-40af-a358-9a207b4e44e0
 
 ### 修改前
 
-```shell
+```text
 [root@hequan ~]# cat /etc/sysconfig/network-scripts/ifcfg-eth1
 DEVICE=eth1
 ONBOOT=yes
@@ -101,7 +101,7 @@ NETMASK=255.255.252.0
 
 eth1 改为 OVS 端口，IP 移到 br0 上：
 
-```shell
+```text
 [root@hequan ~]# cat /etc/sysconfig/network-scripts/ifcfg-eth1
 DEVICE=eth1
 DEVICETYPE=ovs
@@ -122,8 +122,8 @@ NETMASK=255.255.252.0
 重启网络与 OVS：
 
 ```shell
-[root@hequan ~]# systemctl restart network.service
-[root@hequan ~]# systemctl restart openvswitch.service    # 重启后可以用外网连接了
+systemctl restart network.service
+systemctl restart openvswitch.service    # 重启后可以用外网连接了
 ```
 
 重启后配置仍然生效。
@@ -134,7 +134,7 @@ VXLAN（Virtual Extensible LAN）顾名思义是 VLAN 的扩展版本，主要�
 
 给 br0 添加一个 VXLAN 隧道端口，remote_ip 指向对端主机：
 
-```shell
+```text
 [root@lamp ~]# ovs-vsctl add-port br0 vx1 -- set interface vx1 type=vxlan options:remote_ip=192.168.10.12
 [root@lamp ~]# ovs-vsctl show
 1bb23a58-98a5-479e-bc4a-7638aeb8408d

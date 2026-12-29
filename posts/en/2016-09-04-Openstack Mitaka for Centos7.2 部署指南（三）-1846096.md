@@ -135,7 +135,7 @@ systemctl enable openstack-cinder-api.service openstack-cinder-scheduler.service
 
 Install LVM and create the physical volume/volume group:
 
-```bash
+```text
 [root@blockstorage ~]# yum install lvm2
 systemctl enable lvm2-lvmetad.service
 systemctl start lvm2-lvmetad.service
@@ -451,7 +451,7 @@ cd /etc/swift
 Create the base account.builder file:
 
 ```bash
-[root@controller swift]# swift-ring-builder account.builder create 10 3 1
+swift-ring-builder account.builder create 10 3 1
 ```
 
 Add each object storage node's devices to the account ring:
@@ -486,7 +486,7 @@ swift-ring-builder account.builder
 Rebalance the account ring:
 
 ```bash
-[root@controller swift]# swift-ring-builder account.builder rebalance
+swift-ring-builder account.builder rebalance
 # Reassigned 3072 (300.00%) partitions. Balance is now 0.00.  Dispersion is now 0.00
 ```
 

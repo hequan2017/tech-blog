@@ -39,7 +39,7 @@ flowchart LR
 
 RDO（packstack）模式安装 OpenStack，执行到数据库节点时报错：
 
-```shell
+```text
 ERROR : Error appeared during Puppet run: 192.168.1.201_mariadb.pp
 Error: Execution of '/usr/bin/yum -d 0 -e 0 -y install mariadb' returned 1: Error: Package: 1:mariadb-5.5.44-2.el7.centos.x86_64 (dvd)
 You will find full trace in log /var/tmp/packstack/20160704-142958-_jXSqZ/manifests/192.168.1.201_mariadb.pp.log
@@ -49,7 +49,7 @@ You will find full trace in log /var/tmp/packstack/20160704-142958-_jXSqZ/manife
 
 怀疑是安装包问题，手动执行 yum 安装指定版本验证：
 
-```shell
+```text
 [root@h1 ~]# yum -d 0 -e 0 -y install mariadb-5.5.44-2.el7.centos.x86_64
 错误：软件包：1:mariadb-5.5.44-2.el7.centos.x86_64 (dvd)
           需要：mariadb-libs(x86-64) = 1:5.5.44-2.el7.centos

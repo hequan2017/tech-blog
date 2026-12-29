@@ -60,7 +60,7 @@ Keystone 验证身份，签发令牌并提供服务目录。用户访问资源�
 
 先 source 管理员凭据,查看 endpoint 列表:
 
-```shell
+```text
 [root@h1 ~]# source  keystonerc_admin
 [root@h1 ~(keystone_admin)]# keystone  endpoint-list
 +----------------------------------+-----------+-------------------------------------------------+-------------------------------------------------+--------------------------------------------+----------------------------------+
@@ -82,7 +82,7 @@ Keystone 验证身份，签发令牌并提供服务目录。用户访问资源�
 
 ### 服务
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone service-list     服务
 +----------------------------------+------------+--------------+--------------------------------+
 |                id                |    name    |     type     |          description           |
@@ -103,7 +103,7 @@ Keystone 验证身份，签发令牌并提供服务目录。用户访问资源�
 
 ### 角色
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone  role-list            角色
 +----------------------------------+---------------+
 |                id                |     name      |
@@ -126,7 +126,7 @@ Keystone 验证身份，签发令牌并提供服务目录。用户访问资源�
 
 ### 用户
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone  user-list    用户
 +----------------------------------+------------+---------+----------------------+
 |                id                |    name    | enabled |        email         |
@@ -160,7 +160,7 @@ Keystone 验证身份，签发令牌并提供服务目录。用户访问资源�
 
 ### 租户
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone tenant-list                租户
 +----------------------------------+----------+---------+
 |                id                |   name   | enabled |
@@ -194,7 +194,7 @@ Keystone 验证身份，签发令牌并提供服务目录。用户访问资源�
 
 ### 3.1 基本环境
 
-```shell
+```text
 192.168.1.204            h4                     ##  keystone
 
 systemctl   stop    NetworkManager
@@ -206,7 +206,7 @@ systemctl   disable  NetworkManager
 
 ### 3.2 初始化数据库
 
-```shell
+```text
 [root@h4 ~]# openstack-db --init --service  keystone  --rootpw  123456    --password  keystone
 keystone default DB is not mysql.  Would you like to reset to mysql now? (y/n): y
 mysql-server is not installed.  Would you like to install it now? (y/n): y
@@ -224,7 +224,7 @@ MariaDB [(none)]> show databases;
 
 生成 token,并检查所在目录:
 
-```shell
+```text
 [root@h4 keystone]# openssl   rand -hex 10
 EXAMPLE_BOOTSTRAP_TOKEN
 
@@ -248,7 +248,7 @@ connection = mysql://keystone:keystone@192.168.1.204/keystone    ###用到上面
 
 ### 3.4 启动服务
 
-```shell
+```text
 [root@h4 keystone]# systemctl   list-unit-files  | grep keyston
 openstack-keystone.service             disabled
 
@@ -260,18 +260,21 @@ openstack-keystone.service             disabled
 
 现在没有用户,只有 token。创建 `keystone_token` 文件:
 
+`keystone_token` 是历史引导环境文件。`cat keystone_token` 只会读取文件。以下内容应单独保存并限制读取权限，完成引导后撤销令牌。
+
 ```shell
-cat keystone_token               ##创建文件
 export   SERVICE_TOKEN=EXAMPLE_BOOTSTRAP_TOKEN
 export   SERVICE_ENDPOINT=http://192.168.1.204:35357/v2.0
 export PS1='[\u@\h \W(keystone_token)]\$ '
+```
 
-source keystone_token
+```shell
+source ./keystone_token
 ```
 
 确认服务与端口正常:
 
-```shell
+```text
 [root@h4 ~]# ps aux | grep keystone
 keystone  3343  1.5  1.6 321844 68704 ?        Ss   20:10   0:05 /usr/bin/python2 /usr/bin/keystone-all
 
@@ -281,7 +284,7 @@ tcp        0      0 0.0.0.0:35357           0.0.0.0:*               LISTEN      
 
 注册 keystone 服务:
 
-```shell
+```text
 [root@h4 ~]# keystone service-list
 
 [root@h4 ~]# keystone service-create --name keystone --type identity  --description="keystone"
@@ -300,7 +303,7 @@ tcp        0      0 0.0.0.0:35357           0.0.0.0:*               LISTEN      
 
 endpoint 的地址参数可以先找一个模板去抄,在 h1 上看现成的 endpoint 与 service:
 
-```shell
+```text
 [root@h1 ~(keystone_admin)]# keystone  endpoint-list
 | e3d9a4fa64bd441ea3fe143b1d72b8a4 | RegionOne |          http://192.168.1.201:5000/v2.0         |          http://192.168.1.201:5000/v2.0         |      http://192.168.1.201:35357/v2.0       | 02ce8247c5924913a73422bcf5275c40 |
 
@@ -310,7 +313,7 @@ endpoint 的地址参数可以先找一个模板去抄,在 h1 上看现成的 en
 
 照模板换成 h4 自己的地址:
 
-```shell
+```text
 [root@h4 ~]# keystone  endpoint-create  --service-id  e0c6163cb7dd42098225f13a3fa4220e \
   --publicurl  'http://192.168.1.204:5000/v2.0' \
   --internalurl 'http://192.168.1.204:5000/v2.0' \
@@ -331,7 +334,7 @@ endpoint 的地址参数可以先找一个模板去抄,在 h1 上看现成的 en
 
 创建 admin 租户、角色、用户并授权:
 
-```shell
+```text
 [root@h4 ~]# keystone tenant-create  --name  admin
 +-------------+----------------------------------+
 |   Property  |              Value               |
@@ -366,14 +369,14 @@ endpoint 的地址参数可以先找一个模板去抄,在 h1 上看现成的 en
 
 切换到 admin 账号登录:
 
-```shell
+```text
 [root@h4 ~]# cp keystone_token keystone_token_admin
 [root@h4 ~(keystone_admin)]# cat keystone_token_admin
 unset   SERVICE_TOKEN
 unset   SERVICE_ENDPOINT
 export OS_TENANT_NAME=admin
 export OS_USERNAME=admin
-export OS_PASSWORD=123456
+export OS_PASSWORD='<ADMIN_PASSWORD>'
 export OS_AUTH_URL=http://192.168.1.204:35357/v2.0
 export PS1='[\u@\h \W(keystone_admin)]\$ '
 

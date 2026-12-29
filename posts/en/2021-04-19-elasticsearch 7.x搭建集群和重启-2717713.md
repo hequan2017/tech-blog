@@ -91,35 +91,37 @@ curl -XPUT http://192.168.100.102:9200/cmdb/user/4 -d "{\"email\":\"test@\",\"na
 curl -XGET http://192.168.100.101:9200/cmdb/user/4
 ```
 
+These commands document maintenance on the old cluster. Yellow and green were observed states, not guaranteed transitions. The final `all` value is appropriate only if that was the original setting.
+
 ```shell
-Step 1: Disable automatic shard allocation, so that even newly created indices cannot have data shards allocated.
+# Step 1: Disable automatic shard allocation, so that even newly created indices cannot have data shards allocated.
 curl -XPUT http://192.168.100.102:9200/_cluster/settings -d '{
   "transient" : {
     "cluster.routing.allocation.enable" : "none"
   }
 }'   -H "Content-Type: application/json"
 
-Step 2: Synced flush
+# Step 2: Synced flush
 curl -X POST "192.168.100.102:9200/_flush/synced?pretty"
 
-Step 3: Check the status
+# Step 3: Check the status
 curl http://192.168.100.102:9200/_cluster/settings?pretty
 
-Status: yellow
+# Status: yellow
 curl -XGET http://192.168.100.103:9200/_cat/health?v
 
 curl -XGET http://192.168.100.103:9200/_cat/nodes?v
 
-Restart
+# Restart
 
-Step 4: Re-enable automatic shard allocation
+# Step 4: Re-enable automatic shard allocation
 curl -XPUT http://192.168.100.102:9200/_cluster/settings -d '{
   "transient" : {
     "cluster.routing.allocation.enable" : "all"
   }
 }'   -H "Content-Type: application/json"
 
-Status: green
+# Status: green
 curl -XGET http://192.168.100.101:9200/_cat/health?v
 ```
 

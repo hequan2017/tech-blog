@@ -50,21 +50,12 @@ yum install git
 useradd git
 passwd git
 
-Create the repository
-su - git
-mkdir  solo.git
-git --bare  init  ## initialize the repository
+su - git -c "git init --bare /home/git/solo.git"
 ```
 
 #### docker
 
-```shell
-cat >> /etc/docker/daemon.json　<< EOF
-{
-"insecure-registries":[":5000"]
-}
-EOF
-```
+The original `:5000` lacked a hostname. Appending a second JSON object would also invalidate an existing `daemon.json`. Configure both hosts to trust the HTTPS certificate for `harbor.example.com`. Give the builder push credentials and the deployment host pull-only credentials.
 
 #### Jenkins server
 
@@ -74,16 +65,16 @@ unzip master
 
 ## lets jenkins pull code without a key
 ssh-keygen    -t rsa
-ssh-copy-id   git@
+ssh-copy-id   git@192.168.1.112
 
-git clone git@:/home/git/solo.git
+git clone git@192.168.1.112:/home/git/solo.git
 cp -rf solo-master/* solo/
 cd solo
 
  # docker server IP and listening port
 vim   src/main/resources/latke.properties
-serverHost=192.168.1.111
-serverPort=80
+# serverHost=192.168.1.111
+# serverPort=80
 
 # upload the code
 git add .
@@ -143,20 +134,19 @@ ENTRYPOINT ["./bin/catalina.sh", "run"]
 ```
 
 ```shell
-docker  build  -t  /test/tomcat:v1  .
-docker  login -u hequan -p  123456
-docker  push  /test/tomcat:v1
+docker  build  -t  harbor.example.com/test/tomcat:v1  .
+docker  push  harbor.example.com/test/tomcat:v1
 ```
 
 ---
 
-```shell
+```text
 Start and configure jdk, git, maven
 
 Plugins - Advanced    https://updates.jenkins.io/update-center.json
 ```
 
-```shell
+```text
 Configure Credentials -- (global) -- Add Credentials
 SSH Username with private key
 root
@@ -171,13 +161,13 @@ hosts
 
 #### git
 
-```shell
+```text
 git@192.168.1.112:/home/git/solo.git
 ```
 
 #### Poll SCM
 
-```shell
+```text
 * * * * *
 ```
 
@@ -190,9 +180,9 @@ git@192.168.1.112:/home/git/solo.git
 ##### Execute shell
 
 ```shell
-cd $WORKSPACE
+cd "$WORKSPACE" || exit 1
 cat > Dockerfile <<EOF
-FROM  /test/tomcat:v1
+FROM  harbor.example.com/test/tomcat:v1
 
 COPY  target/solo.war  /tmp/ROOT.war
 
@@ -205,19 +195,16 @@ EXPOSE 8080
 ENTRYPOINT  ["./bin/catalina.sh","run"]
 EOF
 
-docker  build  -t  /test/solo:v1  .
-docker  login -u hequan -p  123456
-docker  push  /test/solo:v1
+docker  build  -t  harbor.example.com/test/solo:v1  .
+docker  push  harbor.example.com/test/solo:v1
 ```
 
 ##### Execute shell script on remote host  using ssh
 
 ```shell
-docker rm -f    solol  | true
-docker  rmi -f   /test/solo:v1  |  true
-
-docker  login -u hequan  -p  123456
-docker  run   -itd   --name solol    -p 80:8080  -v /usr/local/jdk1.8.0_45/:/usr/local/jdk  /test/solo:v1
+# Verify the image first. If the name is in use, complete a planned cutover with rollback available before starting.
+docker pull harbor.example.com/test/solo:v1 || exit 1
+docker  run   -itd   --name solo    -p 80:8080  -v /usr/local/jdk1.8.0_45/:/usr/local/jdk  harbor.example.com/test/solo:v1
 ```
 
 ---

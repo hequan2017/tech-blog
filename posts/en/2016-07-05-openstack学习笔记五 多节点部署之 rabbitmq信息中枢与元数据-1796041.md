@@ -65,7 +65,7 @@ enabled=1
 gpgcheck=0
 ```
 
-```shell
+```text
 yum clean all
 yum makecache
 [root@h3 yum.repos.d]# yum install -y rabbitmq-server.noarch
@@ -73,7 +73,7 @@ yum makecache
 
 ### 1.2 Start the Service and Verify the Port
 
-```shell
+```text
 [root@h3 ~]# systemctl start rabbitmq-server.service
 [root@h3 ~]# systemctl enable rabbitmq-server.service
 [root@h3 ~]# netstat -lntup | grep 5672
@@ -83,7 +83,7 @@ tcp6       0      0 :::5672                 :::*                    LISTEN      
 
 Default rabbit-related settings in keystone.conf (each component uses them to connect to the message queue):
 
-```shell
+```text
 [root@h1 keystone]# egrep -v '^$|^#' keystone.conf | grep rabbit
 [oslo_messaging_rabbit]
 rabbit_host = localhost
@@ -98,7 +98,7 @@ rabbit_ha_queues = False
 
 RabbitMQ's own configuration files:
 
-```shell
+```text
 [root@h3 ~]# cd /etc/rabbitmq/
 [root@h3 rabbitmq]# ls
 rabbitmq.config            # configuration file
@@ -108,7 +108,7 @@ NODE_PORT=5672
 
 ### 1.3 Enable the Web Management Plugin
 
-```shell
+```text
 [root@h3 rabbitmq]# rabbitmq-plugins list    # list plugins
 [root@h3 rabbitmq]# rabbitmq-plugins enable rabbitmq_management   # enable the management plugin
 The following plugins have been enabled:
@@ -134,7 +134,7 @@ The screenshots show the historical console. Restrict it to trusted networks and
 
 Check whether the controller node's NIC/OVS bridge settings have any problems, and confirm that forwarding is enabled:
 
-```shell
+```text
 [root@h1 ~]# ovs-vsctl show
 c34056d1-7b80-437f-b73c-5bf05258d303
     Bridge br-ex
@@ -162,7 +162,7 @@ c34056d1-7b80-437f-b73c-5bf05258d303
 
 ### 2.2 Configure metadata_host on the Compute Node
 
-```shell
+```text
 [root@h2 ~]# cd /etc/nova/
 [root@h2 nova]# grep metadata nova.conf
 #  Number of metadata items allowed per instance (integer value)

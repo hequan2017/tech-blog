@@ -291,7 +291,7 @@ source admin-openrc
 
 打印服务组件列表，验证每个进程成功启动和注册：
 
-```bash
+```text
 [root@controller ~]# openstack compute service list
 +----+------------------+------------+----------+---------+-------+----------------------------+
 | Id | Binary           | Host       | Zone     | Status  | State | Updated At                 |
@@ -512,7 +512,7 @@ systemctl enable neutron-linuxbridge-agent.service neutron-dhcp-agent.service ne
 安装网络服务组件：
 
 ```bash
-[root@compute ~]# yum install openstack-neutron-linuxbridge
+yum install openstack-neutron-linuxbridge
 ```
 
 配置公共组件（认证机制、消息队列、插件）：
@@ -577,7 +577,7 @@ systemctl enable neutron-linuxbridge-agent.service
 
 验证：
 
-```bash
+```text
 [root@controller ~]# neutron ext-list
 [root@controller ~]# neutron agent-list
 +--------------------------------------+--------------------+------------+-------------------+-------+----------------+---------------------------+
@@ -604,10 +604,12 @@ yum install openstack-dashboard
 
 修改配置文件 `sudo vim /etc/openstack-dashboard/local_settings`：
 
+此处以 `controller` 作为浏览器实际访问的主机名，时区示例为 UTC。若通过其他域名访问，请在 `ALLOWED_HOSTS` 中明确列出。下方只展示相关设置，合并到现有字典时应保留其他必要键。
+
 ```python
 OPENSTACK_HOST = "controller"
 
-ALLOWED_HOSTS = ['*', ]
+ALLOWED_HOSTS = ["controller"]
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 
@@ -633,7 +635,6 @@ OPENSTACK_KEYSTONE_DEFAULT_DOMAIN = "default"
 OPENSTACK_KEYSTONE_DEFAULT_ROLE = "user"
 
 OPENSTACK_NEUTRON_NETWORK = {
-    ...
     'enable_router': False,
     'enable_quotas': False,
     'enable_distributed_router': False,
@@ -644,7 +645,7 @@ OPENSTACK_NEUTRON_NETWORK = {
     'enable_fip_topology_check': False,
 }
 
-TIME_ZONE = "TIME_ZONE"
+TIME_ZONE = "UTC"
 ```
 
 注：`TIME_ZONE` 的值为照抄官方文档的占位符，实际应填所在时区，如 `Asia/Shanghai`。

@@ -36,17 +36,15 @@ flowchart LR
 
 ## 示例
 
-```shell
+```text
 send data to SLS fail, error_code:RequestError	error_message:address is null.	endpoint:http://
-修改 /usr/local/ilogtail/user_log_config.json
+```
 
- "defaultEndpoint" :   默认是私网，改成公网域名
+先核实 `/usr/local/ilogtail/user_log_config.json` 中的 `defaultEndpoint`。本例的私网端点不可达，经确认允许公网出口后，才改用同一地域的公网接入点。以下重启命令适用于原记录的服务名。
 
- 然后重启服务即可。
-
-  sudo /etc/init.d/ilogtaild stop
-  sudo /etc/init.d/ilogtaild start
-
+```shell
+sudo /etc/init.d/ilogtaild stop
+sudo /etc/init.d/ilogtaild start
 ```
 
 ![阿里云日志服务概览页,红框标注公网访问域名](assets/2607839/01_e1b84e5836dd9fa186002f3292e85c39.jpg)

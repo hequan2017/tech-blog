@@ -133,7 +133,7 @@ systemctl enable openstack-cinder-api.service openstack-cinder-scheduler.service
 
 安装 LVM 并创建物理卷/卷组：
 
-```bash
+```text
 [root@blockstorage ~]# yum install lvm2
 systemctl enable lvm2-lvmetad.service
 systemctl start lvm2-lvmetad.service
@@ -445,7 +445,7 @@ cd /etc/swift
 创建基础的 account.builder 文件：
 
 ```bash
-[root@controller swift]# swift-ring-builder account.builder create 10 3 1
+swift-ring-builder account.builder create 10 3 1
 ```
 
 将每个对象存储节点设备添加到账户环：
@@ -479,7 +479,7 @@ swift-ring-builder account.builder
 平衡账户环：
 
 ```bash
-[root@controller swift]# swift-ring-builder account.builder rebalance
+swift-ring-builder account.builder rebalance
 # Reassigned 3072 (300.00%) partitions. Balance is now 0.00.  Dispersion is now 0.00
 ```
 

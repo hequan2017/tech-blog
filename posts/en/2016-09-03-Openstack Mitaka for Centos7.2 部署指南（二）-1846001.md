@@ -292,7 +292,7 @@ source admin-openrc
 
 List the service components to verify that each process launched and registered successfully:
 
-```bash
+```text
 [root@controller ~]# openstack compute service list
 +----+------------------+------------+----------+---------+-------+----------------------------+
 | Id | Binary           | Host       | Zone     | Status  | State | Updated At                 |
@@ -513,7 +513,7 @@ systemctl enable neutron-linuxbridge-agent.service neutron-dhcp-agent.service ne
 Install the networking service components:
 
 ```bash
-[root@compute ~]# yum install openstack-neutron-linuxbridge
+yum install openstack-neutron-linuxbridge
 ```
 
 Configure the common components (authentication mechanism, message queue, and plugin):
@@ -578,7 +578,7 @@ systemctl enable neutron-linuxbridge-agent.service
 
 Verification:
 
-```bash
+```text
 [root@controller ~]# neutron ext-list
 [root@controller ~]# neutron agent-list
 +--------------------------------------+--------------------+------------+-------------------+-------+----------------+---------------------------+
@@ -605,10 +605,12 @@ yum install openstack-dashboard
 
 Edit the configuration file `sudo vim /etc/openstack-dashboard/local_settings`:
 
+This example uses `controller` as the browser-facing hostname and UTC as the time zone. List any other authorized hostnames explicitly in `ALLOWED_HOSTS`. Merge the shown keys into the existing dictionaries and retain any other required settings.
+
 ```python
 OPENSTACK_HOST = "controller"
 
-ALLOWED_HOSTS = ['*', ]
+ALLOWED_HOSTS = ["controller"]
 
 SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 
@@ -634,7 +636,6 @@ OPENSTACK_KEYSTONE_DEFAULT_DOMAIN = "default"
 OPENSTACK_KEYSTONE_DEFAULT_ROLE = "user"
 
 OPENSTACK_NEUTRON_NETWORK = {
-    ...
     'enable_router': False,
     'enable_quotas': False,
     'enable_distributed_router': False,
@@ -645,7 +646,7 @@ OPENSTACK_NEUTRON_NETWORK = {
     'enable_fip_topology_check': False,
 }
 
-TIME_ZONE = "TIME_ZONE"
+TIME_ZONE = "UTC"
 ```
 
 Note: the value of `TIME_ZONE` is a placeholder copied from the official documentation; in practice it should be set to your own time zone, e.g. `Asia/Shanghai`.

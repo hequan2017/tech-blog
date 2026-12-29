@@ -36,7 +36,7 @@ Test network exposure and account privileges separately. Limit dashboard access 
 
 ## Example
 
-```shell
+```text
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.6.1/aio/deploy/recommended.yaml
 
 kubectl edit svc -n kubernetes-dashboard kubernetes-dashboard
@@ -45,8 +45,11 @@ kubectl edit svc -n kubernetes-dashboard kubernetes-dashboard
 
 kubectl get svc,node  -n kubernetes-dashboard
 kubernetes-dashboard        NodePort    10.200.215.169   <none>        443:30780/TCP   15m
+```
 
-1.yaml
+The historical `1.yaml` illustrates the scope of this privileged binding. Do not apply it to an existing cluster or share the Secret output.
+
+```yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -74,7 +77,9 @@ subjects:
 - kind: ServiceAccount
   name: hequan
   namespace: kubernetes-dashboard
+```
 
+```text
 kubectl apply -f 1.yaml
 
 kubectl -n kubernetes-dashboard describe secret hequan

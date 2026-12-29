@@ -75,7 +75,7 @@ Quantum 是 Neutron 的旧称。早期 Nova 自带的 nova-network 是另一套�
 
 先在 keystone 中注册 neutron 用户、服务与 endpoint：
 
-```bash
+```text
 [root@h1 ~(key)]# keystone user-create --name neutron --pass hequan
 [root@h1 ~(key)]# keystone user-role-add --user neutron --role admin --tenant services
 [root@h1 ~(key)]# keystone service-create --name neutron --type network --description "neutron"
@@ -104,10 +104,10 @@ Quantum 是 Neutron 的旧称。早期 Nova 自带的 nova-network 是另一套�
 在控制节点上安装 neutron 与 ml2 插件（ml2 是网络核心插件，负责不同租户隔离，作用是分配使用 VLAN 还是 VXLAN）：
 
 ```bash
-[root@h1 ~(key)]# yum install openstack-neutron.noarch openstack-neutron-ml2.noarch
+yum install openstack-neutron.noarch openstack-neutron-ml2.noarch
 ```
 
-```bash
+```text
 [root@h1 neutron(key)]# ls
 conf.d          metadata_agent.ini  plugins
 dhcp_agent.ini  neutron.conf        policy.json
@@ -204,7 +204,7 @@ heartbeat_timeout_threshold=0
 
 修改 ml2_conf.ini 配置文件：
 
-```bash
+```text
 [root@h1 ml2(key)]# pwd
 /etc/neutron/plugins/ml2
 [root@h1 ml2(key)]# grep -vE "^$|^#" ml2_conf.ini
@@ -229,10 +229,12 @@ enable_security_group = True
 
 创建快捷链接、初始化数据库并启动服务：
 
-```bash
+以下是一次初始化失败的终端记录。缺少迁移表且最终检查失败时，应先核对数据库连接、Neutron 服务版本与迁移日志。确认架构检查通过后再启动服务。
+
+```text
 [root@h1 neutron(key)]# ln -s /etc/neutron/plugins/ml2/ml2_conf.ini plugin.ini   ## 创建快捷链接，在neutron目录下
 [root@h1 ~(key)]# openstack-db --init --service neutron --password hequan --rootpw 123456   ## 创建数据库
-ERROR 1146 (42S02) at line 1: Table 'neutron.migrate_version' doesn't exist    ## 这个报错忽略
+ERROR 1146 (42S02) at line 1: Table 'neutron.migrate_version' doesn't exist
 Final sanity check failed.
 Please file a bug report on  against the openstack-neutron package.
 [root@h1 neutron(key)]# systemctl start neutron-server.service
@@ -243,7 +245,7 @@ Please file a bug report on  against the openstack-neutron package.
 
 网络节点网卡情况：eth0 做内网，eth1 绑定到外网。
 
-```bash
+```text
 [root@h2 ~]# hostname
 h2.hequan.lol
 ```
@@ -256,21 +258,21 @@ eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500    ## 绑定到外网
 ```
 
 ```bash
-[root@h2 ~]# systemctl stop NetworkManager.service
-[root@h2 ~]# systemctl disable NetworkManager.service
+systemctl stop NetworkManager.service
+systemctl disable NetworkManager.service
 ```
 
 配置好 yum（可参考前面的博客），安装 neutron 与 openvswitch agent：
 
 ```bash
-[root@h2 ~]# yum install openstack-neutron.noarch openstack-neutron-openvswitch.noarch -y
-[root@h2 ~]# systemctl start openvswitch
-[root@h2 ~]# systemctl enable openvswitch
+yum install openstack-neutron.noarch openstack-neutron-openvswitch.noarch -y
+systemctl start openvswitch
+systemctl enable openvswitch
 ```
 
 创建网桥：
 
-```bash
+```text
 [root@h2 ~]# ovs-vsctl add-br br-ex
 [root@h2 ~]# ovs-vsctl add-br br-int
 [root@h2 ~]# ovs-vsctl add-br br-tun
@@ -284,9 +286,9 @@ br-tun
 把上面控制节点写的 neutron.conf 复制到网络节点：
 
 ```bash
-[root@h2 neutron]# mv neutron.conf neutron.conf.bak
+mv neutron.conf neutron.conf.bak
 ## 把上面写的 neutron.conf 复制到这里
-[root@h2 neutron]# chown root.neutron neutron.conf
+chown root.neutron neutron.conf
 ```
 
 配置 dhcp_agent.ini（DHCP 服务）：
@@ -336,7 +338,7 @@ cache_url = memory://?default_ttl=5
 配置外网网桥 br-ex 与 eth1：
 
 ```bash
-[root@h2 network-scripts]# cat ifcfg-br-ex
+cat ifcfg-br-ex
 ```
 
 ```ini
@@ -352,7 +354,7 @@ DNS1=202.106.0.20
 ```
 
 ```bash
-[root@h2 network-scripts]# cat ifcfg-eth1
+cat ifcfg-eth1
 ```
 
 ```ini
@@ -365,7 +367,7 @@ BOOTPROTO=none
 ```
 
 ```bash
-[root@h2 network-scripts]# systemctl restart network
+systemctl restart network
 ```
 
 配置 openvswitch_agent.ini（VXLAN 隧道模式）：
@@ -384,15 +386,15 @@ tunnel_types = vxlan
 启动各 agent 服务：
 
 ```bash
-[root@h2 ml2]# systemctl start neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
-[root@h2 ml2]# systemctl enable neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
+systemctl start neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
+systemctl enable neutron-dhcp-agent.service neutron-l3-agent.service neutron-metadata-agent.service neutron-openvswitch-agent.service
 ```
 
 ## 四、验证 agent 状态
 
 在控制节点查看 agent 列表：
 
-```bash
+```text
 [root@h1 ~(key)]# neutron agent-list
 +--------------------------------------+--------------------+---------------+-------+----------------+---------------------------+
 | id                                   | agent_type         | host          | alive | admin_state_up | binary                    |

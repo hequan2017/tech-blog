@@ -90,35 +90,37 @@ curl -XPUT http://192.168.100.102:9200/cmdb/user/4 -d "{\"email\":\"test@\",\"na
 curl -XGET http://192.168.100.101:9200/cmdb/user/4
 ```
 
+以下是旧集群的维护记录。黄色和绿色是当时的观测值，不是必然的状态转换。最后一步写入 `all` 仅适用于原设置确为 `all` 的情况。
+
 ```shell
-一：关闭自动分片，即使新建index也无法分配数据分片。
+# 一：关闭自动分片，即使新建index也无法分配数据分片。
 curl -XPUT http://192.168.100.102:9200/_cluster/settings -d '{
   "transient" : {
     "cluster.routing.allocation.enable" : "none"
   }
 }'   -H "Content-Type: application/json"
 
-二：同步刷新
+# 二：同步刷新
 curl -X POST "192.168.100.102:9200/_flush/synced?pretty"
 
-三：查看状态
+# 三：查看状态
 curl http://192.168.100.102:9200/_cluster/settings?pretty
 
-状态为: yellow
+# 状态为: yellow
 curl -XGET http://192.168.100.103:9200/_cat/health?v
 
 curl -XGET http://192.168.100.103:9200/_cat/nodes?v
 
-重启
+# 重启
 
-四：启动 自动分片
+# 四：启动 自动分片
 curl -XPUT http://192.168.100.102:9200/_cluster/settings -d '{
   "transient" : {
     "cluster.routing.allocation.enable" : "all"
   }
 }'   -H "Content-Type: application/json"
 
-状态为: green
+# 状态为: green
 curl -XGET http://192.168.100.101:9200/_cat/health?v
 ```
 

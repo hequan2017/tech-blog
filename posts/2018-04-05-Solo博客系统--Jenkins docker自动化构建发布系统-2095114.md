@@ -49,21 +49,12 @@ yum install git
 useradd git
 passwd git
 
-创建仓库
-su - git
-mkdir  solo.git
-git --bare  init  ##初始化仓库
+su - git -c "git init --bare /home/git/solo.git"
 ```
 
 #### docker
 
-```shell
-cat >> /etc/docker/daemon.json　<< EOF
-{
-"insecure-registries":[":5000"]
-}
-EOF
-```
+原记录中的 `:5000` 缺少主机名，直接向现有 `daemon.json` 追加一个 JSON 对象也会破坏配置。这里统一使用 `harbor.example.com`，先让构建端和部署端信任该仓库的 HTTPS 证书，并分别配置最小权限的推送与拉取凭据。
 
 #### Jenkins服务器
 
@@ -73,16 +64,16 @@ unzip master
 
 ##用来让 jenkins 免密钥 拉代码
 ssh-keygen    -t rsa
-ssh-copy-id   git@
+ssh-copy-id   git@192.168.1.112
 
-git clone git@:/home/git/solo.git
+git clone git@192.168.1.112:/home/git/solo.git
 cp -rf solo-master/* solo/
 cd solo
 
  # docker服务器 ip  和 监听端口
 vim   src/main/resources/latke.properties
-serverHost=192.168.1.111
-serverPort=80
+# serverHost=192.168.1.111
+# serverPort=80
 
 #上传代码
 git add .
@@ -142,20 +133,19 @@ ENTRYPOINT ["./bin/catalina.sh", "run"]
 ```
 
 ```shell
-docker  build  -t  /test/tomcat:v1  .
-docker  login -u hequan -p  123456
-docker  push  /test/tomcat:v1
+docker  build  -t  harbor.example.com/test/tomcat:v1  .
+docker  push  harbor.example.com/test/tomcat:v1
 ```
 
 ---
 
-```shell
+```text
 启动 设置jdk,git,maven
 
 插件-高级    https://updates.jenkins.io/update-center.json
 ```
 
-```shell
+```text
 配置 Credentials -- (global) -- Add Credentials
 SSH Username with private key
 root
@@ -170,13 +160,13 @@ hosts
 
 #### git
 
-```shell
+```text
 git@192.168.1.112:/home/git/solo.git
 ```
 
 #### Poll SCM
 
-```shell
+```text
 * * * * *
 ```
 
@@ -189,9 +179,9 @@ git@192.168.1.112:/home/git/solo.git
 ##### Execute shell
 
 ```shell
-cd $WORKSPACE
+cd "$WORKSPACE" || exit 1
 cat > Dockerfile <<EOF
-FROM  /test/tomcat:v1
+FROM  harbor.example.com/test/tomcat:v1
 
 COPY  target/solo.war  /tmp/ROOT.war
 
@@ -204,19 +194,16 @@ EXPOSE 8080
 ENTRYPOINT  ["./bin/catalina.sh","run"]
 EOF
 
-docker  build  -t  /test/solo:v1  .
-docker  login -u hequan -p  123456
-docker  push  /test/solo:v1
+docker  build  -t  harbor.example.com/test/solo:v1  .
+docker  push  harbor.example.com/test/solo:v1
 ```
 
 ##### Execute shell script on remote host  using ssh
 
 ```shell
-docker rm -f    solol  | true
-docker  rmi -f   /test/solo:v1  |  true
-
-docker  login -u hequan  -p  123456
-docker  run   -itd   --name solol    -p 80:8080  -v /usr/local/jdk1.8.0_45/:/usr/local/jdk  /test/solo:v1
+# 先验证新镜像。若已有同名容器，按既定回滚方案完成切换后再启动。
+docker pull harbor.example.com/test/solo:v1 || exit 1
+docker  run   -itd   --name solo    -p 80:8080  -v /usr/local/jdk1.8.0_45/:/usr/local/jdk  harbor.example.com/test/solo:v1
 ```
 
 ---

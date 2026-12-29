@@ -13,7 +13,7 @@ lang: "en"
 >
 > CentOS 7 reached end of life (EOL) on June 30, 2024; migrating to Rocky Linux 9 / AlmaLinux 9 or the Chinese openEuler is recommended.
 >
-> The alert email script changemail.py uses Python 2 syntax (`from email.MIMEText`, `reload(sys)`, `print 'OK'`); under Python 3 it must be changed to `from email.mime.text import MIMEText` and the setdefaultencoding call removed.
+> The original `changemail.py` used Python 2. The revised Python 3 example requires an SMTP service supporting implicit TLS. Provide `SMTP_USER` and `SMTP_PASSWORD` to the Keepalived notification process and configure the host, sender and recipient.
 >
 > The VCL uses Varnish 4.0 syntax (`import directors`, `vcl_backend_response`); newer Varnish versions (6/7.x) have adjusted syntax details, so consult the official upgrade notes when upgrading.
 
@@ -172,58 +172,41 @@ systemctl status  keepalived.service
 Alert email setup in `/etc/keepalived/changemail.py`:
 
 ```python
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 import smtplib
+import ssl
+import os
 import socket
 import time
-from email.MIMEText import MIMEText
-from email.Utils import formatdate
-from email.Header import Header
+from email.mime.text import MIMEText
+from email.utils import formatdate
+from email.header import Header
 import sys
 # Mail sending details; fill in according to your actual environment
 smtpHost = 'XXXXXXXXXXXXXXXXXXX'
-smtpPort = '25'
-sslPort  = '110'
+sslPort = 465
 fromMail = 'XXXXXXXXXXXXXXXXX'
 toMail   = 'XXXXXXXXXXXX'
-username = 'XXXXXXXXXX'
-password = 'XXXXXXX'
-# Fix Chinese encoding issues
-reload(sys)
-sys.setdefaultencoding('utf8')
-# Mail subject and body
+username = os.environ['SMTP_USER']
+password = os.environ['SMTP_PASSWORD']
 subject = socket.gethostname() + " HA status has been changed"
 body    = (time.strftime("%Y-%m-%d %H:%M:%S")) + " vrrp transition, " + socket.gethostname() + " changed to be " + sys.argv[1]
 # Initialize the mail
 encoding = 'utf-8'
-mail = MIMEText(body.encode(encoding), 'plain', encoding)
+mail = MIMEText(body, 'plain', encoding)
 mail['Subject'] = Header(subject, encoding)
 mail['From'] = fromMail
 mail['To'] = toMail
 mail['Date'] = formatdate()
 try:
-    # Connect to the SMTP server; plain/SSL/TLS, pick one depending on what your SMTP supports
-    # Plain mode: communication is not encrypted
-    smtp = smtplib.SMTP(smtpHost, smtpPort)
-    smtp.ehlo()
-    smtp.login(username, password)
-    # TLS mode: encrypted communication, secure mail data, uses the normal SMTP port
-    #smtp = smtplib.SMTP(smtpHost, smtpPort)
-    #smtp.ehlo()
-    #smtp.starttls()
-    #smtp.ehlo()
-    #smtp.login(username, password)
-    # Pure SSL mode: encrypted communication, secure mail data
-    #smtp = smtplib.SMTP_SSL(smtpHost, sslPort)
-    #smtp.ehlo()
-    #smtp.login(username, password)
-    # Send the mail
-    smtp.sendmail(fromMail, toMail, mail.as_string())
-    smtp.close()
-    print 'OK'
-except Exception:
-    print 'Error: unable to send email'
+    with smtplib.SMTP_SSL(smtpHost, sslPort, timeout=10,
+                          context=ssl.create_default_context()) as smtp:
+        smtp.login(username, password)
+        smtp.sendmail(fromMail, toMail, mail.as_string())
+    print('OK')
+except (OSError, smtplib.SMTPException):
+    sys.exit('Error: unable to send email')
 ```
 
 ```shell

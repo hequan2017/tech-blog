@@ -40,7 +40,7 @@ Compare the package names, versions, release numbers, architectures and reposito
 
 When installing OpenStack in RDO (packstack) mode, the installation fails with an error when it reaches the database node:
 
-```shell
+```text
 ERROR : Error appeared during Puppet run: 192.168.1.201_mariadb.pp
 Error: Execution of '/usr/bin/yum -d 0 -e 0 -y install mariadb' returned 1: Error: Package: 1:mariadb-5.5.44-2.el7.centos.x86_64 (dvd)
 You will find full trace in log /var/tmp/packstack/20160704-142958-_jXSqZ/manifests/192.168.1.201_mariadb.pp.log
@@ -50,7 +50,7 @@ You will find full trace in log /var/tmp/packstack/20160704-142958-_jXSqZ/manife
 
 Suspecting a package problem, I ran yum manually to install the specific version and verify:
 
-```shell
+```text
 [root@h1 ~]# yum -d 0 -e 0 -y install mariadb-5.5.44-2.el7.centos.x86_64
 错误：软件包：1:mariadb-5.5.44-2.el7.centos.x86_64 (dvd)
           需要：mariadb-libs(x86-64) = 1:5.5.44-2.el7.centos
