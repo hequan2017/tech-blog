@@ -344,7 +344,7 @@ const T = {
     statPosts:'篇文章', statCats:'个分类', statYears:'年 · {r}',
     aboutH2:'📖 关于本项目',
     aboutP1:'本仓库是博主 <a href="https://blog.51cto.com/hequan" target="_blank" rel="noopener">hequan</a> 在 51CTO 发布的全部技术文章的离线备份与再整理,共 <b>{n}</b> 篇,时间跨度 2016–2025 共十年。所有文章已转换为 Markdown,图片本地化至 <code>posts/assets/</code>,可离线阅读、全文检索,每篇保留原标题、发布时间、分类与原文链接。',
-    aboutP2:'内容覆盖 <b>Go / Python 后端开发、Linux 系统运维、Kubernetes 云原生、OpenStack 私有云、LNMP Web 架构、Ansible/Zabbix 自动化运维</b> 等方向,适合作为运维与后端开发的实战参考资料。每篇文章顶部附有内容介绍与技术演进备注,帮助读者快速判断是否适用于当前环境。',
+    aboutP2:'涵盖 <b>Go 与 Python 后端开发、Linux 运维、Kubernetes、OpenStack、LNMP 架构和自动化运维</b>。每篇文章均有中英文图解，技术笔记附版本说明和实践要点，文末可查阅参考资料和原文。',
     footer:'共 {n} 篇(2016–2025) · 基于 <a href="https://github.com/hequan2017/tech-blog" target="_blank" rel="noopener">hequan2017/tech-blog</a> 构建 · 文章版权归原作者所有',
   },
   en: {
@@ -365,7 +365,7 @@ const T = {
     statPosts:'posts', statCats:'categories', statYears:' years · {r}',
     aboutH2:'📖 About this project',
     aboutP1:'Offline archive and re-edition of every article published on 51CTO by <a href="https://blog.51cto.com/hequan" target="_blank" rel="noopener">hequan</a> — <b>{n}</b> posts spanning 2016–2025. All articles are converted to Markdown with images localized under <code>posts/assets/</code> for offline reading and full-text search; original titles, dates, categories and source links are preserved.',
-    aboutP2:'Topics cover <b>Go / Python backend development, Linux system administration, Kubernetes cloud-native, OpenStack private cloud, LNMP web architecture and Ansible/Zabbix automation</b> — a practical reference for ops and backend engineers. Each article opens with a summary and tech-era notes to help you judge whether it fits your environment.',
+    aboutP2:'Explore <b>Go and Python development, Linux administration, Kubernetes, OpenStack, LNMP and automation</b>. Each post includes a diagram in both languages and links to references and the original article. Technical posts also include version notes and practical checks.',
     footer:'{n} posts (2016–2025) · Built on <a href="https://github.com/hequan2017/tech-blog" target="_blank" rel="noopener">hequan2017/tech-blog</a> · Posts © their original author',
   }
 };
@@ -689,7 +689,7 @@ function relAsset(s, enMode){   // 解析 markdown 里的相对资源路径
   return 'posts/' + (enMode && !s.startsWith('assets/') ? 'en/' : '') + s;
 }
 // 仅在有图的文章里加载 Mermaid。加载或绘制失败时保留可复制的 Markdown 图源。
-let diagramLib;
+let diagramLib, diagramId = 0;
 async function renderDiagram(pre, source){
   if(!diagramLib){
     diagramLib = loadScript('https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js')
@@ -699,15 +699,27 @@ async function renderDiagram(pre, source){
   }
   await diagramLib;
   if(!pre.isConnected) return;
-  // 窄屏改用纵向布局，分支过多时仍可在图内滚动。
-  if(pre.clientWidth < 570) source = source.replace(/^flowchart LR/, 'flowchart TD');
-  const {svg} = await mermaid.render('flow-' + FETCH_SEQ, source);
-  if(!pre.isConnected) return;
+  // 过宽的流程图改用纵向布局，分支过多时仍可在图内滚动。
+  const vertical = source.replace(/^flowchart LR/, 'flowchart TD');
+  const width = pre.clientWidth - 20;
   const fig = document.createElement('figure');
   fig.className = 'diagram';
   fig.tabIndex = 0;
   fig.setAttribute('aria-label', $('.pt').textContent);
-  fig.innerHTML = svg;
+  async function draw(text){
+    const {svg} = await mermaid.render('flow-' + (++diagramId), text);
+    fig.innerHTML = svg;
+    return fig.querySelector('svg').viewBox.baseVal.width;
+  }
+  const narrow = width < 550;
+  let size = await draw(narrow ? vertical : source);
+  if(!pre.isConnected) return;
+  if(!narrow && size > width * 1.2 && vertical !== source) size = await draw(vertical);
+  if(size <= width * 1.2){
+    const svg = fig.querySelector('svg');
+    svg.style.maxWidth = '100%';
+    svg.style.height = 'auto';
+  }
   pre.replaceWith(fig);
 }
 function decorateArticle(enMode){

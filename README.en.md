@@ -8,7 +8,7 @@
 
 All articles were scraped from the author's [51CTO blog](https://blog.51cto.com/hequan) and converted to Markdown.
 Images are localized under `posts/assets/` for offline reading and full-text search.
-Each article keeps its original title, publish date, category and source URL in the front-matter.
+The revised titles and examples retain the original file paths, publication dates, categories and source URLs.
 English translations of all 416 posts live in [`posts/en/`](posts/en/) (same filenames; `posts-en-index.json` maps them to English titles).
 
 ## Contents (clickable)
@@ -22,6 +22,12 @@ English translations of all 416 posts live in [`posts/en/`](posts/en/) (same fil
 📖 Full index: [INDEX.md](INDEX.md) — categories × years + yearly tables
 
 All posts live in [`posts/`](posts/), named `YYYY-MM-DD-title-postID.md`
+
+## Reading and validation
+
+Each article includes a Mermaid diagram, practical notes or questions for reflection, and a closing list of references with the original post. GitHub renders the diagrams directly. The website loads Mermaid on demand and favors vertical layouts on small screens. For offline diagrams, use a Markdown reader with Mermaid support.
+
+Run `python3 scripts/check_all.py` from the repository root to compare translations, title indexes, local images, code fences, graph edges and reference URLs. The check runs offline and does not execute article examples.
 
 ## Notes
 
