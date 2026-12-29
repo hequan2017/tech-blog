@@ -3,7 +3,9 @@
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +26,7 @@ issues = {
     'trailing_ws': [],         # 行尾空白
     'missing_file': [],
     'index_mismatch': [],
+    'toc_mismatch': [],
     'missing_diagram': [],
     'bad_references': [],
     'translation_mismatch': [],
@@ -84,7 +87,8 @@ def inspect_article(path, en, post, title):
     section = body.rpartition('\n' + heading + '\n')[2].strip().splitlines()
     urls = [m[1] for line in section
             if (m := re.fullmatch(r'- \[.+?\]\((https?://\S+)\)', line))]
-    if len(urls) != len(section) or len(set(urls)) < 2 or post['u'] not in urls:
+    if (len(urls) != len(section) or len(urls) < 2 or len(set(urls)) != len(urls)
+            or post['u'] not in urls):
         issues['bad_references'].append(f)
 
     # 图片
@@ -119,8 +123,26 @@ def inspect_article(path, en, post, title):
     return fields.get('date'), fences, edges, urls, images
 
 
+def inspect_toc(posts):
+    """分类目录和年份总表应各包含每篇文章一次，标题和路径与索引一致。"""
+    toc = ROOT / 'INDEX.md'
+    if not toc.is_file():
+        issues['missing_file'].append(toc.name)
+        return
+    categories, _, years = toc.read_text(encoding='utf-8').partition('\n## 按年份总表\n')
+    expected = Counter((p['t'], p['f']) for p in posts)
+    # 带空格或括号的路径用尖括号包裹，或进行 URL 编码，防止链接被截断。
+    link = re.compile(r'\[(.*?)\]\((?:<(posts/[^>\n]+)>|(posts/[^()\s]+))\)')
+    for label, section in [('分类目录', categories), ('年份总表', years)]:
+        actual = Counter((title, unquote(wrapped or plain))
+                         for title, wrapped, plain in link.findall(section))
+        for _, path in (expected - actual) + (actual - expected):
+            issues['toc_mismatch'].append(f'{label} {path}')
+
+
 posts = json.loads((ROOT / 'posts-index.json').read_text(encoding='utf-8'))
 english = json.loads((ROOT / 'posts-en-index.json').read_text(encoding='utf-8'))
+inspect_toc(posts)
 names = {Path(post['f']).name for post in posts}
 if not names or len(names) != len(posts):
     issues['index_mismatch'].append('posts-index.json')
