@@ -1,30 +1,39 @@
 ---
-title: "day15CSS+JavaScript+DOM"
+title: "前端学习笔记 Day 15：CSS 定位、定时器与 DOM 操作"
 date: "2017-03-21 09:29:13"
 category: "python"
 source: "https://blog.51cto.com/hequan/1908641"
 ---
 > **内容介绍**
 >
-> 前端学习笔记 day15：CSS 补充部分讲 position 定位、opacity 透明度、
-> z-index 层级、overflow、:hover 伪类与背景图（background-image /
-> repeat / position）；JavaScript 部分过变量作用域、数字/字符串/字典/
-> 数组、函数、定时器并附跑马灯小例；DOM 部分整理按 id/tag/class 直接
-> 与间接查找标签、innerText/className/checkbox 三类操作，末尾是模态框、
-> 表格全选、多级菜单切换的函数示例。
+> 前端学习笔记 day15：CSS 补充部分讲 position 定位、opacity 透明度、z-index 层级、overflow、:hover 伪类与背景图（background-image / repeat / position）；JavaScript 部分过变量作用域、数字/字符串/字典/数组、函数、定时器并附跑马灯小例；DOM 部分整理按 id/tag/class 直接与间接查找标签、innerText/className/checkbox 三类操作，末尾是模态框、表格全选、多级菜单切换的函数示例。
 
 > **技术备注**
 >
-> 1. 原文 `background-p_w_picpath`、`p_w_picpath/4.gif` 系 51cto 编辑器对
->    `image` 一词的转义错误，已修正为 `background-image`、`image/4.gif`。
-> 2. 已修正常见笔误：`fiexd`→`fixed`、`opcity`→`opacity`、`hiddon`→
->    `hidden`、`nextElementtSibling`→`nextElementSibling`、"重新复制"→
->    "重新赋值"。
-> 3. `setInterval('func()',500)` 传字符串的写法已不推荐，现代写法为
->    `setInterval(func, 500)`；文中 var 全局/局部变量说法沿用 ES5，
->    ES6 之后建议用 let/const。
+> 1. 原文 `background-p_w_picpath`、`p_w_picpath/4.gif` 系 51cto 编辑器对 `image` 一词的转义错误，已修正为 `background-image`、`image/4.gif`。
+> 2. 已修正常见笔误：`fiexd`→`fixed`、`opcity`→`opacity`、`hiddon`→ `hidden`、`nextElementtSibling`→`nextElementSibling`、"重新复制"→"重新赋值"。
+> 3. `setInterval('func()',500)` 传字符串的写法已不推荐，现代写法为 `setInterval(func, 500)`；文中 var 全局/局部变量说法沿用 ES5，ES6 之后建议用 let/const。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["弹窗打开"]
+    B["定时器"]
+    C["文字更新"]
+    D["弹窗关闭"]
+    E["清理定时器"]
+    A --> B
+    B --> C
+    A --> D
+    D --> E
+```
+
+## 实践要点
+
+反复打开和关闭跑马灯所在的弹窗，观察文字移动速度。若每次打开都变快，检查是否重复创建定时器，在弹窗关闭时清理对应计时器。
 
 ## 1. CSS 补充
 
@@ -203,3 +212,8 @@ function ChangeMenu(nid){
     current_header.nextElementSibling.classList.remove('hide');
 }
 ```
+
+## 参考资料
+
+- [MDN 定时器与清理方法](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval)
+- [51CTO 原文](https://blog.51cto.com/hequan/1908641)

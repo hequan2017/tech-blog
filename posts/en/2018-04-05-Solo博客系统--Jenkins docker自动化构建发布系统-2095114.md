@@ -1,5 +1,5 @@
 ---
-title: "Solo Blog System -- Jenkins/Docker Automated Build and Release System"
+title: "Automating Solo Blog Releases with Jenkins, Docker and Harbor"
 date: "2018-04-05 20:24:32"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2095114"
@@ -11,9 +11,32 @@ lang: "en"
 
 > **Technical notes**
 >
-> The solution in this post is based on Jenkins 2.x and early versions of Docker from 2018: the official `jenkins` image has since been renamed to `jenkins/jenkins`, the Debian jessie repositories were taken offline long ago (the 163 mirror is likewise unavailable), and the modern approach is to build a custom image on top of `jenkins/jenkins:lts`. Building images by mounting docker.sock has largely been replaced by unprivileged solutions such as Kaniko and BuildKit; both Tomcat 8.0 and JDK 8 have reached EOL, so this post is kept only as a reference for understanding the workflow.
+> This pipeline dates to 2018. Mounting the host Docker socket gives build jobs extensive control over the host. Isolate build workers, scope registry credentials and check compatibility with the chosen Jenkins and Java releases.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Git repository"]
+    B["Jenkins polling"]
+    C["Maven build"]
+    D["Docker image"]
+    E["Harbor registry"]
+    F["Solo container"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## Practical notes
+
+Record the source commit, Jenkins build number and Harbor digest together. After deployment, match the Solo container to that digest and smoke-test the home page and a known post. Roll back to the previously verified image to avoid dependency changes during a rebuild.
+
+## Illustrations
 
 ![Jenkins automated release environment plan, division of work across three servers](../assets/2095114/01_a2f996f35d2f81ba2ec75f4906b23bbf.jpg)
 ![Environment tool versions, including maven, jenkins and docker versions](../assets/2095114/02_20d586154eba556461fd88e24ecd513b.jpg)
@@ -200,3 +223,8 @@ docker  run   -itd   --name solol    -p 80:8080  -v /usr/local/jdk1.8.0_45/:/usr
 ---
 
 ### Build
+
+## References
+
+- [Using Docker in Jenkins Pipelines](https://www.jenkins.io/doc/book/pipeline/docker/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2095114)

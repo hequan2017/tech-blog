@@ -1,5 +1,5 @@
 ---
-title: "Django + ECharts + AJAX async + display optimization -- a basic example"
+title: "Refreshing ECharts Data with Django and Ajax"
 date: "2017-08-08 11:15:24"
 category: "python"
 source: "https://blog.51cto.com/hequan/1954409"
@@ -7,22 +7,32 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post presents a basic example of asynchronous chart refreshing with Django + ECharts + AJAX: the front-end
-> template loads echarts.min.js; on the first visit the back-end view `show` renders the latest data directly (no need
-> to wait for a refresh to see the chart); afterwards a `setInterval` fires an AJAX request to `/jigui/showapi` every
-> 2 seconds to fetch JSON, updates the bar chart's xAxis/series and calls setOption to redraw. Display optimizations
-> such as window.onresize adaptation and the showLoading loading animation are included as well, and the back end shows
-> a side-by-side implementation of the two views `show` and `showapi`.
+> This post presents a basic example of asynchronous chart refreshing with Django + ECharts + AJAX: the front-end template loads echarts.min.js; on the first visit the back-end view `show` renders the latest data directly (no need to wait for a refresh to see the chart); afterwards a `setInterval` fires an AJAX request to `/jigui/showapi` every 2 seconds to fetch JSON, updates the bar chart's xAxis/series and calls setOption to redraw. Display optimizations such as window.onresize adaptation and the showLoading loading animation are included as well, and the back end shows a side-by-side implementation of the two views `show` and `showapi`.
 
 > **Technical notes**
 >
-> Two typos have been fixed: the full-width parenthesis in `eval（json)` — with dataType:'json', jQuery already parses
-> the response into an object, so `server_info = json` is enough; and the missing argument in `name.append()` in the
-> view (the content was swallowed when the post was originally published), completed as `name.append(i.name)`
-> according to the model field. In addition: for the 2-second polling approach, WebSocket (e.g., Django Channels) is
-> recommended under high concurrency; the ECharts 3.x init/setOption usage remains compatible in v5.
+> Two typos have been fixed: the full-width parenthesis in `eval（json)` — with dataType:'json', jQuery already parses the response into an object, so `server_info = json` is enough; and the missing argument in `name.append()` in the view (the content was swallowed when the post was originally published), completed as `name.append(i.name)` according to the model field. In addition: for the 2-second polling approach, WebSocket (e.g., Django Channels) is recommended under high concurrency; the ECharts 3.x init/setOption usage remains compatible in v5.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Initial render"]
+    B["Polling request"]
+    C["Data API"]
+    D["Labels and values"]
+    E["ECharts chart"]
+    A --> E
+    B --> C
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Render hosts A and B first, then reverse their order in the next response. Verify that axis labels and values move together. Delay a request beyond two seconds to confirm stale data cannot overwrite a newer chart.
 
 ## 1. Front-end template (ECharts + AJAX polling)
 
@@ -111,3 +121,8 @@ def showapi(request):  ## Display    API returning data
     ret={'name':name,'jq':jq}
     return  HttpResponse(json.dumps(ret))
 ```
+
+## References
+
+- [Dynamic data in Apache ECharts](https://echarts.apache.org/handbook/en/how-to/data/dynamic-data/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1954409)

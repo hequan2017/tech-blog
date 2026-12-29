@@ -1,5 +1,5 @@
 ---
-title: "Day 15: CSS + JavaScript + DOM"
+title: "Front-End Day 15 – CSS Positioning, Timers and DOM Updates"
 date: "2017-03-21 09:29:13"
 category: "python"
 source: "https://blog.51cto.com/hequan/1908641"
@@ -7,29 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> Front-end study notes, day 15: the CSS supplement covers position, opacity,
-> z-index, overflow, the :hover pseudo-class, and background images
-> (background-image / repeat / position); the JavaScript part goes over
-> variable scope, numbers/strings/dictionaries/arrays, functions, and timers,
-> with a small marquee example; the DOM part organizes direct and indirect
-> tag lookups by id/tag/class and three kinds of operations — innerText,
-> className, and checkbox — ending with function examples for a modal dialog,
-> select-all in a table, and multi-level menu switching.
+> Front-end study notes, day 15: the CSS supplement covers position, opacity, z-index, overflow, the :hover pseudo-class, and background images (background-image / repeat / position); the JavaScript part goes over variable scope, numbers/strings/dictionaries/arrays, functions, and timers, with a small marquee example; the DOM part organizes direct and indirect tag lookups by id/tag/class and three kinds of operations — innerText, className, and checkbox — ending with function examples for a modal dialog, select-all in a table, and multi-level menu switching.
 
 > **Technical notes**
 >
-> 1. In the original, `background-p_w_picpath` and `p_w_picpath/4.gif` were
->    escaping errors introduced by the 51cto editor for the word `image`;
->    they have been corrected to `background-image` and `image/4.gif`.
-> 2. Common typos fixed: `fiexd` → `fixed`, `opcity` → `opacity`, `hiddon` →
->    `hidden`, `nextElementtSibling` → `nextElementSibling`, and in the
->    Chinese text "recopy" → "reassign".
-> 3. Passing a string as in `setInterval('func()',500)` is no longer
->    recommended; the modern form is `setInterval(func, 500)`. The discussion
->    of `var` global/local variables follows ES5; from ES6 onward, prefer
->    let/const.
+> 1. In the original, `background-p_w_picpath` and `p_w_picpath/4.gif` were escaping errors introduced by the 51cto editor for the word `image`; they have been corrected to `background-image` and `image/4.gif`.
+> 2. Common typos fixed: `fiexd` → `fixed`, `opcity` → `opacity`, `hiddon` → `hidden`, `nextElementtSibling` → `nextElementSibling`, and in the Chinese text "recopy" → "reassign".
+> 3. Passing a string as in `setInterval('func()',500)` is no longer recommended; the modern form is `setInterval(func, 500)`. The discussion of `var` global/local variables follows ES5; from ES6 onward, prefer let/const.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Open dialog"]
+    B["Timer"]
+    C["Text update"]
+    D["Close dialog"]
+    E["Clear timer"]
+    A --> B
+    B --> C
+    A --> D
+    D --> E
+```
+
+## Practical notes
+
+Open and close the dialog containing the scrolling text several times. If the text speeds up after each opening, check for duplicate timers and clear the active timer when the dialog closes.
 
 ## 1. More CSS
 
@@ -208,3 +213,8 @@ function ChangeMenu(nid){
     current_header.nextElementSibling.classList.remove('hide');
 }
 ```
+
+## References
+
+- [MDN interval timers and cleanup](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1908641)

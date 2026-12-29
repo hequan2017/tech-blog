@@ -1,5 +1,5 @@
 ---
-title: "Simulating Login to a Django Project with CSRF in Python (a JumpServer Example)"
+title: "Sessions and CSRF Validation in Django Login Forms"
 date: "2018-08-20 16:21:13"
 category: "python"
 source: "https://blog.51cto.com/hequan/2162033"
@@ -11,18 +11,40 @@ lang: "en"
 
 > **Technical notes**
 >
-> This applies to the form-based login of the Django 1.x/2.x era; newer JumpServer versions (2.x and later) have switched to REST API + Token/AccessKey authentication, so it is recommended to use the official API directly. The approach of requests plus regex extraction of the CSRF token still works for any Django form-based site.
+> This historical login form is for a locally controlled lab. Keep CSRF protection enabled and exclude sensitive data from logs. Use an authorized integration API in production.
 
 ---
 
-### File Directory
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Local form"]
+    B["Session state"]
+    C["Form token"]
+    D["CSRF check"]
+    E["Accept request"]
+    F["Reject request"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+    D --> F
+```
+
+## Practical notes
+
+Exercise form protection only in a local test application. Compare valid, missing and expired CSRF form tokens using synthetic data. The latter two requests should fail without changing stored records. Keep cookies and tokens out of test logs.
+
+## File Directory
 
 - config.ini
 - jumpserver.py
 
 ---
 
-### config.ini
+## config.ini
 
 ```ini
 [local_environment]
@@ -37,7 +59,7 @@ username = admin
 password = admin
 ```
 
-### jumpserver.py
+## jumpserver.py
 
 ```python
 #!/usr/bin/env python3
@@ -141,3 +163,8 @@ if __name__ == "__main__":
               'date_expired': '2088-08-02'})
     http_request.logout()
 ```
+
+## References
+
+- [Django CSRF protection](https://docs.djangoproject.com/en/5.2/howto/csrf/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2162033)

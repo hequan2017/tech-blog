@@ -1,5 +1,5 @@
 ---
-title: "Adding token authentication to kubectl proxy"
+title: "Limits of a Go Header Check in Front of kubectl proxy"
 date: "2019-09-05 10:35:07"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2435698"
@@ -11,22 +11,33 @@ lang: "en"
 
 > **Technical notes**
 >
-> CentOS 7 reached end of life (EOL) on June 30, 2024; consider migrating to Rocky Linux 9 / AlmaLinux 9 or the domestic openEuler.
->
-> This post was written in 2019 (around the Kubernetes 1.15/1.16 era). `kubectl proxy` still works today with essentially unchanged usage; it still does not support authenticating requests, so the approach of "wrapping another validating proxy layer around it" remains applicable.
->
-> Since Kubernetes 1.24, permanent Token Secrets are no longer auto-generated for ServiceAccounts; when needed, you can use `kubectl create token` to issue short-lived tokens, or manually create a Secret of type `kubernetes.io/service-account-token`.
->
-> The sample code uses the deprecated `ioutil.ReadAll` / `ioutil.NopCloser`; on Go 1.16+, prefer `io.ReadAll` / `io.NopCloser`. The token "1234" is hardcoded in plain text for demonstration only; in production, use a strong random key and enable HTTPS.
+> The proxy uses the cluster identity configured by its operator. A string comparison cannot authenticate individual Kubernetes users. Both example listeners now bind locally for isolated experiments only. Use separate identities and least privilege for multiple users.
 
 ---
 
-> kubectl proxy does not support token-based authentication, so the only option is to wrap another proxy layer that performs the authentication.
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Local request"]
+    B["Go header check"]
+    C["Request denied"]
+    D["Local proxy 8089"]
+    E["API server"]
+    A --> B
+    B --> C
+    B --> D
+    D --> E
+```
+
+## Practical notes
+
+Keep both the Go wrapper and `kubectl proxy` on loopback to avoid sharing control-plane access. With a credential-free local mock upstream, verify that requests with missing or incorrect headers never reach the upstream log. A fixed string cannot identify individual callers for auditing.
 
 ## 1. Start the proxy
 
 ```shell
-kubectl proxy --port=8089 --address=127.0.0.1 --accept-hosts='^*$'  # The latter can be removed; no need to allow all
+kubectl proxy --port=8089 --address=127.0.0.1
 ```
 
 ## 2. Go code for the wrapper proxy
@@ -117,7 +128,7 @@ func (e *EventHandler) ErrorLog(err error) {
 func main() {
    proxy := goproxy.New(goproxy.WithDelegate(&EventHandler{}))
    server := &http.Server{
-      Addr:         ":8000",
+      Addr:         "127.0.0.1:8000",
       Handler:      proxy,
       ReadTimeout:  1 * time.Minute,
       WriteTimeout: 1 * time.Minute,
@@ -129,10 +140,10 @@ func main() {
 }
 ```
 
-Start the wrapper proxy (listens on :8000 by default):
+Start the wrapper proxy (listens on 127.0.0.1:8000 by default):
 
 ```shell
-go run main.go  # start the wrapper proxy, listens on :8000 by default
+go run main.go  # start the wrapper proxy, listens on 127.0.0.1:8000 by default
 ```
 
 ## 3. The two places to modify
@@ -148,3 +159,8 @@ if ctx.Req.Header.Get("token") != "1234" {  // enter your token password here
 ## 4. Making requests
 
 When making a request, add `token: 1234` to the request headers.
+
+## References
+
+- [kubectl proxy addresses and filters](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_proxy/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2435698)

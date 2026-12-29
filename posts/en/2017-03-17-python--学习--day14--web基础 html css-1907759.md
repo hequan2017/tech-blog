@@ -1,5 +1,5 @@
 ---
-title: "python--learning--day14--web basics: html|css"
+title: "Front-End Day 14 – HTML Forms and CSS Layout"
 date: "2017-03-17 21:12:21"
 category: "python"
 source: "https://blog.51cto.com/hequan/1907759"
@@ -14,6 +14,26 @@ lang: "en"
 > The basic HTML/CSS syntax here is still valid today, but the notes are written in an HTML4 style (`<br />` closing tags, `checked="checked"` paired assignment); in HTML5 boolean attributes can simply be written as `checked` or `selected`. The example layout uses `float + margin: 0 auto`, which was the mainstream approach at the time; modern pages mostly replace float with flex/grid layouts, and beginners are better off learning flex directly.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["HTML structure"]
+    B["Form controls"]
+    C["CSS rules"]
+    D["Three-column layout"]
+    E["Usability check"]
+    A --> B
+    A --> D
+    C --> D
+    B --> E
+    D --> E
+```
+
+## Practical notes
+
+Complete the form using only the keyboard and check focus order and label associations. Narrow the viewport and inspect the three columns again. Long text should not obscure controls or clip content.
 
 ## 1. Basic HTML Tags (3.15)
 
@@ -186,3 +206,8 @@ Page layout example (top bar + three-column float):
     <div style="width: 96px;height:30px;border:1px solid green;float: left">3</div>
 </div>
 ```
+
+## References
+
+- [MDN form structure and labels](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1907759)

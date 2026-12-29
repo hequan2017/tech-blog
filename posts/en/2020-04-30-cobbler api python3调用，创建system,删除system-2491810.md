@@ -1,5 +1,5 @@
 ---
-title: "Calling the Cobbler API with Python 3 to Create and Delete Systems"
+title: "Managing Cobbler Systems with Python and XML-RPC"
 date: "2020-04-30 14:32:11"
 category: "python"
 source: "https://blog.51cto.com/hequan/2491810"
@@ -15,7 +15,26 @@ lang: "en"
 
 ---
 
-### Calling the Cobbler API with Python 3 to Create and Delete Systems
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["NIC details"]
+    B["Profile"]
+    C["Cobbler system"]
+    D["Config sync"]
+    E["Provisioning network"]
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Use a VM on an isolated provisioning network and check whether its MAC already belongs to another record. Read the saved system back and compare the interface, IP and profile. Limit cleanup to the record created by this run.
+
+## Calling the Cobbler API with Python 3 to Create and Delete Systems
 
 > You can call the API with a MAC address to create an install task, and delete the task once the installation is done.
 
@@ -26,7 +45,7 @@ import xmlrpc.client
 
 server = 'http://192.168.100.52/cobbler_api'
 user = 'admin'
-password = '123456'
+password = 'EXAMPLE_PASSWORD'
 
 if __name__ == '__main__':
 
@@ -169,3 +188,8 @@ if __name__ == '__main__':
     # print(out)
     # del system
 ```
+
+## References
+
+- [Cobbler system management API](https://cobbler.readthedocs.io/en/latest/code-autodoc/cobbler.html#module-cobbler.api)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2491810)

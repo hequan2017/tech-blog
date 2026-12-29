@@ -1,5 +1,5 @@
 ---
-title: "Deploying the Latest k8s ingress-nginx 0.25.1 with Examples"
+title: "Testing NodePort Routing with ingress-nginx 0.25.1"
 date: "2019-08-26 14:27:23"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2432608"
@@ -7,28 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post documents the process and examples for deploying ingress-nginx
-> 0.25.1 on a Kubernetes cluster: downloading the official mandatory.yaml and
-> using sed to replace image references with a China-based registry, exposing
-> ports 32080/32443 through a NodePort Service, and scaling up controller
-> replicas; it then demonstrates Layer-7 routing with the myapp
-> Deployment + Service + Ingress trio, verifying access via the NodePort after
-> pointing the client hosts file to the node IP.
+> This post documents the process and examples for deploying ingress-nginx 0.25.1 on a Kubernetes cluster: downloading the official mandatory.yaml and using sed to replace image references with a China-based registry, exposing ports 32080/32443 through a NodePort Service, and scaling up controller replicas; it then demonstrates Layer-7 routing with the myapp Deployment + Service + Ingress trio, verifying access via the NodePort after pointing the client hosts file to the node IP.
 
 > **Technical notes**
 >
-> - ingress-nginx 0.25.1 dates from 2019, and `mandatory.yaml` is now
->   obsolete: newer versions (controller v1.x) use the official `deploy.yaml`
->   or a Helm installation instead.
-> - The Ingress in this post uses `extensions/v1beta1`, an API deprecated in
->   Kubernetes 1.16 and removed since 1.22; new clusters should use
->   `networking.k8s.io/v1` instead.
-> - quay.io images are hard to pull from within China. The registry prefix in
->   the sed replacement was truncated in the original text and has been
->   completed as `registry.aliyuncs.com/google_containers`, following common
->   practice in China.
+> The installation section records a 2019 controller. Community ingress-nginx retired in March 2026. Do not reuse this installation manifest for a new deployment. The application’s Ingress now shows `networking.k8s.io/v1` for migration and may not work on the original cluster.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Client hostname"]
+    B["NodePort"]
+    C["Ingress controller"]
+    D["Ingress rule"]
+    E["myapp Service"]
+    F["NGINX Pod"]
+    A --> B
+    B --> C
+    D --> C
+    C --> E
+    E --> F
+```
+
+## Practical notes
+
+After mapping the test hostname to a node, use HTTP port `32080`. A successful connection to the default site suggests comparing the Host header with `myapp.hequan.com`. If the rule matches but has no backend, compare the Service selector with Pod labels.
 
 ## 1. Overview
 
@@ -40,12 +46,9 @@ based on HTTP headers, paths, and more.
 
 ## 2. Deployment
 
-Download and replace the image registry (the sed target prefix was truncated
-in the original and completed per common usage):
+The original download URL no longer works. This historical image substitution assumes a local archived copy of `mandatory.yaml`.
 
 ```shell
-wget https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/mandatory.yaml
-
 sed -i 's#quay.io/kubernetes-ingress-controller/nginx-ingress-controller#registry.aliyuncs.com/google_containers/nginx-ingress-controller#g' mandatory.yaml
 ```
 
@@ -145,22 +148,24 @@ ingress-myapp.yaml (the host and path values were missing in the original,
 completed per the example):
 
 ```yaml
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-myapp
   namespace: default
-  annotations:
-    kubernetes.io/ingress.class: "nginx"
 spec:
+  ingressClassName: nginx
   rules:
   - host: myapp.hequan.com
     http:
       paths:
       - path: /
+        pathType: Prefix
         backend:
-          serviceName: myapp
-          servicePort: 80
+          service:
+            name: myapp
+            port:
+              number: 80
 ```
 
 Create and verify:
@@ -177,3 +182,8 @@ Modify the client hosts file (node IP):
 ```
 
 Browse to `http://myapp.hequan.com:32080`
+
+## References
+
+- [Ingress NGINX retirement and migration](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2432608)

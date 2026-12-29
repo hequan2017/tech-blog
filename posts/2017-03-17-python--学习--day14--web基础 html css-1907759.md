@@ -1,5 +1,5 @@
 ---
-title: "python--学习--day14--web基础:html|css"
+title: "前端学习笔记 Day 14：HTML 表单与 CSS 布局"
 date: "2017-03-17 21:12:21"
 category: "python"
 source: "https://blog.51cto.com/hequan/1907759"
@@ -13,6 +13,26 @@ source: "https://blog.51cto.com/hequan/1907759"
 > HTML/CSS 基础语法至今通用，但笔记写法偏 HTML4 风格（`<br />` 闭合、`checked="checked"` 成对赋值），HTML5 中布尔属性直接写 `checked`、`selected` 即可。示例布局用 `float + margin: 0 auto` 是当年主流做法，现代页面多以 flex/grid 布局替代 float，初学建议直接学 flex。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["HTML 结构"]
+    B["表单控件"]
+    C["CSS 规则"]
+    D["三栏布局"]
+    E["可用性检查"]
+    A --> B
+    A --> D
+    C --> D
+    B --> E
+    D --> E
+```
+
+## 实践要点
+
+只用键盘完成一次表单填写，检查焦点顺序和标签与输入框的关联。缩窄窗口后再次检查三栏布局，确认长文本不会遮住按钮或造成内容截断。
 
 ## 1. HTML 基础标签（3.15）
 
@@ -186,3 +206,8 @@ display: inline-block;  /* 具有 inline：默认自己有多少占多少；
     <div style="width: 96px;height:30px;border:1px solid green;float: left">3</div>
 </div>
 ```
+
+## 参考资料
+
+- [MDN 表单结构与标签](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form)
+- [51CTO 原文](https://blog.51cto.com/hequan/1907759)

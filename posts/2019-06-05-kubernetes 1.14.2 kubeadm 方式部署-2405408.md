@@ -1,5 +1,5 @@
 ---
-title: "kubernetes 1.14.2  kubeadm 方式部署"
+title: "用 kubeadm 部署 Kubernetes 1.14.2 三节点集群"
 date: "2019-06-05 15:43:40"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2405408"
@@ -10,9 +10,29 @@ source: "https://blog.51cto.com/hequan/2405408"
 
 > **技术备注**
 >
-> Kubernetes 1.14 是 2019 年 3 月发布的版本，早已停止维护。几个重要变化：① K8s 1.24 起移除了 dockershim，默认容器运行时为 containerd，不再需要装 Docker；② 文中阿里云的 kubernetes-el7 yum 源已失效，现官方源为 pkgs.k8s.io（按 minor 版本分仓库）；③ 手动 retag gcr.io 镜像的做法已被 `kubeadm config images pull --image-repository` 或镜像代理取代；④ flannel v0.10 的 CNI 配置写法与现在差异较大，新集群更常用 Calico 或 Cilium；⑤ CentOS 7 已于 2024-06-30 EOL。
+> Kubernetes 1.14 与 CentOS 7 已停止维护。本例保留旧版镜像、网络和软件包流程。Kubernetes 1.24 移除了内置 dockershim，新部署按官方支持范围选用 CRI 运行时与相应版本的软件源，保留主机防火墙和签名检查。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["镜像预拉取"]
+    B["kubeadm 初始化"]
+    C["工作节点一"]
+    D["工作节点二"]
+    E["Flannel 网络"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> E
+```
+
+## 实践要点
+
+三台主机分别核对主机名与 `192.168.100.111` 的解析和连通性。若工作节点已注册却仍为 `NotReady`，先确认 Flannel 是否在对应节点启动。节点就绪后再用分布在两台工作节点的测试 Pod 验证网络。
 
 ### kubernetes 1.14.2  kubeadm方式部署
 
@@ -133,7 +153,7 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 Then you can join any number of worker nodes by running the following on each as root:
 
 ## node 节点执行
-kubeadm join 192.168.100.111:6443 --token ws2hxe.zeq9skej2ppjx4ip \
+kubeadm join 192.168.100.111:6443 --token "${JOIN_TOKEN}" \
     --discovery-token-ca-cert-hash sha256:abf8f2694f738fcd199aa5bbf99491b0f9248b3750b1df7ba47450bbe9a75f81
 ```
 
@@ -169,3 +189,8 @@ k8s-node2    Ready    <none>   46m   v1.14.2
 ```
 
 ---
+
+## 参考资料
+
+- [kubeadm 集群部署流程](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2405408)

@@ -1,5 +1,5 @@
 ---
-title: "python  aiohttp  asyncio  异步请求"
+title: "用 aiohttp 和 asyncio 处理异步 HTTP 请求"
 date: "2018-08-03 16:40:39"
 category: "python"
 source: "https://blog.51cto.com/hequan/2154170"
@@ -13,6 +13,27 @@ source: "https://blog.51cto.com/hequan/2154170"
 > aiohttp 3.x 写法至今通用，但注意 Python 3.10 起 `asyncio.get_event_loop()` 在无运行循环时会告警，推荐改用 `asyncio.run()`；aiohttp 3.9+ 中超时建议用 `aiohttp.ClientTimeout` 对象而不是裸数字。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["异步任务"]
+    B["共享会话"]
+    C["连接池"]
+    D["HTTP 请求"]
+    E["响应流"]
+    F["超时处理"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## 实践要点
+
+让本地测试服务分别返回小响应、分块大响应和延迟响应。记录首字节耗时、累计读取字节数和超时位置，检查一个请求超时后其他任务仍能正常结束并释放连接。
 
 转自：https://github.com/xianhu/LearnPython（原文链接已失效，这里补全为 GitHub 项目地址）
 
@@ -133,3 +154,8 @@ loop.close()
 # conn = aiohttp.TCPConnector(limit=30)
 # conn = aiohttp.TCPConnector(limit=None)
 ```
+
+## 参考资料
+
+- [aiohttp 异步客户端指南](https://docs.aiohttp.org/en/stable/client_quickstart.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/2154170)

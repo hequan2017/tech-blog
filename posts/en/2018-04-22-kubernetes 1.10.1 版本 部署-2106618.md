@@ -1,5 +1,5 @@
 ---
-title: "Kubernetes 1.10.1 Deployment"
+title: "Installing Kubernetes 1.10.1 Binaries and Certificates on Three Nodes"
 date: "2018-04-22 22:43:01"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2106618"
@@ -11,9 +11,30 @@ lang: "en"
 
 > **Technical notes**
 >
-> Kubernetes 1.10 is a 2018 release; manual binary deployment is now essentially only used for learning the fundamentals — for production use kubeadm, kops, or a managed cluster from your cloud provider. Much of this post is outdated: `--insecure-port` was removed in 1.20; `--experimental-bootstrap-kubeconfig` graduated into `--bootstrap-kubeconfig`; the `graph` key in docker's daemon.json became `data-root`; since K8s 1.24 the default runtime is containerd rather than Docker; flannel's etcd v2 API (`/coreos.com/network`) is also deprecated — flannel now runs as a DaemonSet with kube-subnet-mgr. CentOS 7 reached end of life (EOL) on June 30, 2024.
+> This Kubernetes 1.10 and CentOS 7 walkthrough illustrates component dependencies. The old insecure API port, etcd v2 network configuration and built-in dockershim are unsuitable for new deployments. Use a supported installation process, CRI runtime and verified TLS identities.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Private CA"]
+    B["etcd cluster"]
+    C["API server"]
+    D["kubelet CSR"]
+    E["Identity check"]
+    F["Node registration"]
+    A --> C
+    B --> C
+    D --> C
+    C --> E
+    E --> F
+```
+
+## Practical notes
+
+Match each pending certificate request’s identity, node name and purpose against the provisioning inventory. Approve only verified requests, then confirm registration and readiness. Repeated requests warrant checking whether kubelet can persist and read the issued credentials.
 
 ### Kubernetes Components
 
@@ -648,7 +669,7 @@ EOF
 cat <<EOF >/usr/lib/systemd/system/kube-apiserver.service
 [Unit]
 Description=Kubernetes API Server
-Documentation=https:///kubernetes/kubernetes
+Documentation=https://github.com/kubernetes/kubernetes
 
 [Service]
 EnvironmentFile=-/opt/kubernetes/cfg/kube-apiserver
@@ -689,7 +710,7 @@ EOF
 cat <<EOF >/usr/lib/systemd/system/kube-controller-manager.service
 [Unit]
 Description=Kubernetes Controller Manager
-Documentation=https:///kubernetes/kubernetes
+Documentation=https://github.com/kubernetes/kubernetes
 
 [Service]
 EnvironmentFile=-/opt/kubernetes/cfg/kube-controller-manager
@@ -723,7 +744,7 @@ EOF
 cat <<EOF >/usr/lib/systemd/system/kube-scheduler.service
 [Unit]
 Description=Kubernetes Scheduler
-Documentation=https:///kubernetes/kubernetes
+Documentation=https://github.com/kubernetes/kubernetes
 
 [Service]
 EnvironmentFile=-/opt/kubernetes/cfg/kube-scheduler
@@ -892,3 +913,8 @@ kubectl get node
 ```
 
 ---
+
+## References
+
+- [Kubelet TLS bootstrapping](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2106618)

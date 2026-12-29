@@ -1,5 +1,5 @@
 ---
-title: "Python3 Django 2.0 Field Encryption/Decryption with AES"
+title: "Storing Sensitive Django Fields with AES and Fernet – Legacy Examples"
 date: "2017-12-26 17:40:05"
 category: "python"
 source: "https://blog.51cto.com/hequan/2054844"
@@ -7,27 +7,35 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post provides two reversible encryption/decryption implementations for
-> sensitive Django model fields: for Python 3.5 and earlier, use AES in CBC
-> mode via pycrypto, wrapped in an AESCipher class with built-in padding
-> (pad/unpad) and base64 encoding; from Python 3.6 on, switch to Fernet
-> symmetric encryption from the cryptography library, with two functions
-> encrypt_p / decrypt_p that can be used directly to encrypt fields such as
-> passwords before storing them and restore them after reading.
+> Two legacy Django experiments illustrate AES-CBC and Fernet for recoverable business fields. Use Django’s password hashing mechanism for sign-in credentials.
 
 > **Technical notes**
 >
-> - pycrypto has long been unmaintained; consider switching to its compatible
->   fork `pycryptodome` (`pip install pycryptodome`; the `from Crypto...`
->   import style stays the same).
-> - Django 2.0 reached end of life in April 2019, and Python 3.5 / 3.6 are
->   both EOL as well.
-> - The Fernet key hardcoded in the source is for demonstration only; in
->   production it should go into environment variables or a configuration
->   center. Django's built-in `django.core.signing` can also be used for
->   reversible field encryption.
+> The old pycrypto dependency and fixed sample keys are for historical study. Protect sensitive fields with a maintained authenticated encryption library and separate key management. `django.core.signing` checks integrity without keeping data confidential.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Business field"]
+    B["Key manager"]
+    C["Encryption library"]
+    D["Stored ciphertext"]
+    E["Authorized read"]
+    F["Recovered value"]
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    B --> F
+```
+
+## Practical notes
+
+Round-trip synthetic business fields containing Unicode, an empty string and multiple lines. Verify that the recovered values match exactly. Log only case IDs and outcomes, keeping keys, plaintext and recoverable samples out of logs.
 
 ## 1. Python 3.5 and earlier: pycrypto + AES
 
@@ -103,3 +111,9 @@ def  decrypt_p(password):
         p2 = token.decode()
         return p2
 ```
+
+## References
+
+- [Django password management](https://docs.djangoproject.com/en/5.2/topics/auth/passwords/)
+- [What Django signing protects](https://docs.djangoproject.com/en/5.2/topics/signing/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2054844)

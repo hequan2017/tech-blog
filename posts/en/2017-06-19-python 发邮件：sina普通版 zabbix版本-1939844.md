@@ -1,5 +1,5 @@
 ---
-title: "Sending Email with Python: Sina Basic Version | Zabbix Version"
+title: "Sending SMTP Mail and Zabbix Alerts with Python"
 date: "2017-06-19 15:59:49"
 category: "python"
 source: "https://blog.51cto.com/hequan/1939844"
@@ -7,28 +7,33 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post presents two snippets that send email through Sina Mail's
-> SMTP_SSL (port 465) using the Python standard library smtplib. The first
-> is a minimal Sina basic version: a function that, once logged in, sends a
-> plain-text email. The second builds on it by adding try/except to report
-> whether the send succeeded, and switches to sys.argv to receive the
-> recipient, subject, and content as three arguments, so it can be placed
-> directly in the Zabbix alert script directory and invoked by alert actions
-> as a media-type script.
+> This post presents two snippets that send email through Sina Mail's SMTP_SSL (port 465) using the Python standard library smtplib. The first is a minimal Sina basic version: a function that, once logged in, sends a plain-text email. The second builds on it by adding try/except to report whether the send succeeded, and switches to sys.argv to receive the recipient, subject, and content as three arguments, so it can be placed directly in the Zabbix alert script directory and invoked by alert actions as a media-type script.
 
 > **Technical notes**
 >
-> Two timeliness reminders: Sina Mail now requires enabling the SMTP service
-> in the web settings and using an "authorization code" instead of the login
-> password as the pwd argument. The SMTP server address in
-> `host_server = ''` was eaten by the editor when the original post was
-> published and has been filled in as `smtp.sina.com` (SSL port 465)
-> according to Sina's official documentation. For Zabbix 3.4+, the alert
-> script directory is usually /usr/lib/zabbix/alertscripts or
-> share/zabbix/alertscripts under the installation directory, depending on
-> how Zabbix was installed.
+> Two timeliness reminders: Sina Mail now requires enabling the SMTP service in the web settings and using an "authorization code" instead of the login password as the pwd argument. The SMTP server address in `host_server = ''` was eaten by the editor when the original post was published and has been filled in as `smtp.sina.com` (SSL port 465) according to Sina's official documentation. For Zabbix 3.4+, the alert script directory is usually /usr/lib/zabbix/alertscripts or share/zabbix/alertscripts under the installation directory, depending on how Zabbix was installed.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Zabbix alert"]
+    B["Recipient arguments"]
+    C["Message body"]
+    D["SMTP server"]
+    E["Exit status"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Use an SMTP stub that alternately accepts and rejects mail. Check the order of the Zabbix recipient, subject and body arguments. A rejection should produce a failing exit status and a log entry containing only the error category.
 
 ## 1. Sina Basic Version
 
@@ -95,3 +100,8 @@ if __name__ == "__main__":
     #send_mail("hequan2011","password","hequan2011@sina.com","title",'content')
     send_mail("hequan2011", "密码", sys.argv[1], sys.argv[2], sys.argv[3])
 ```
+
+## References
+
+- [Zabbix alert scripts](https://www.zabbix.com/documentation/current/en/manual/config/notifications/media/script)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1939844)

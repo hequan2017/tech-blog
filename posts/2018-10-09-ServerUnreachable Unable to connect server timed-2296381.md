@@ -1,5 +1,5 @@
 ---
-title: "ServerUnreachable Unable to connect server: timed"
+title: "排查阿里云 ECS 创建请求的 ServerUnreachable 超时"
 date: "2018-10-09 16:57:59"
 category: "python"
 source: "https://blog.51cto.com/hequan/2296381"
@@ -10,9 +10,29 @@ source: "https://blog.51cto.com/hequan/2296381"
 
 > **技术备注**
 >
-> 该问题针对旧版 aliyun-python-sdk；新版阿里云 V2 SDK 已支持通过 `config.connect_timeout` / `read_timeout` 配置超时，且有自动重试机制，一般不再需要手动处理。文中 `timeout=30` 的用法在旧版 core 中仍有效。
+> 文中的 `timeout=30` 属于旧版 SDK 示例。迁移时分别核对连接超时、读取超时和重试配置，创建资源前还要明确如何处理结果未知的请求。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["创建请求"]
+    B["连接超时"]
+    C["响应超时"]
+    D["订单与实例核对"]
+    E["重试决策"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+创建请求超时后，服务端可能已经受理。保存请求标识和发起时间，先核对目标地域中的实例及订单状态，再决定是否重试，并分别记录建立连接和等待响应的耗时。
 
 阿里云 创建主机
 报错:
@@ -32,3 +52,7 @@ SDK.ServerUnreachable Unable to connect server: timed out
 createclt = client.AcsClient(self.AccessKeyId, self.AccessKeySecret, region_id, timeout=30)
 ```
 
+## 参考资料
+
+- [阿里云 Python SDK 超时配置](https://help.aliyun.com/zh/sdk/developer-reference/configure-a-timeout-period)
+- [51CTO 原文](https://blog.51cto.com/hequan/2296381)

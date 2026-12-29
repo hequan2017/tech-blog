@@ -1,5 +1,5 @@
 ---
-title: "Deploying kubernetes-dashboard"
+title: "Legacy Kubernetes Dashboard Deployment and Local Access"
 date: "2022-07-05 10:15:57"
 category: "python"
 source: "https://blog.51cto.com/hequan/5442988"
@@ -7,23 +7,39 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post demonstrates a quick deployment of Kubernetes Dashboard v2.6.0 and how to access it: install it via the official recommended.yaml, map the Dashboard service to local port 8080 with port-forward, and obtain the login token from the admin-user Secret.
->
+> The original post covered Kubernetes Dashboard v2.6.0. The example below focuses on local access to an existing legacy test installation.
+
 > **Technical notes**
 >
-> Dashboard v2.6.0 only supports Kubernetes 1.21-1.25; the latest releases have moved to a standalone Helm chart. The port-forward approach is suitable only for local debugging; in production, use Ingress + TLS or NodePort combined with firewall rules.
+> Kubernetes marks Dashboard as deprecated and unmaintained. Avoid new deployments of the legacy manifest and keep the management interface private. Use short-lived credentials with minimal permissions for existing instances.
 
 ---
 
-```shell
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.6.0/aio/deploy/recommended.yaml
+## Architecture and flow
 
-
- kubectl get svc,pods  -n kubernetes-dashboard
-
-kubectl -n kubernetes-dashboard describe secret $(kubectl -n kubernetes-dashboard get secret | grep admin-user | awk '{print $1}')
-
-kubectl port-forward -n kubernetes-dashboard --address 0.0.0.0 service/kubernetes-dashboard 8080:443
-
-https://access
+```mermaid
+flowchart LR
+    A["Local browser"]
+    B["Loopback port 8080"]
+    C["Service port 443"]
+    D["Dashboard Pod"]
+    A --> B
+    B --> C
+    C --> D
 ```
+
+## Practical notes
+
+Check the service name and port in the namespace first. Open `https://127.0.0.1:8080/` on the same machine, verify the listener is bound only to loopback, and stop forwarding when finished.
+
+## Inspect the legacy service and forward it to localhost
+
+```shell
+kubectl get svc,pods -n kubernetes-dashboard
+kubectl port-forward -n kubernetes-dashboard --address 127.0.0.1 service/kubernetes-dashboard 8080:443
+```
+
+## References
+
+- [Kubernetes Dashboard maintenance status](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/5442988)

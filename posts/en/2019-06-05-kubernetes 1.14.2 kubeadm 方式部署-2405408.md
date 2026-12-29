@@ -1,5 +1,5 @@
 ---
-title: "Kubernetes 1.14.2 Deployment with kubeadm"
+title: "A Three-Node Kubernetes 1.14.2 Cluster with kubeadm"
 date: "2019-06-05 15:43:40"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2405408"
@@ -11,9 +11,29 @@ lang: "en"
 
 > **Technical notes**
 >
-> Kubernetes 1.14 was released in March 2019 and is long out of maintenance. Several important changes since then: (1) Starting with K8s 1.24, dockershim was removed and the default container runtime is containerd, so Docker no longer needs to be installed; (2) the Aliyun kubernetes-el7 yum repository referenced in this post is no longer available; the official repository is now pkgs.k8s.io (with separate repositories per minor version); (3) the practice of manually retagging gcr.io images has been superseded by `kubeadm config images pull --image-repository` or an image proxy; (4) the CNI configuration style of flannel v0.10 differs considerably from today's; newer clusters more commonly use Calico or Cilium; (5) CentOS 7 reached EOL on 2024-06-30.
+> Kubernetes 1.14 and CentOS 7 are out of support. These image, networking and package steps describe a historical setup. Kubernetes 1.24 removed built-in dockershim. Select a compatible CRI runtime and versioned package repository while retaining firewall and signature checks.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Image preload"]
+    B["kubeadm init"]
+    C["Worker 1"]
+    D["Worker 2"]
+    E["Flannel network"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> E
+```
+
+## Practical notes
+
+Verify hostnames and connectivity to `192.168.100.111` from all three hosts. If a worker has registered but remains `NotReady`, check Flannel on that specific node. Once ready, test traffic between Pods on the two different workers.
 
 ### Kubernetes 1.14.2 Deployment with kubeadm
 
@@ -134,7 +154,7 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 Then you can join any number of worker nodes by running the following on each as root:
 
 ## Run on the nodes
-kubeadm join 192.168.100.111:6443 --token ws2hxe.zeq9skej2ppjx4ip \
+kubeadm join 192.168.100.111:6443 --token "${JOIN_TOKEN}" \
     --discovery-token-ca-cert-hash sha256:abf8f2694f738fcd199aa5bbf99491b0f9248b3750b1df7ba47450bbe9a75f81
 ```
 
@@ -170,3 +190,8 @@ k8s-node2    Ready    <none>   46m   v1.14.2
 ```
 
 ---
+
+## References
+
+- [Creating a kubeadm cluster](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2405408)

@@ -1,5 +1,5 @@
 ---
-title: "Kubernetes WebSSH Management (Developed with Django, Implemented via the K8s API)"
+title: "A WebSSH Terminal with Django Channels and the Kubernetes API"
 date: "2019-06-10 17:30:35"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2406980"
@@ -15,17 +15,43 @@ lang: "en"
 
 ---
 
-### Project URL
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Browser terminal"]
+    B["Django Channels"]
+    C["Access checks"]
+    D["Kubernetes API"]
+    E["Target container"]
+    F["Audit events"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    C --> F
+```
+
+## Practical notes
+
+Recheck authorization for the user, namespace, Pod and container at the start of every session. Verify server-side denial for a test account without terminal access and close the backend stream when the browser disconnects. Audit session IDs and timestamps without capturing typed passwords.
+
+## Project URL
 
 > https://github.com/hequan2017/seal/
 
-### Demo
+## Demo
 
 ![Pod list page of the WebSSH management console](../assets/2406980/01_2237982917e751bc6099ba36cca1ca66.jpg)
 
 ![Terminal running commands inside a container via WebSSH](../assets/2406980/02_e1333df55574b0501ae37675b3ef1ff1.jpg)
 
-### Description
+## Description
 
 > Mainly built with django+channels
 > Calls the k8s api directly to execute commands
+
+## References
+
+- [Kubernetes auditing](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2406980)

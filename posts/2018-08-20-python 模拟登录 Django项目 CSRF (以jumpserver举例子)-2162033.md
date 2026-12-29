@@ -1,5 +1,5 @@
 ---
-title: "python 模拟登录 Django项目 CSRF (以jumpserver举例子)"
+title: "Django 表单登录中的会话与 CSRF 校验"
 date: "2018-08-20 16:21:13"
 category: "python"
 source: "https://blog.51cto.com/hequan/2162033"
@@ -10,18 +10,40 @@ source: "https://blog.51cto.com/hequan/2162033"
 
 > **技术备注**
 >
-> 适用于 Django 1.x/2.x 时代的表单登录方式；JumpServer 新版本（2.x 以后）已改为 REST API + Token/AccessKey 认证，建议直接用其官方 API。requests + 正则提取 CSRF token 的思路对任何 Django 表单站点仍然有效。
+> 该记录仅适用于自建实验环境中的历史登录表单。请保留 CSRF 防护，避免在日志里输出敏感数据。生产系统应使用正式授权的集成接口。
 
 ---
 
-### 文件目录
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["本地表单"]
+    B["会话状态"]
+    C["表单令牌"]
+    D["CSRF 检查"]
+    E["允许请求"]
+    F["拒绝请求"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+    D --> F
+```
+
+## 实践要点
+
+仅在自建测试应用中验证表单保护。用模拟数据对比有效、缺失和过期的 CSRF 表单令牌，后两种请求应被拒绝且数据库保持不变。测试日志中不记录会话 Cookie 或令牌。
+
+## 文件目录
 
 - config.ini
 - jumpserver.py
 
 ---
 
-### config.ini
+## config.ini
 
 ```ini
 [local_environment]
@@ -36,7 +58,7 @@ username = admin
 password = admin
 ```
 
-### jumpserver.py
+## jumpserver.py
 
 ```python
 #!/usr/bin/env python3
@@ -140,3 +162,8 @@ if __name__ == "__main__":
               'date_expired': '2088-08-02'})
     http_request.logout()
 ```
+
+## 参考资料
+
+- [Django CSRF 防护](https://docs.djangoproject.com/en/5.2/howto/csrf/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2162033)

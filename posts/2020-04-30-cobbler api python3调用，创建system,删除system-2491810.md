@@ -1,5 +1,5 @@
 ---
-title: "cobbler api python3调用，创建system,删除system"
+title: "用 Python 调用 Cobbler XML-RPC 管理装机记录"
 date: "2020-04-30 14:32:11"
 category: "python"
 source: "https://blog.51cto.com/hequan/2491810"
@@ -14,7 +14,26 @@ source: "https://blog.51cto.com/hequan/2491810"
 
 ---
 
-### cobbler api python3调用，创建system,删除system
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["网卡信息"]
+    B["装机配置"]
+    C["Cobbler 系统记录"]
+    D["配置同步"]
+    E["装机网络"]
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+先在隔离的装机网络里用虚拟机测试，创建前核对 MAC 是否已绑定其他记录。保存后回读 system，逐项对照网卡、IP 和 profile，清理时仅处理本次创建的记录。
+
+## cobbler api python3调用，创建system,删除system
 
 > 可以根据mac 地址 调用API 创建任务，安装完成之后，再把任务删除掉。
 
@@ -25,7 +44,7 @@ import xmlrpc.client
 
 server = 'http://192.168.100.52/cobbler_api'
 user = 'admin'
-password = '123456'
+password = 'EXAMPLE_PASSWORD'
 
 if __name__ == '__main__':
 
@@ -168,3 +187,8 @@ if __name__ == '__main__':
     # print(out)
     # del system
 ```
+
+## 参考资料
+
+- [Cobbler 系统管理接口](https://cobbler.readthedocs.io/en/latest/code-autodoc/cobbler.html#module-cobbler.api)
+- [51CTO 原文](https://blog.51cto.com/hequan/2491810)

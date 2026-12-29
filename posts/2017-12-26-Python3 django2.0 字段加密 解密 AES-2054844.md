@@ -1,26 +1,40 @@
 ---
-title: "Python3  django2.0  字段加密 解密 AES"
+title: "Django 敏感字段存储：AES 与 Fernet 历史示例"
 date: "2017-12-26 17:40:05"
 category: "python"
 source: "https://blog.51cto.com/hequan/2054844"
 ---
 > **内容介绍**
 >
-> 本文提供 Django 模型敏感字段的两套可逆加解密实现：Python 3.5 及以前
-> 使用 pycrypto 的 AES CBC 模式，封装 AESCipher 类，自带补位（pad/unpad）
-> 与 base64 编码；Python 3.6 起改用 cryptography 库的 Fernet 对称加密，
-> 给出 encrypt_p / decrypt_p 两个函数，可直接用于密码等字段入库前加密、
-> 读出后还原。
+> 本文保留早期 Django 项目中使用 AES-CBC 和 Fernet 处理可恢复业务字段的两份实验记录。登录密码应使用 Django 的密码哈希机制。
 
 > **技术备注**
 >
-> - pycrypto 早已停止维护，建议改装其兼容分支 `pycryptodome`
->   （`pip install pycryptodome`，`from Crypto...` 导入方式不变）。
-> - Django 2.0 已于 2019 年 4 月停止支持，Python 3.5 / 3.6 也均已 EOL。
-> - 文中 Fernet 密钥硬编码在源码里仅作演示，生产环境应放入环境变量或
->   配置中心；另 Django 自带 `django.core.signing` 亦可做可逆字段加密。
+> 旧版 pycrypto 与硬编码密钥仅用于理解历史实现。实际敏感数据应使用受维护的认证加密库和独立密钥管理。`django.core.signing` 用于验证完整性，不能提供内容保密性。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["业务字段"]
+    B["密钥管理"]
+    C["受管加密库"]
+    D["密文字段"]
+    E["授权读取"]
+    F["恢复原值"]
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    B --> F
+```
+
+## 实践要点
+
+只用虚构业务字段做往返测试，包含中文、空字符串和多行文本，并确认解密结果与输入逐字一致。日志只记用例编号和成功状态，密钥、明文和可解密样本均不进入日志。
 
 ## 1. Python 3.5 及以前：pycrypto + AES
 
@@ -96,3 +110,9 @@ def  decrypt_p(password):
         p2 = token.decode()
         return p2
 ```
+
+## 参考资料
+
+- [Django 密码管理](https://docs.djangoproject.com/en/5.2/topics/auth/passwords/)
+- [Django 数据签名的用途](https://docs.djangoproject.com/en/5.2/topics/signing/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2054844)

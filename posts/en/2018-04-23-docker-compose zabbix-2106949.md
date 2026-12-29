@@ -1,5 +1,5 @@
 ---
-title: "docker-compose  zabbix"
+title: "Deploying a Four-Service Zabbix Stack with Docker Compose"
 date: "2018-04-23 19:33:56"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2106949"
@@ -7,28 +7,32 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post presents a docker-compose setup that brings up a complete Zabbix
-> monitoring stack in one go: four services — mysql-server (5.7, utf8 charset),
-> zabbix-server-mysql (10051), zabbix-web-nginx-mysql (port 80, Asia/Shanghai
-> timezone) and zabbix-agent (10050) — interconnected over a self-created
-> bridge network, along with the environment variables and data volume mounts
-> configured for each service.
+> This post presents a docker-compose setup that brings up a complete Zabbix monitoring stack in one go: four services — mysql-server (5.7, utf8 charset), zabbix-server-mysql (10051), zabbix-web-nginx-mysql (port 80, Asia/Shanghai timezone) and zabbix-agent (10050) — interconnected over a self-created bridge network, along with the environment variables and data volume mounts configured for each service.
 
 > **Technical notes**
 >
-> - The Docker and Kubernetes ecosystem evolves quickly; newer Kubernetes
->   versions use containerd as the default runtime, so adapt accordingly.
-> - The `version` field is deprecated in Compose V2 and can simply be omitted;
->   `links` has also been officially deprecated — within the same custom
->   network, services can reach each other by service name (e.g., mysql-server).
-> - mysql:5.7 reached EOL in October 2023; for the official Zabbix images,
->   it is recommended to pin a version tag instead of latest, to avoid
->   database schema incompatibilities after upgrades.
-> - In this post, DB_SERVER_HOST is hard-coded to the host IP 172.31.180.21;
->   change it in sync when switching environments (or replace it with the
->   service name).
+> This historical Compose file uses MySQL 5.7 and old Zabbix image conventions. Pin compatible releases and use independent credentials for a real deployment. The database address now uses the Compose service name and passwords come from the deployment environment.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Browser"]
+    B["Zabbix Web"]
+    C["MySQL"]
+    D["Zabbix server"]
+    E["Zabbix agent"]
+    A --> B
+    B --> C
+    D --> C
+    E --> D
+```
+
+## Practical notes
+
+Point both the web frontend and server at the same `mysql-server` database. If the UI works but metrics are stale, match the agent hostname `monitor` with the registered host and check connection direction and ports for the selected collection mode. Verify ingestion using the latest value’s timestamp.
 
 ## 1. docker-compose.yml
 
@@ -47,10 +51,10 @@ services:
       - /data/mysql5721/data:/var/lib/mysql
     command: --character-set-server=utf8
     environment:
-      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?required}"
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: zabbix
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?required}"
 
   zabbix-web-nginx-mysql:
     hostname: zabbix-web-nginx-mysql
@@ -64,11 +68,11 @@ services:
     ports:
       - 80:80
     environment:
-      DB_SERVER_HOST: 172.31.180.21
+      DB_SERVER_HOST: mysql-server
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: zabbix
-      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?required}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?required}"
       ZBX_SERVER_NAME: web-name
       PHP_TZ: Asia/Shanghai
 
@@ -83,11 +87,11 @@ services:
     ports:
       - 10051:10051
     environment:
-      DB_SERVER_HOST: 172.31.180.21
+      DB_SERVER_HOST: mysql-server
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: zabbix
-      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?required}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?required}"
       ZBX_AGENT: zabbix-agent
 
 
@@ -112,3 +116,8 @@ networks:
     driver_opts:
       com.docker.network.enable_ipv6: "false"
 ```
+
+## References
+
+- [Deploying Zabbix with containers](https://www.zabbix.com/documentation/current/en/manual/installation/containers)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2106949)

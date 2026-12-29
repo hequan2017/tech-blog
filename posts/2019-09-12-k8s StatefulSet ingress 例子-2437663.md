@@ -1,24 +1,39 @@
 ---
-title: "k8s  StatefulSet ingress 例子"
+title: "StatefulSet 独立存储与 Ingress 访问示例"
 date: "2019-09-12 11:52:40"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2437663"
 ---
 > **内容介绍**
 >
-> 本文用 Nginx 示例演示 Kubernetes StatefulSet 的典型写法：
-> 先定义 Headless Service（clusterIP: None），再创建两个副本的 web 应用；
-> 通过 volumeClaimTemplates 为每个 Pod 分配独立的 NFS 存储（1Gi）；
-> 最后附一个 Ingress，把外部请求转发到该服务。
+> 本文用 Nginx 示例演示 Kubernetes StatefulSet 的典型写法：先定义 Headless Service（clusterIP: None），再创建两个副本的 web 应用；通过 volumeClaimTemplates 为每个 Pod 分配独立的 NFS 存储（1Gi）；最后附一个 Ingress，把外部请求转发到该服务。
 
 > **技术备注**
 >
-> 以 2026 年视角回看：StatefulSet 的 apps/v1 至今仍是标准 API，写法无需改动。
-> 但 Ingress 的 extensions/v1beta1 已在 Kubernetes v1.22 移除，需改用 networking.k8s.io/v1：
-> backend 要写成 service.name + service.port.number，paths 还必须显式指定 pathType（如 Prefix）。
-> 示例中 storageClassName: "nfs" 要求集群已存在同名 StorageClass，如今多由 NFS CSI 驱动提供。
+> 原文使用的 Ingress 测试版 API 已于 Kubernetes 1.22 移除。下方示例已更新路径和后端字段。需预先提供 `nfs` 存储类和能处理无头 Service 的默认入口控制器。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Ingress"]
+    B["无头服务"]
+    C["web-0"]
+    D["web-1"]
+    E["独立卷一"]
+    F["独立卷二"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> F
+```
+
+## 实践要点
+
+分别在 `web-0` 和 `web-1` 的网站目录放入不同标记，记录每个 Pod 绑定的 PVC。重建一个测试副本后，原序号应重新挂载对应的卷。经入口访问时若内容交替出现，先确认两份独立存储中的文件是否一致。
 
 ## 1. k8s StatefulSet 例子
 
@@ -76,18 +91,25 @@ spec:
 ## 2. Ingress 例子
 
 ```yaml
-apiVersion: extensions/v1beta1   # 已废弃：v1.22 起改用 networking.k8s.io/v1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-web
   namespace: default
 spec:
   rules:
-  - host:                        # 留空：匹配所有域名
-    http:
+  - http:
       paths:
-      - path:                    # 留空：匹配所有路径
+      - path: /
+        pathType: Prefix
         backend:
-          serviceName: nginx
-          servicePort: 80
+          service:
+            name: nginx
+            port:
+              number: 80
 ```
+
+## 参考资料
+
+- [StatefulSet 网络标识与存储](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2437663)

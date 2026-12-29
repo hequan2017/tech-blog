@@ -1,5 +1,5 @@
 ---
-title: "k8s StatefulSet Ingress Example"
+title: "Per-Pod Storage and Ingress for a StatefulSet"
 date: "2019-09-12 11:52:40"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2437663"
@@ -7,19 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This article uses an Nginx example to demonstrate the typical pattern of a Kubernetes StatefulSet:
-> first define a Headless Service (clusterIP: None), then create a web application with two replicas;
-> use volumeClaimTemplates to give each Pod its own NFS storage (1Gi);
-> finally, add an Ingress that forwards external requests to the service.
+> This article uses an Nginx example to demonstrate the typical pattern of a Kubernetes StatefulSet: first define a Headless Service (clusterIP: None), then create a web application with two replicas; use volumeClaimTemplates to give each Pod its own NFS storage (1Gi); finally, add an Ingress that forwards external requests to the service.
 
 > **Technical notes**
 >
-> Looking back from a 2026 perspective: the apps/v1 StatefulSet is still the standard API and needs no changes.
-> However, the extensions/v1beta1 Ingress was removed in Kubernetes v1.22; use networking.k8s.io/v1 instead:
-> the backend must be written as service.name + service.port.number, and paths must explicitly specify pathType (e.g. Prefix).
-> The example's storageClassName: "nfs" requires a StorageClass of the same name to already exist in the cluster; nowadays it is usually provided by an NFS CSI driver.
+> Kubernetes 1.22 removed the beta Ingress API used in the original post. The example now uses the stable path and backend fields. It assumes an `nfs` StorageClass and a default ingress controller that supports headless Services.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Ingress"]
+    B["Headless Service"]
+    C["web-0"]
+    D["web-1"]
+    E["Volume 1"]
+    F["Volume 2"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> F
+```
+
+## Practical notes
+
+Place distinct markers in the document roots of `web-0` and `web-1` and record their PVCs. Recreate one test Pod and verify that its ordinal reattaches to the original volume. Alternating responses through Ingress can simply reflect different files on the two independent volumes.
 
 ## 1. k8s StatefulSet Example
 
@@ -77,18 +92,25 @@ spec:
 ## 2. Ingress Example
 
 ```yaml
-apiVersion: extensions/v1beta1   # deprecated: use networking.k8s.io/v1 from v1.22 on
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-web
   namespace: default
 spec:
   rules:
-  - host:                        # empty: matches all hosts
-    http:
+  - http:
       paths:
-      - path:                    # empty: matches all paths
+      - path: /
+        pathType: Prefix
         backend:
-          serviceName: nginx
-          servicePort: 80
+          service:
+            name: nginx
+            port:
+              number: 80
 ```
+
+## References
+
+- [StatefulSet network identity and storage](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2437663)

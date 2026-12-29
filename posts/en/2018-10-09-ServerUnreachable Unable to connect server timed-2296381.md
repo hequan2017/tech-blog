@@ -1,5 +1,5 @@
 ---
-title: "ServerUnreachable Unable to connect server: timed"
+title: "Troubleshooting ServerUnreachable Timeouts During ECS Creation"
 date: "2018-10-09 16:57:59"
 category: "python"
 source: "https://blog.51cto.com/hequan/2296381"
@@ -11,9 +11,29 @@ lang: "en"
 
 > **Technical notes**
 >
-> This issue applies to the legacy aliyun-python-sdk; the newer Alibaba Cloud V2 SDK already supports configuring timeouts via `config.connect_timeout` / `read_timeout` and has a built-in automatic retry mechanism, so manual handling is generally no longer needed. The `timeout=30` usage in this post still works in the legacy core.
+> The `timeout=30` example targets the original SDK. Check the connect timeout, read timeout and retry policy separately, and plan how to handle uncertain outcomes before creating resources.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Create request"]
+    B["Connect timeout"]
+    C["Read timeout"]
+    D["Reconciliation"]
+    E["Retry decision"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+An instance request may have been accepted before the client timed out. Preserve the request identifier and timestamp, then reconcile instances and orders in the target region before retrying. Record connection time separately from response wait time.
 
 Creating an instance on Alibaba Cloud
 The error:
@@ -32,3 +52,8 @@ Solution: set an appropriate timeout for the SDK.
 # Increase the timeout
 createclt = client.AcsClient(self.AccessKeyId, self.AccessKeySecret, region_id, timeout=30)
 ```
+
+## References
+
+- [Alibaba Cloud Python SDK timeout configuration](https://help.aliyun.com/zh/sdk/developer-reference/configure-a-timeout-period)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2296381)

@@ -1,5 +1,5 @@
 ---
-title: "Solo博客系统--Jenkins/docker自动化构建发布系统"
+title: "用 Jenkins、Docker 和 Harbor 自动发布 Solo 博客"
 date: "2018-04-05 20:24:32"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2095114"
@@ -10,9 +10,32 @@ source: "https://blog.51cto.com/hequan/2095114"
 
 > **技术备注**
 >
-> 文中方案基于 2018 年的 Jenkins 2.x + Docker 早期版本：官方 `jenkins` 镜像已更名为 `jenkins/jenkins`，Debian jessie 源早已下线（163 镜像同样不可用），现代做法是基于 `jenkins/jenkins:lts` 自行封装。挂载 docker.sock 构建镜像的方式如今多被 Kaniko、BuildKit 等无特权方案替代；Tomcat 8.0 与 JDK 8 均已 EOL，仅供理解流程参考。
+> 这是 2018 年的发布流程。挂载宿主机的 Docker 套接字会让构建任务获得强大的主机控制能力。新部署应隔离构建节点、限制仓库凭据作用域，并按所用 Jenkins 与 Java 版本核对兼容性。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Git 仓库"]
+    B["Jenkins 轮询"]
+    C["Maven 构建"]
+    D["Docker 镜像"]
+    E["Harbor 仓库"]
+    F["Solo 容器"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+## 实践要点
+
+给每次构建记录源代码提交号、Jenkins 构建号和 Harbor 镜像摘要。发布后核对 Solo 容器实际运行的摘要，并用首页和一篇已知文章做冒烟测试。回滚时使用上一份已验证的镜像，避免重新构建时引入依赖变化。
+
+## 图示与说明
 
 ![Jenkins 自动化发布环境规划表,三台服务器的分工](assets/2095114/01_a2f996f35d2f81ba2ec75f4906b23bbf.jpg)
 ![环境工具版本表,含 maven、jenkins 与 docker 版本](assets/2095114/02_20d586154eba556461fd88e24ecd513b.jpg)
@@ -199,3 +222,8 @@ docker  run   -itd   --name solol    -p 80:8080  -v /usr/local/jdk1.8.0_45/:/usr
 ---
 
 ### 构建
+
+## 参考资料
+
+- [Jenkins 中使用 Docker 构建流水线](https://www.jenkins.io/doc/book/pipeline/docker/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2095114)

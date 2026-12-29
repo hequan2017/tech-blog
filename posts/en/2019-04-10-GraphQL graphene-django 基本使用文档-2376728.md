@@ -1,5 +1,5 @@
 ---
-title: "GraphQL graphene-django: A Basic Usage Guide"
+title: "GraphQL Queries and Mutations with Graphene-Django"
 date: "2019-04-10 17:07:29"
 category: "python"
 source: "https://blog.51cto.com/hequan/2376728"
@@ -8,36 +8,56 @@ lang: "en"
 > **About this post**
 >
 > A basic usage guide to graphene-django: integrating GraphQL into a Django project, defining a DjangoObjectType to map the User model, implementing the two query styles (List/Field) and the three mutations (create/update/delete), plus the settings and urls configuration and complete GraphQL request examples.
->
+
 > **Technical notes**
 >
-> This post is based on graphene 2.x. Starting with graphene 3, `mutate(self, info, **kwargs)` must be changed to `mutate(root, info, **kwargs)`, and DjangoObjectType must declare `fields` explicitly (or use `fields = "__all__"`). Keep this in mind when upgrading. For graphene-django compatibility with Django 4.x+, refer to the version matrix in its official documentation.
+> This example uses an early Graphene-Django release. List exposed user fields explicitly so that future sensitive fields remain private. Enforce caller permissions independently for each mutation.
 
 ---
 
-### graphene-django: A Basic Usage Guide
+## Architecture and flow
 
-#### Introduction
+```mermaid
+flowchart LR
+    A["GraphQL request"]
+    B["Query resolver"]
+    C["Mutation"]
+    D["User model"]
+    E["Selected fields"]
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Run `createUser` against an isolated test database and record the returned `info.id`. Use it for the subsequent query, update and deletion so that the sample’s hard-coded `pk: 2` cannot select a different account.
+
+## graphene-django: A Basic Usage Guide
+
+### Introduction
 
 > A query language for your API
 > GraphQL is a query language for APIs and also a runtime for fulfilling your data queries. GraphQL provides a complete and understandable description of the data in your API, gives clients the power to ask for exactly what they need and nothing more, makes it easier to evolve APIs over time, and enables building powerful developer tools.
 
-#### Documentation
+### Documentation
 
 - Official site: http://graphql.cn/
 - Reference documentation: https://docs.graphene-python.org/projects/django/en/latest/ (the original link is dead; this is the address of the new documentation)
 
-#### Personal Project
+### Personal Project
 
 https://github.com/hequan2017/seal
 
-#### Module
+### Module
 
 ```shell
 pip install graphene-django
 ```
 
-#### Usage
+### Usage
 
 ```python
 INSTALLED_APPS = [
@@ -57,7 +77,7 @@ urlpatterns = [
 ]
 ```
 
-#### app/schema.py
+### app/schema.py
 
 ```python
 from django.contrib.auth.models import  User  as Users
@@ -155,7 +175,7 @@ class Mutations(CMutation, UMutation,DMutation,graphene.ObjectType):
 schema = graphene.Schema(query=TQuery, mutation=Mutations)
 ```
 
-#### Requests
+### Requests
 
 > Request URL: http://localhost/graphql
 
@@ -201,3 +221,8 @@ mutation deleteUser {
  }
 }
 ```
+
+## References
+
+- [Graphene-Django queries and object types](https://docs.graphene-python.org/projects/django/en/latest/queries/)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2376728)

@@ -1,41 +1,42 @@
 ---
-title: "kubectl  proxy  加token 验证"
+title: "在 kubectl proxy 前用 Go 校验请求头的局限"
 date: "2019-09-05 10:35:07"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2435698"
 ---
 > **内容介绍**
 >
-> `kubectl proxy` 本身不支持对请求做 token 鉴权，作者的做法是：先在本机 8089
-> 端口开启 proxy，再用 Go 的 goproxy 库在 8000 端口封装一层代理，在
-> BeforeRequest 钩子中校验请求头 `token` 是否为 `1234`，不通过则中止请求，
-> 通过后转发给 kubectl proxy。全文依次为：开启代理、完整的 Go 示例代码、
-> 需要按环境修改的两处位置、以及请求方式（请求头带 `token: 1234`）。
+> `kubectl proxy` 本身不支持对请求做 token 鉴权，作者的做法是：先在本机 8089 端口开启 proxy，再用 Go 的 goproxy 库在 8000 端口封装一层代理，在 BeforeRequest 钩子中校验请求头 `token` 是否为 `1234`，不通过则中止请求，通过后转发给 kubectl proxy。全文依次为：开启代理、完整的 Go 示例代码、需要按环境修改的两处位置、以及请求方式（请求头带 `token: 1234`）。
 
 > **技术备注**
 >
-> CentOS 7 已于 2024 年 6 月 30 日停止维护(EOL),建议迁移至 Rocky Linux 9 / AlmaLinux 9 或国产 openEuler。
->
-> 本文成文于 2019 年（Kubernetes 约 1.15/1.16 时代）。`kubectl proxy` 至今
-> 仍可用、用法基本未变，它依旧不支持对请求做鉴权，本文"在外层再套一层带
-> 校验的代理"的做法仍然适用。
->
-> Kubernetes 自 1.24 起不再为 ServiceAccount 自动生成永久 Token Secret，
-> 需要时可用 `kubectl create token` 签发短期令牌，或手工创建
-> `kubernetes.io/service-account-token` 类型的 Secret。
->
-> 示例代码使用了已废弃的 `ioutil.ReadAll` / `ioutil.NopCloser`，Go 1.16+
-> 建议改用 `io.ReadAll` / `io.NopCloser`；token「1234」为明文硬编码，
-> 仅作演示，生产环境请改用强随机密钥并启用 HTTPS。
+> `kubectl proxy` 会使用其启动者配置的集群身份，不能把示例里的字符串匹配当成 Kubernetes 用户认证。以下历史示例已改为只监听本机，仅限无敏感数据的隔离实验。多用户访问应采用独立身份和最小权限授权。
 
 ---
 
-> proxy 不支持 token 加验证，只能再封装一层代理，进行加验证。
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["本机请求"]
+    B["Go 请求头检查"]
+    C["拒绝请求"]
+    D["本地代理 8089"]
+    E["API 服务"]
+    A --> B
+    B --> C
+    B --> D
+    D --> E
+```
+
+## 实践要点
+
+把外层 Go 服务与内层 `kubectl proxy` 都限制在本机，避免共享控制面访问权限。用无凭据的本地模拟上游核对缺少请求头和请求头错误时的处理，确保被拒请求不会进入上游日志。固定字符串无法区分不同调用者，也无法提供逐用户审计。
 
 ## 1. 开启代理
 
 ```shell
-kubectl proxy --port=8089 --address=127.0.0.1 --accept-hosts='^*$'  # 后面这个可以去掉，不用允许所有
+kubectl proxy --port=8089 --address=127.0.0.1
 ```
 
 ## 2. 封装代理的 Go 代码
@@ -126,7 +127,7 @@ func (e *EventHandler) ErrorLog(err error) {
 func main() {
    proxy := goproxy.New(goproxy.WithDelegate(&EventHandler{}))
    server := &http.Server{
-      Addr:         ":8000",
+      Addr:         "127.0.0.1:8000",
       Handler:      proxy,
       ReadTimeout:  1 * time.Minute,
       WriteTimeout: 1 * time.Minute,
@@ -138,10 +139,10 @@ func main() {
 }
 ```
 
-启动封装代理（默认监听 :8000）：
+启动封装代理（默认监听 127.0.0.1:8000）：
 
 ```shell
-go run main.go  # 启动封装代理，默认监听 :8000
+go run main.go  # 启动封装代理，默认监听 127.0.0.1:8000
 ```
 
 ## 3. 需要修改的两处
@@ -157,3 +158,8 @@ if ctx.Req.Header.Get("token") != "1234" {  // 这里是输入你的 token 密�
 ## 4. 请求
 
 发起请求时，在请求头添加 `token: 1234`。
+
+## 参考资料
+
+- [kubectl proxy 监听与过滤选项](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_proxy/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2435698)

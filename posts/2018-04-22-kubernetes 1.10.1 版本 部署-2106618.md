@@ -1,5 +1,5 @@
 ---
-title: "kubernetes 1.10.1 版本 部署"
+title: "Kubernetes 1.10.1 三节点二进制部署与证书配置"
 date: "2018-04-22 22:43:01"
 category: "kubernetes"
 source: "https://blog.51cto.com/hequan/2106618"
@@ -10,9 +10,30 @@ source: "https://blog.51cto.com/hequan/2106618"
 
 > **技术备注**
 >
-> Kubernetes 1.10 是 2018 年的版本，二进制手工部署方式如今基本只用于学习原理，生产请用 kubeadm、kops 或各云厂商托管集群。文中多处已过时：`--insecure-port` 在 1.20 起被移除；`--experimental-bootstrap-kubeconfig` 已转正为 `--bootstrap-kubeconfig`；docker 的 daemon.json 中 `graph` 键已改为 `data-root`；K8s 1.24 起默认运行时不再是 Docker 而是 containerd；flannel 的 etcd v2 接口 (`/coreos.com/network`) 也已弃用，现在以 DaemonSet + kube-subnet-mgr 方式运行。CentOS 7 已于 2024 年 6 月 30 日停止维护(EOL)。
+> 本文基于 Kubernetes 1.10 和 CentOS 7，仅用于理解各组件之间的依赖。旧式非安全 API 端口、etcd v2 网络配置和内置 dockershim 均不适合新部署。请使用受支持的安装流程、CRI 运行时以及经过验证的 TLS 身份。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["自建 CA"]
+    B["etcd 集群"]
+    C["API 服务"]
+    D["kubelet 证书申请"]
+    E["身份核对"]
+    F["节点注册"]
+    A --> C
+    B --> C
+    D --> C
+    C --> E
+    E --> F
+```
+
+## 实践要点
+
+收到待审批的证书请求后，将申请身份、节点名称和用途与装机清单逐项核对。只批准已确认来源的请求，随后检查节点是否注册并进入就绪状态。若重复出现申请，先确认 kubelet 能否持久化并读取已签发的凭据。
 
 ### kubernetes组件
 
@@ -646,7 +667,7 @@ EOF
 cat <<EOF >/usr/lib/systemd/system/kube-apiserver.service
 [Unit]
 Description=Kubernetes API Server
-Documentation=https:///kubernetes/kubernetes
+Documentation=https://github.com/kubernetes/kubernetes
 
 [Service]
 EnvironmentFile=-/opt/kubernetes/cfg/kube-apiserver
@@ -687,7 +708,7 @@ EOF
 cat <<EOF >/usr/lib/systemd/system/kube-controller-manager.service
 [Unit]
 Description=Kubernetes Controller Manager
-Documentation=https:///kubernetes/kubernetes
+Documentation=https://github.com/kubernetes/kubernetes
 
 [Service]
 EnvironmentFile=-/opt/kubernetes/cfg/kube-controller-manager
@@ -721,7 +742,7 @@ EOF
 cat <<EOF >/usr/lib/systemd/system/kube-scheduler.service
 [Unit]
 Description=Kubernetes Scheduler
-Documentation=https:///kubernetes/kubernetes
+Documentation=https://github.com/kubernetes/kubernetes
 
 [Service]
 EnvironmentFile=-/opt/kubernetes/cfg/kube-scheduler
@@ -890,3 +911,8 @@ kubectl get node
 ```
 
 ---
+
+## 参考资料
+
+- [kubelet 的 TLS 引导流程](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-tls-bootstrapping/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2106618)

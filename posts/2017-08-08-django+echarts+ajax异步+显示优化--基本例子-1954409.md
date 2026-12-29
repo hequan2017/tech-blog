@@ -1,26 +1,37 @@
 ---
-title: "django+echarts+ajax异步+显示优化--基本例子"
+title: "用 Django、Ajax 和 ECharts 实现图表定时刷新"
 date: "2017-08-08 11:15:24"
 category: "python"
 source: "https://blog.51cto.com/hequan/1954409"
 ---
 > **内容介绍**
 >
-> 本文给出 Django + ECharts + AJAX 异步刷新图表的基本例子:前端模板加载
-> echarts.min.js,首次访问由后端视图 show 直接渲染最新数据(免去看图等刷新),
-> 之后 setInterval 每 2 秒 AJAX 请求 /jigui/showapi 拉取 JSON,更新柱状图的
-> xAxis/series 并 setOption 重绘;附带 window.onresize 自适应与 showLoading
-> 加载动画等显示优化,后端给出 show 与 showapi 两个视图的对照实现。
+> 本文给出 Django + ECharts + AJAX 异步刷新图表的基本例子:前端模板加载 echarts.min.js,首次访问由后端视图 show 直接渲染最新数据(免去看图等刷新),之后 setInterval 每 2 秒 AJAX 请求 /jigui/showapi 拉取 JSON,更新柱状图的 xAxis/series 并 setOption 重绘;附带 window.onresize 自适应与 showLoading 加载动画等显示优化,后端给出 show 与 showapi 两个视图的对照实现。
 
 > **技术备注**
 >
-> 两处笔误已修正:`eval（json)` 的全角括号——因 dataType:'json' 时 jQuery 已
-> 自动解析为对象,直接 `server_info = json` 即可;视图里 `name.append()` 缺参
-> (原发布时内容被吞),按模型字段补全为 `name.append(i.name)`。另:2 秒轮询的
-> 做法在高并发场景建议改用 WebSocket(如 Django Channels);ECharts 3.x 的
-> init/setOption 用法在 v5 中依然兼容。
+> 两处笔误已修正:`eval（json)` 的全角括号——因 dataType:'json' 时 jQuery 已自动解析为对象,直接 `server_info = json` 即可;视图里 `name.append()` 缺参(原发布时内容被吞),按模型字段补全为 `name.append(i.name)`。另:2 秒轮询的做法在高并发场景建议改用 WebSocket(如 Django Channels);ECharts 3.x 的 init/setOption 用法在 v5 中依然兼容。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["首次渲染"]
+    B["定时请求"]
+    C["数据接口"]
+    D["标签与数值"]
+    E["ECharts 图表"]
+    A --> E
+    B --> C
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+让首次渲染返回主机甲、乙，下一轮轮询改为乙、甲。检查横轴标签与数值是否同步换序，再模拟一个超过两秒的请求，确认较旧的响应不会覆盖新数据。
 
 ## 1. 前端模板(ECharts + AJAX 轮询)
 
@@ -109,3 +120,8 @@ def showapi(request):  ## 展示    API返回数据
     ret={'name':name,'jq':jq}
     return  HttpResponse(json.dumps(ret))
 ```
+
+## 参考资料
+
+- [Apache ECharts 动态数据更新](https://echarts.apache.org/handbook/en/how-to/data/dynamic-data/)
+- [51CTO 原文](https://blog.51cto.com/hequan/1954409)

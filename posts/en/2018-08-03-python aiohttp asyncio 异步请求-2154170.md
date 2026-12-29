@@ -1,5 +1,5 @@
 ---
-title: "Python Async HTTP Requests with aiohttp and asyncio"
+title: "Asynchronous HTTP Requests with aiohttp and asyncio"
 date: "2018-08-03 16:40:39"
 category: "python"
 source: "https://blog.51cto.com/hequan/2154170"
@@ -14,6 +14,27 @@ lang: "en"
 > The aiohttp 3.x style shown here still works today, but note that since Python 3.10, `asyncio.get_event_loop()` emits a warning when there is no running loop — prefer `asyncio.run()` instead; in aiohttp 3.9+, pass timeouts as an `aiohttp.ClientTimeout` object rather than a bare number.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Async tasks"]
+    B["Shared session"]
+    C["Connection pool"]
+    D["HTTP request"]
+    E["Response stream"]
+    F["Timeout handling"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    D --> F
+```
+
+## Practical notes
+
+Use a local test service to return a small body, a large chunked body and a delayed response. Record time to first byte, total bytes and the stage where a timeout occurs. Check that other tasks finish and release their connections.
 
 Adapted from: https://github.com/xianhu/LearnPython (the original link is dead; it has been replaced with the GitHub project URL here)
 
@@ -134,3 +155,8 @@ loop.close()
 # conn = aiohttp.TCPConnector(limit=30)
 # conn = aiohttp.TCPConnector(limit=None)
 ```
+
+## References
+
+- [aiohttp client quick start](https://docs.aiohttp.org/en/stable/client_quickstart.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2154170)
