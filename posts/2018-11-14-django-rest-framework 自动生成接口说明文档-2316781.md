@@ -1,5 +1,5 @@
 ---
-title: "django-rest-framework     自动生成接口说明文档"
+title: "用 Django REST Framework 生成接口文档"
 date: "2018-11-14 14:45:01"
 category: "backend"
 source: "https://blog.51cto.com/hequan/2316781"
@@ -10,19 +10,38 @@ source: "https://blog.51cto.com/hequan/2316781"
 
 > **技术备注**
 >
-> DRF 自带的 include_docs_urls 依赖 coreapi，该方案自 DRF 3.10 起已标记废弃并在 DRF 3.16 中移除。目前官方推荐基于 OpenAPI 的 drf-spectacular（或较早的 drf-yasg）来生成 Swagger/Redoc 接口文档。
+> `include_docs_urls` 依赖早期的 CoreAPI 文档机制，保留在这里供旧项目维护时对照。新项目可以通过 drf-spectacular 生成 OpenAPI 3 描述，再用 Swagger UI 或 ReDoc 展示。
 
 ---
 
-### 自动生成接口说明文档
+## 架构与流程
 
-#### 安装
+```mermaid
+flowchart LR
+    A["资产模型"]
+    B["序列化字段"]
+    C["视图说明"]
+    D["文档路由"]
+    E["接口说明页"]
+    A --> B
+    B --> D
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+从生成的文档里找到 `Asset` 的创建操作，逐项对照必填字段、`hostname` 的帮助文字与管理员权限要求。在测试环境提交一个缺少主机名的请求，核对实际错误字段和文档描述。
+
+## 自动生成接口说明文档
+
+### 安装
 
 ```shell
 pip install djangorestframework
 ```
 
-#### urls.py
+### urls.py
 
 ```python
 from rest_framework.documentation import include_docs_urls
@@ -31,7 +50,7 @@ from rest_framework.documentation import include_docs_urls
 
 ```
 
-#### models.py
+### models.py
 
 ```python
 from django.db import models
@@ -52,7 +71,7 @@ class Asset(models.Model):
         return self.hostname
 ```
 
-#### serializers.py
+### serializers.py
 
 ```python
 from rest_framework import serializers
@@ -66,7 +85,7 @@ class AssetSerializer(serializers.ModelSerializer):
         fields = '__all__'
 ```
 
-#### views.py
+### views.py
 
 ```python
 import json
@@ -86,6 +105,11 @@ class AssetInfo(generics.ListCreateAPIView):
     permission_classes = (permissions.IsAdminUser,)
 ```
 
-#### docs
+### docs
 
 ![drf 自动生成的 API 接口文档页面,含参数说明](assets/2316781/01_3391fe36a610f5961dab6ac9359e1121.jpg)
+
+## 参考资料
+
+- [DRF 接口文档方案](https://www.django-rest-framework.org/topics/documenting-your-api/)
+- [51CTO 原文](https://blog.51cto.com/hequan/2316781)

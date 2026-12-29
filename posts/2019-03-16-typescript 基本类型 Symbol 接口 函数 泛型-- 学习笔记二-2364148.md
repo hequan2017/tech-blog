@@ -1,5 +1,5 @@
 ---
-title: "typescript 基本类型 | Symbol | 接口| 函数| 泛型-- 学习笔记二"
+title: "TypeScript 学习笔记（二）类型、Symbol、接口与泛型"
 date: "2019-03-16 20:14:18"
 category: "typescript"
 source: "https://blog.51cto.com/hequan/2364148"
@@ -7,16 +7,33 @@ source: "https://blog.51cto.com/hequan/2364148"
 > **内容介绍**
 >
 > TypeScript 学习笔记第二篇，系统梳理 TS 基础语法：布尔/数字/字符串/数组/元组/枚举/any/void/never/object 等基本类型与类型断言，Symbol 的唯一值与全局注册用法，接口（可选属性、索引签名、继承），函数类型别名、默认参数与重载，以及泛型函数与泛型约束。
->
+
 > **技术备注**
 >
-> 文中语法在 TS 3.x 至当前 5.x 均有效；注意尖括号断言 `<string>target` 在 .tsx 文件中与 JSX 冲突，建议统一用 `as` 语法。tslint 已废弃，tsconfig 建议开启 strict。
+> `.tsx` 文件中用 `as` 做类型断言，避免 `<string>target` 与 JSX 语法冲突。断言不会在运行时检查数据，读取外部输入时仍需验证字段。
 
 ---
 
-### typescript 基本类型 | Symbol | 接口| 函数 -- 学习笔记二
+## 架构与流程
 
-#### 基本类型
+```mermaid
+flowchart LR
+    A["实参"]
+    B["接口约束"]
+    C["泛型函数"]
+    D["返回类型"]
+    E["类型错误"]
+    A --> B
+    B --> C
+    C --> D
+    B --> E
+```
+
+## 实践要点
+
+试着把示例元组的前两项交换位置。即使所有值都还在，类型检查也会指出位置不匹配。再把它改成联合类型数组，比较编译器还能保证哪些下标对应的类型。
+
+## 基本类型
 
 ```typescript
 let bool:boolean = false
@@ -82,7 +99,7 @@ const  getLength = (target:string | number) : number =>{
 }
 ```
 
-#### Symbol
+## Symbol
 
 ```typescript
 const s = Symbol("name") //唯一的值
@@ -98,7 +115,7 @@ const s1 = Symbol.for('he') // 全局注册 先查找是否存在，没有再创
 Symbol.keyFor(s1) // 只查找 for创建的
 ```
 
-#### 接口
+## 接口
 
 tslint 配置（VS Code 设置 `"tslint.autoFixOnSave": true`，执行 `tslint --init` 生成）：
 
@@ -159,7 +176,7 @@ const user1: User = {
 }
 ```
 
-#### 函数
+## 函数
 
 ```typescript
 let add: (x: number, y: number) => number
@@ -185,7 +202,7 @@ function handleData(x: any): any {
 }
 ```
 
-#### 泛型
+## 泛型
 
 ```typescript
 const getArry = <T>(value: T, times: number = 5): T[] => {
@@ -210,3 +227,9 @@ const getArray2 = <T extends ValueWithLength>(arg: T, times): T[] => {
     return new Array(times).fill(arg)
 }
 ```
+
+## 参考资料
+
+- [TypeScript 手册 · 日常类型与断言](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+- [TypeScript 手册 · 元组](https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types)
+- [51CTO 原文](https://blog.51cto.com/hequan/2364148)

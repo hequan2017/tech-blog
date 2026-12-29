@@ -1,5 +1,5 @@
 ---
-title: "'Worker' object has no attribute '_config'"
+title: "排查 Python 多进程中的 Worker 缺少 _config 属性错误"
 date: "2018-01-22 13:45:49"
 category: "ansible"
 source: "https://blog.51cto.com/hequan/2063631"
@@ -10,9 +10,28 @@ source: "https://blog.51cto.com/hequan/2063631"
 
 > **技术备注**
 >
-> 这是 Celery 3.x + Ansible 2.4 时代的兼容问题，根因是 billiard 与 multiprocessing 的行为差异。Celery 4+ 后官方推荐的写法是避免在 worker 中依赖 multiprocessing 私有属性；Ansible 2.9+ 改用 ansible_runner 已不会再触发该问题。Python 3.6 已 EOL。
+> 这份报错来自 Celery 3.x、Ansible 2.4 和 Python 3.6 的旧环境。`_config` 属于私有实现，文末补丁只用于解释当时的故障，升级后仍需在实际使用的进程池中复测。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["Celery 任务"]
+    B["billiard 进程"]
+    C["Ansible 执行器"]
+    D["信号量初始化"]
+    E["缺少私有属性"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## 实践要点
+
+将同一个只读任务分别放在独立进程和 Celery worker 中运行，对照完整堆栈及 Python、billiard、Ansible 版本。若仅 worker 路径失败，可把执行器隔离到独立进程，避免长期依赖私有属性补丁。
 
 celery  调用 ansible api 报错
 
@@ -37,3 +56,8 @@ def  ansible_task():
 
         print(123)
 ```
+
+## 参考资料
+
+- [Python 多进程与进程对象](https://docs.python.org/3/library/multiprocessing.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/2063631)

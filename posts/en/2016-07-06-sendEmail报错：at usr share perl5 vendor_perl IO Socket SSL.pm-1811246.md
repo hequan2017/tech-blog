@@ -1,5 +1,5 @@
 ---
-title: "sendEmail Error: at /usr/share/perl5/vendor_perl/IO/Socket/SSL.pm"
+title: "Troubleshooting IO::Socket::SSL Errors in sendEmail"
 date: "2016-07-06 15:52:06"
 category: "zabbix"
 source: "https://blog.51cto.com/hequan/1811246"
@@ -7,23 +7,34 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post deals with the error "invalid SSL_version
-> specified at /usr/share/perl5/vendor_perl/IO/Socket/SSL.pm" thrown by the sendEmail
-> alert-email script on CentOS 7.2: it first shows the full error (including the
-> SSL_verify_mode deprecation warning), then cites the official sendEmail FAQ
-> explaining that the cause is a perl version difference
-> (CentOS 7.2 ships 5.16, CentOS 6.5 has 5.10), and finally gives the fix: build and
-> install perl 5.10.0 from source into /usr/local/perl, back up /usr/bin/perl and
-> replace it with a symlink; after the downgrade, emails are sent normally again.
+> This post deals with the error "invalid SSL_version specified at /usr/share/perl5/vendor_perl/IO/Socket/SSL.pm" thrown by the sendEmail alert-email script on CentOS 7.2: it first shows the full error (including the SSL_verify_mode deprecation warning), then cites the official sendEmail FAQ explaining that the cause is a perl version difference (CentOS 7.2 ships 5.16, CentOS 6.5 has 5.10), and finally gives the fix: build and install perl 5.10.0 from source into /usr/local/perl, back up /usr/bin/perl and replace it with a symlink; after the downgrade, emails are sent normally again.
 
 > **Technical notes**
 >
-> CentOS 6 reached end of life (EOL) in November 2020; production environments are advised to migrate to Rocky Linux / AlmaLinux / Ubuntu LTS.
-> Downgrading perl system-wide has a broad impact; a safer approach is to edit /usr/bin/sendEmail directly around line 1906, changing
-> `SSL_version => 'SSLv3 TLSv1'` to `'TLSv1'` (newer IO::Socket::SSL releases have removed SSLv3);
-> nowadays alert emails are also commonly sent with mailx/msmtp or Python scripts instead of sendEmail.
+> The Perl downgrade below is a historical troubleshooting record. Leave the system Perl intact and avoid forcing SSLv3 or TLS 1.0. Use a maintained mail client and TLS library with certificate checks enabled and verify the server's supported protocols.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Zabbix alert"]
+    B["Mail client"]
+    C["TLS handshake"]
+    D["Certificate or protocol error"]
+    E["SMTP reply"]
+    F["Inbox"]
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    E --> F
+```
+
+## Practical notes
+
+Distinguish a failed TLS handshake from a message accepted by SMTP but missing from the inbox. With a test mailbox, verify the certificate chain and server name, then check the SMTP response and delivery logs. Keep certificate verification enabled throughout.
 
 ## 1. The error
 
@@ -71,3 +82,8 @@ The default perl version on CentOS 7.2 is 5.16, while CentOS 6.5 ships 5.10. Aft
      ln -s /usr/local/perl/bin/perl /usr/bin/perl
      perl -v
 ```
+
+## References
+
+- [RFC 8996 on deprecating TLS 1.0 and 1.1](https://www.rfc-editor.org/rfc/rfc8996.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/1811246)

@@ -1,30 +1,41 @@
 ---
-title: "django  异步 查看 服务器日志 | 利用 channels==2.0.2"
+title: "用 Django Channels 2.0.2 异步查看服务器日志"
 date: "2018-05-09 17:42:31"
 category: "autoops"
 source: "https://blog.51cto.com/hequan/2114529"
 ---
 > **内容介绍**
 >
-> 本文介绍在 Django 自动化运维平台（chain 项目）中用 channels 2.0.2 +
-> WebSocket + channels_redis 实现异步实时查看远程服务器日志：前端
-> tail 页面 POST 主机与日志路径，后端 paramiko 执行 tail -f 逐行读取，
-> 通过 channel layer 按登录用户名分组 group_send 推送，浏览器建立
-> ws 连接消费并 prepend 到输出区；点"停止"置位环境变量让循环退出。
-> 文中给出 settings/asgi/routing/consumers 配置、前端按钮与 jQuery
-> AJAX/WebSocket 脚本、urls 与 views 关键代码，并附 Twisted 18.4.0
-> 手动编译安装的步骤与页面效果截图。
+> 本文介绍在 Django 自动化运维平台（chain 项目）中用 channels 2.0.2 + WebSocket + channels_redis 实现异步实时查看远程服务器日志：前端 tail 页面 POST 主机与日志路径，后端 paramiko 执行 tail -f 逐行读取，通过 channel layer 按登录用户名分组 group_send 推送，浏览器建立 ws 连接消费并 prepend 到输出区；点"停止"置位环境变量让循环退出。文中给出 settings/asgi/routing/consumers 配置、前端按钮与 jQuery AJAX/WebSocket 脚本、urls 与 views 关键代码，并附 Twisted 18.4.0 手动编译安装的步骤与页面效果截图。
 
 > **技术备注**
 >
 > 1. CentOS 7 已于 2024 年 6 月 30 日停止维护(EOL),建议迁移至 Rocky Linux 9 / AlmaLinux 9 或国产 openEuler。
-> 2. channels 2.0.2 / asgi-redis 等版本已非常陈旧,当前 channels 4.x
->    需搭配 Daphne/Uvicorn 部署,`CHANNEL_LAYERS` 写法基本不变但
->    依赖改为 channels-redis 4.x,升级时接口有差异。
-> 3. 原文修正:项目链接被吃掉域名,已补全为 github.com;views.py 中
->    os.environ 的键 "".format(user) 花括号被吃掉,已补全为 "{}".format(user)。
+> 2. channels 2.0.2 / asgi-redis 等版本已非常陈旧,当前 channels 4.x 需搭配 Daphne/Uvicorn 部署,`CHANNEL_LAYERS` 写法基本不变但依赖改为 channels-redis 4.x,升级时接口有差异。
+> 3. 原文修正:项目链接被吃掉域名,已补全为 github.com;views.py 中 os.environ 的键 "".format(user) 花括号被吃掉,已补全为 "{}".format(user)。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["远程日志"]
+    B["SSH 读取"]
+    C["Redis 分组"]
+    D["WebSocket 连接"]
+    E["浏览器日志区"]
+    F["停止请求"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    F --> B
+```
+
+## 实践要点
+
+同一用户打开两个日志窗口，分别订阅不同测试主机。按订阅分配唯一标识，关闭其中一个窗口后确认对应的远端读取进程退出，另一个窗口仍只接收自己的日志。
 
 ## 1. 项目实例与模块安装
 
@@ -335,3 +346,8 @@ def taskstailstopperform(request):
         os.environ["{}".format(name)] = "false"
         return HttpResponse(json.dumps(ret))
 ```
+
+## 参考资料
+
+- [Channels 消息通道与分组](https://channels.readthedocs.io/en/latest/topics/channel_layers.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/2114529)

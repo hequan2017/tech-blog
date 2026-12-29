@@ -11,7 +11,7 @@
 <link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css" disabled>
 <style>
 :root{
-  --brand:#42b883; --brand-1:#33a06f; --brand-soft:rgba(66,184,131,.12);
+  --brand:#42b883; --brand-1:#14794f; --brand-soft:rgba(66,184,131,.12);
   --bg:#ffffff; --bg-alt:#f6f6f7; --bg-soft:#f9f9fa;
   --text:#24292f; --muted:#6b7280; --border:#e5e7eb;
   --code-bg:#f6f8fa; --code-head:#d0d7de;
@@ -39,7 +39,7 @@ header{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:cen
 .brand:hover{color:var(--text)}
 .brand svg{flex-shrink:0}
 .brand .sub{font-size:12px;font-weight:400;color:var(--muted)}
-#search{flex:1;max-width:380px;height:34px;background:var(--bg-alt);border:1px solid transparent;border-radius:10px;
+#search{flex:1;min-width:0;max-width:380px;height:34px;background:var(--bg-alt);border:1px solid transparent;border-radius:10px;
   padding:0 12px;color:var(--text);font-size:13.5px;outline:none;transition:border-color .15s,background .15s,box-shadow .15s}
 #search::placeholder{color:var(--muted)}
 #search:focus{border-color:var(--brand);background:var(--bg);box-shadow:0 0 0 3px var(--brand-soft)}
@@ -164,8 +164,11 @@ h1.pt{font-size:28px;line-height:1.4;font-weight:700;margin-bottom:14px}
 .pmeta a:hover{color:var(--brand-1)}
 
 /* 右侧本页目录 */
-.toc{position:absolute;top:28px;right:0;width:240px;display:none}
-@media (min-width:1280px){ .toc{display:block} }
+.toc{position:absolute;top:28px;right:0;bottom:0;width:240px;display:none}
+@media (min-width:1280px){
+  .toc{display:block}
+  .doc{width:calc(100% - 276px)}
+}
 .toc-inner{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow-y:auto;border-left:2px solid var(--border);
   padding-left:14px;scrollbar-width:thin}
 .toc-inner h4{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:8px;letter-spacing:.3px}
@@ -175,7 +178,8 @@ h1.pt{font-size:28px;line-height:1.4;font-weight:700;margin-bottom:14px}
 .toc-inner a.cur{color:var(--brand-1);font-weight:600}
 
 /* ---------- Markdown 排版(VitePress 风格) ---------- */
-.markdown{font-size:16px;line-height:1.8;overflow-wrap:break-word}
+.markdown{font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.pt{overflow-wrap:anywhere;text-wrap:balance}
 .markdown h1,.markdown h2,.markdown h3,.markdown h4{position:relative;font-weight:600;line-height:1.4;
   margin:28px 0 14px;scroll-margin-top:76px}
 .markdown h1{font-size:24px}.markdown h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--border)}
@@ -194,8 +198,21 @@ h1.pt{font-size:28px;line-height:1.4;font-weight:700;margin-bottom:14px}
   padding:10px 16px;margin:16px 0;color:var(--muted)}
 .markdown blockquote p{margin:6px 0}
 /* 文章顶部 内容介绍/技术备注 摘要块 */
-.markdown blockquote:first-of-type{border-left-color:var(--brand);font-size:14.5px}
-.markdown blockquote:first-of-type strong{color:var(--brand-1)}
+.markdown>blockquote:first-child,.markdown>blockquote:first-child+blockquote{
+  color:var(--text);font-size:15px;padding:10px 18px}
+.markdown>blockquote:first-child+blockquote{border-color:var(--code-head);background:var(--bg-soft)}
+.markdown>blockquote:first-child+blockquote ul{margin:6px 0}
+.markdown>blockquote:first-child+blockquote li+li{margin-top:8px}
+.markdown .diagram{margin:18px 0;padding:16px 10px;border:1px solid var(--border);
+  background:var(--bg-soft);border-radius:12px;overflow:auto}
+.diagram svg{display:block;margin:auto}
+.diagram svg .node rect{fill:var(--bg)!important;stroke:var(--brand-1)!important;rx:7px}
+.diagram svg .node:first-child rect{fill:var(--brand-soft)!important}
+.diagram svg .node text,.diagram svg .node tspan{fill:var(--text)!important}
+.diagram svg .flowchart-link{stroke:var(--muted)!important}
+.diagram svg marker path{fill:var(--muted)!important;stroke:var(--muted)!important}
+.markdown>h2:last-of-type+ul:last-child{line-height:1.65}
+.markdown>blockquote+hr{display:none}
 .markdown code{font-family:Consolas,"JetBrains Mono","Courier New",monospace;font-size:.84em;
   background:var(--bg-alt);border-radius:4px;padding:2px 6px;color:var(--brand-1)}
 .markdown table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;margin:16px 0;
@@ -205,12 +222,15 @@ h1.pt{font-size:28px;line-height:1.4;font-weight:700;margin-bottom:14px}
 .markdown tr:nth-child(2n) td{background:var(--bg-soft)}
 .markdown pre{position:relative;background:var(--code-bg);border:1px solid var(--border);border-radius:10px;
   padding:16px 16px;margin:16px 0;overflow:auto;font-size:13.5px;line-height:1.6;scrollbar-width:thin}
-.markdown pre code{background:none;padding:0;border-radius:0;color:var(--text);font-size:inherit}
+.markdown pre:has(.copy){padding-top:38px}
+.markdown pre code,.markdown pre code.hljs{background:none;padding:0;border-radius:0;color:var(--text);font-size:inherit;
+  overflow:visible;tab-size:4}
 .markdown pre .lang{position:absolute;top:7px;left:14px;font-size:11.5px;color:var(--muted);
   font-family:inherit;pointer-events:none;letter-spacing:.3px}
 .markdown pre .copy{position:absolute;top:6px;right:8px;border:none;background:none;color:var(--muted);
   font-size:12px;padding:3px 8px;border-radius:6px;cursor:pointer;opacity:0;transition:opacity .15s}
-.markdown pre:hover .copy{opacity:1}
+.markdown pre:hover .copy,.markdown pre .copy:focus-visible{opacity:1}
+@media (hover:none){.markdown pre .copy{opacity:1}}
 .markdown pre .copy:hover{color:var(--brand-1);background:var(--bg-alt)}
 
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px 44px;border-top:1px solid var(--border)}
@@ -228,6 +248,11 @@ footer a:hover{color:var(--brand-1)}
   header .links .hide-s{display:none}
   .markdown h2 .anchor,.markdown h3 .anchor{left:-14px}
   .markdown{font-size:15px}
+}
+@media (max-width:560px){
+  header .brand .sub,header .links a{display:none}
+  h1.pt{font-size:23px}
+  .markdown h2{font-size:19px}
 }
 </style>
 </head>
@@ -663,12 +688,36 @@ function relAsset(s, enMode){   // 解析 markdown 里的相对资源路径
   if(enMode && s.startsWith('../')) s = s.slice(3);       // ../assets/x -> posts/assets/x
   return 'posts/' + (enMode && !s.startsWith('assets/') ? 'en/' : '') + s;
 }
+// 仅在有图的文章里加载 Mermaid。加载或绘制失败时保留可复制的 Markdown 图源。
+let diagramLib;
+async function renderDiagram(pre, source){
+  if(!diagramLib){
+    diagramLib = loadScript('https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js')
+      .then(() => mermaid.initialize({ startOnLoad:false, securityLevel:'strict', htmlLabels:false,
+        theme:'neutral', fontFamily:'system-ui, sans-serif', fontSize:15,
+        flowchart:{ useMaxWidth:false, rankSpacing:34, nodeSpacing:24, padding:13 } }));
+  }
+  await diagramLib;
+  if(!pre.isConnected) return;
+  // 窄屏改用纵向布局，分支过多时仍可在图内滚动。
+  if(pre.clientWidth < 570) source = source.replace(/^flowchart LR/, 'flowchart TD');
+  const {svg} = await mermaid.render('flow-' + FETCH_SEQ, source);
+  if(!pre.isConnected) return;
+  const fig = document.createElement('figure');
+  fig.className = 'diagram';
+  fig.tabIndex = 0;
+  fig.setAttribute('aria-label', $('.pt').textContent);
+  fig.innerHTML = svg;
+  pre.replaceWith(fig);
+}
 function decorateArticle(enMode){
   const md = $('#md');
   // 代码高亮 + 语言标签 + 复制按钮
   md.querySelectorAll('pre').forEach(pre => {
     const code = pre.querySelector('code');
-    if(code && code.className.match(/language-[\w-]+/)){
+    if(code && code.classList.contains('language-mermaid')){
+      renderDiagram(pre, code.textContent).catch(err => console.warn('Mermaid', err));
+    }else if(code && code.className.match(/language-[\w-]+/)){
       try{ hljs.highlightElement(code); }catch(e){}
       const lang = code.className.match(/language-([\w-]+)/)[1];
       pre.insertAdjacentHTML('afterbegin', `<span class="lang">${esc(lang)}</span>`);

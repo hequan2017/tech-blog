@@ -223,102 +223,102 @@
 
 **2023 年**
 
-- 10-11 · [linux 服务器 多网口判断网卡名字和实际网卡口顺序 对应关系](<posts/2023-10-11-linux 服务器 多网口判断网卡名字和实际网卡口顺序 对应关系-7815837.md>)
-- 05-17 · [docker 获取容器流量](<posts/2023-05-17-docker 获取容器流量-6291868.md>)
-- 05-09 · [在jenkins构建时，先执行这个，钉钉审批通过，则继续执行，钉钉审批失败，则不执行简陋的审批工作流。](posts/2023-05-09-在jenkins构建时，先执行这个，钉钉审批通过，则继续执行，钉钉审批失败，则不执行简陋的审批工作流。-6258555.md)
-- 05-08 · [shell 根据网卡名字自动生成网卡文件，然后up。](<posts/2023-05-08-shell 根据网卡名字自动生成网卡文件，然后up。-6254471.md>)
-- 02-21 · [拨号管理系统之创建ppp拨号](posts/2023-02-21-拨号管理系统之创建ppp拨号-6076932.md)
+- 10-11 · [Linux 多网口服务器的接口名与物理端口对应关系](<posts/2023-10-11-linux 服务器 多网口判断网卡名字和实际网卡口顺序 对应关系-7815837.md>)
+- 05-17 · [从网卡计数器计算 Docker 容器的收发流量](<posts/2023-05-17-docker 获取容器流量-6291868.md>)
+- 05-09 · [用钉钉审批控制 Jenkins 构建流程](posts/2023-05-09-在jenkins构建时，先执行这个，钉钉审批通过，则继续执行，钉钉审批失败，则不执行简陋的审批工作流。-6258555.md)
+- 05-08 · [用 Shell 按网卡名称生成配置并启用接口](<posts/2023-05-08-shell 根据网卡名字自动生成网卡文件，然后up。-6254471.md>)
+- 02-21 · [拨号管理系统中的 PPP 会话与策略路由](posts/2023-02-21-拨号管理系统之创建ppp拨号-6076932.md)
 
 **2022 年**
 
-- 04-28 · [运维基础架构 --3 jar包 启动关闭命令脚本](<posts/2022-04-28-运维基础架构 --3 jar包 启动关闭命令脚本-5259894.md>)
+- 04-28 · [运维基础架构（三）用脚本启动和停止 JAR 服务](<posts/2022-04-28-运维基础架构 --3 jar包 启动关闭命令脚本-5259894.md>)
 
 **2017 年**
 
-- 02-21 · [微信企业号：shell定时发送图片 到 指定人](<posts/2017-02-21-微信企业号：shell定时发送图片 到 指定人-1899900.md>)
+- 02-21 · [用 Shell 定时向微信企业号用户发送图片](<posts/2017-02-21-微信企业号：shell定时发送图片 到 指定人-1899900.md>)
 
 **2016 年**
 
-- 08-05 · [linux 简单格式化硬盘脚本](<posts/2016-08-05-linux 简单格式化硬盘脚本-1834578.md>)
-- 07-01 · [shell IFS例子](<posts/2016-07-01-shell IFS例子-1795015.md>)
+- 08-05 · [Linux 磁盘格式化脚本与设备核对](<posts/2016-08-05-linux 简单格式化硬盘脚本-1834578.md>)
+- 07-01 · [Shell 中 IFS 的字段拆分示例](<posts/2016-07-01-shell IFS例子-1795015.md>)
 
 #### autoops(7 篇)
 
 
 **2021 年**
 
-- 11-11 · [BPMN 自定义流水线](<posts/2021-11-11-BPMN 自定义流水线-4576944.md>)
-- 11-09 · [BPMN 2.0 例子 （仅供参考）](<posts/2021-11-09-BPMN 2.0 例子 （仅供参考）-4565367.md>)
+- 11-11 · [用 BPMN 定义流水线并在 Go 中解析节点属性](<posts/2021-11-11-BPMN 自定义流水线-4576944.md>)
+- 11-09 · [用 bpmn-js 构建 BPMN 2.0 流程编辑器](<posts/2021-11-09-BPMN 2.0 例子 （仅供参考）-4565367.md>)
 
 **2018 年**
 
-- 05-09 · [django  异步 查看 服务器日志 | 利用 channels==2.0.2](<posts/2018-05-09-django 异步 查看 服务器日志 利用 channels==2.0.2-2114529.md>)
-- 03-17 · [新做了一个简单版本的CMDB云主机管理系统](posts/2018-03-17-新做了一个简单版本的CMDB云主机管理系统-2087835.md)
-- 02-13 · [Celery 3 版本  定时执行与 异步执行 |  Django 案例](<posts/2018-02-13-Celery 3 版本 定时执行与 异步执行 Django 案例-2071544.md>)
+- 05-09 · [用 Django Channels 2.0.2 异步查看服务器日志](<posts/2018-05-09-django 异步 查看 服务器日志 利用 channels==2.0.2-2114529.md>)
+- 03-17 · [云主机管理系统的简易 CMDB 设计](posts/2018-03-17-新做了一个简单版本的CMDB云主机管理系统-2087835.md)
+- 02-13 · [在 Django 中使用 Celery 3 定时执行与异步调度任务](<posts/2018-02-13-Celery 3 版本 定时执行与 异步执行 Django 案例-2071544.md>)
 
 **2017 年**
 
-- 11-17 · [django1.11.6+nginx1.12.2+uwsgi2.0.15  部署](<posts/2017-11-17-django1.11.6+nginx1.12.2+uwsgi2.0.15 部署-1982769.md>)
-- 06-16 · [AutoOps  1.8  版本](<posts/2017-06-16-AutoOps 1.8 版本-1937439.md>)
+- 11-17 · [用 NGINX 1.12.2 和 uWSGI 2.0.15 部署 Django 1.11.6](<posts/2017-11-17-django1.11.6+nginx1.12.2+uwsgi2.0.15 部署-1982769.md>)
+- 06-16 · [AutoOps 1.8 版本记录](<posts/2017-06-16-AutoOps 1.8 版本-1937439.md>)
 
 #### tomcat(6 篇)
 
 
 **2018 年**
 
-- 02-27 · [jenkins 2.89.4   简单安装使用 |　发布war包](<posts/2018-02-27-jenkins 2.89.4 简单安装使用 发布war包-2073573.md>)
-- 02-11 · [tomcat 9.0.4 性能调优](<posts/2018-02-11-tomcat 9.0.4 性能调优-2071146.md>)
-- 01-30 · [APP程序上线架构图](posts/2018-01-30-APP程序上线架构图-2066721.md)
-- 01-29 · [nginx+tomcat   session 共享](<posts/2018-01-29-nginx+tomcat session 共享-2066415.md>)
-- 01-25 · [tomcat9 用非root用户开机自启动](<posts/2018-01-25-tomcat9 用非root用户开机自启动-2065086.md>)
-- 01-24 · [tomcat9 更换运行模式为 Apr 模式](<posts/2018-01-24-tomcat9 更换运行模式为 Apr 模式-2064813.md>)
+- 02-27 · [安装 Jenkins 2.89.4 并发布 WAR 包](<posts/2018-02-27-jenkins 2.89.4 简单安装使用 发布war包-2073573.md>)
+- 02-11 · [Tomcat 9.0.4 连接器参数与性能调优](<posts/2018-02-11-tomcat 9.0.4 性能调优-2071146.md>)
+- 01-30 · [应用上线架构图与请求链路](posts/2018-01-30-APP程序上线架构图-2066721.md)
+- 01-29 · [NGINX 与 Tomcat 集群的会话共享](<posts/2018-01-29-nginx+tomcat session 共享-2066415.md>)
+- 01-25 · [让 Tomcat 9 以非 root 用户随系统启动](<posts/2018-01-25-tomcat9 用非root用户开机自启动-2065086.md>)
+- 01-24 · [Tomcat 9 的 APR 模式与迁移注意事项](<posts/2018-01-24-tomcat9 更换运行模式为 Apr 模式-2064813.md>)
 
 #### ops-basics(5 篇)
 
 
 **2022 年**
 
-- 11-21 · [centos 盘点硬盘类型](<posts/2022-11-21-centos 盘点硬盘类型-5873999.md>)
-- 11-21 · [go 循环生成交换机 ipv6 地址](<posts/2022-11-21-go 循环生成交换机 ipv6 地址-5874000.md>)
-- 08-11 · [frp 部署使用 内网机器必备](<posts/2022-08-11-frp 部署使用 内网机器必备-5566644.md>)
-- 04-24 · [运维基础架构 -- 2 nexus 部署](<posts/2022-04-24-运维基础架构 -- 2 nexus 部署-5250545.md>)
+- 11-21 · [在 CentOS 上识别系统盘与数据盘类型](<posts/2022-11-21-centos 盘点硬盘类型-5873999.md>)
+- 11-21 · [用 Go 批量生成交换机端口的 IPv6 地址](<posts/2022-11-21-go 循环生成交换机 ipv6 地址-5874000.md>)
+- 08-11 · [用 frp 连接内网服务的部署与访问控制](<posts/2022-08-11-frp 部署使用 内网机器必备-5566644.md>)
+- 04-24 · [运维基础架构（二）部署 Nexus Repository](<posts/2022-04-24-运维基础架构 -- 2 nexus 部署-5250545.md>)
 
 **2016 年**
 
-- 09-05 · [XX平台升级报告](posts/2016-09-05-XX平台升级报告-1846566.md)
+- 09-05 · [平台升级报告与发布复盘](posts/2016-09-05-XX平台升级报告-1846566.md)
 
 #### ansible(5 篇)
 
 
 **2018 年**
 
-- 01-22 · ['Worker' object has no attribute '_config'](<posts/2018-01-22-'Worker' object has no attribute '_config'-2063631.md>)
-- 01-02 · [ansible (2.4.2.0)  API    python调用重写 | 适用于 web](<posts/2018-01-02-ansible (2.4.2.0) API python调用重写 适用于 web-2056727.md>)
+- 01-22 · [排查 Python 多进程中的 Worker 缺少 _config 属性错误](<posts/2018-01-22-'Worker' object has no attribute '_config'-2063631.md>)
+- 01-02 · [为 Web 应用封装 Ansible 2.4.2.0 的 Python API](<posts/2018-01-02-ansible (2.4.2.0) API python调用重写 适用于 web-2056727.md>)
 
 **2017 年**
 
-- 07-17 · [ansible2.x 版本api 调用（适用于web开发使用）](<posts/2017-07-17-ansible2.x 版本api 调用（适用于web开发使用）-1948209.md>)
-- 01-13 · [自动化运维工具ansible--笔记一之简介安装/常用模块](<posts/2017-01-13-自动化运维工具ansible--笔记一之简介安装 常用模块-1891703.md>)
+- 07-17 · [在 Web 应用中调用 Ansible 2.x API](<posts/2017-07-17-ansible2.x 版本api 调用（适用于web开发使用）-1948209.md>)
+- 01-13 · [Ansible 学习笔记（一）安装与常用模块](<posts/2017-01-13-自动化运维工具ansible--笔记一之简介安装 常用模块-1891703.md>)
 
 **2016 年**
 
-- 08-31 · [puppet-笔记1](posts/2016-08-31-puppet-笔记1-1844951.md)
+- 08-31 · [Puppet 学习笔记（一）](posts/2016-08-31-puppet-笔记1-1844951.md)
 
 #### zabbix(4 篇)
 
 
 **2023 年**
 
-- 08-18 · [docker zabbix](<posts/2023-08-18-docker zabbix-7132766.md>)
+- 08-18 · [用 Docker Compose 部署 Zabbix 6.0 和 MySQL](<posts/2023-08-18-docker zabbix-7132766.md>)
 
 **2017 年**
 
-- 01-25 · [zabbix 监控h3c  10508 交换机光衰值](<posts/2017-01-25-zabbix 监控h3c 10508 交换机光衰值-1894209.md>)
+- 01-25 · [用 Zabbix 监控 H3C 10508 交换机的光功率](<posts/2017-01-25-zabbix 监控h3c 10508 交换机光衰值-1894209.md>)
 
 **2016 年**
 
-- 07-06 · [sendEmail报错：at /usr/share/perl5/vendor_perl/IO/Socket/SSL.pm](<posts/2016-07-06-sendEmail报错：at usr share perl5 vendor_perl IO Socket SSL.pm-1811246.md>)
-- 06-29 · [zabbix_agentd报错汇总](posts/2016-06-29-zabbix_agentd报错汇总-1794376.md)
+- 07-06 · [排查 sendEmail 的 IO::Socket::SSL 报错](<posts/2016-07-06-sendEmail报错：at usr share perl5 vendor_perl IO Socket SSL.pm-1811246.md>)
+- 06-29 · [Zabbix Agent 常见报错与排查方法](posts/2016-06-29-zabbix_agentd报错汇总-1794376.md)
 
 #### cobbler(2 篇)
 
@@ -545,12 +545,12 @@
 
 **2019 年**
 
-- 07-08 · [windows defender 关闭方法](<posts/2019-07-08-windows defender 关闭方法-2418274.md>)
+- 07-08 · [Windows Defender 旧策略与防护状态检查](<posts/2019-07-08-windows defender 关闭方法-2418274.md>)
 
 **2018 年**
 
-- 11-27 · [django 实现前端 进度条](<posts/2018-11-27-django 实现前端 进度条-2322751.md>)
-- 11-14 · [django-rest-framework     自动生成接口说明文档](<posts/2018-11-14-django-rest-framework 自动生成接口说明文档-2316781.md>)
+- 11-27 · [用 Django 向前端推送任务进度](<posts/2018-11-27-django 实现前端 进度条-2322751.md>)
+- 11-14 · [用 Django REST Framework 生成接口文档](<posts/2018-11-14-django-rest-framework 自动生成接口说明文档-2316781.md>)
 
 
 ### cloud(45 篇)
@@ -688,9 +688,9 @@
 
 **2019 年**
 
-- 03-18 · [typescript 类 -- 学习笔记三](<posts/2019-03-18-typescript 类 -- 学习笔记三-2364998.md>)
-- 03-16 · [typescript 基本类型 | Symbol | 接口| 函数| 泛型-- 学习笔记二](<posts/2019-03-16-typescript 基本类型 Symbol 接口 函数 泛型-- 学习笔记二-2364148.md>)
-- 03-14 · [typescript 基本环境 搭建  -- 学习笔记一](<posts/2019-03-14-typescript 基本环境 搭建 -- 学习笔记一-2363220.md>)
+- 03-18 · [TypeScript 学习笔记（三）类、继承与泛型工厂](<posts/2019-03-18-typescript 类 -- 学习笔记三-2364998.md>)
+- 03-16 · [TypeScript 学习笔记（二）类型、Symbol、接口与泛型](<posts/2019-03-16-typescript 基本类型 Symbol 接口 函数 泛型-- 学习笔记二-2364148.md>)
+- 03-14 · [TypeScript 学习笔记（一）用 webpack 和 ts-loader 搭建开发环境](<posts/2019-03-14-typescript 基本环境 搭建 -- 学习笔记一-2363220.md>)
 
 
 ### essays(11 篇)
@@ -748,8 +748,8 @@
 
 | 日期 | 标题 | 分类 |
 | --- | --- | --- |
-| 2023-10-11 | [linux 服务器 多网口判断网卡名字和实际网卡口顺序 对应关系](<posts/2023-10-11-linux 服务器 多网口判断网卡名字和实际网卡口顺序 对应关系-7815837.md>) | shell |
-| 2023-08-18 | [docker zabbix](<posts/2023-08-18-docker zabbix-7132766.md>) | zabbix |
+| 2023-10-11 | [Linux 多网口服务器的接口名与物理端口对应关系](<posts/2023-10-11-linux 服务器 多网口判断网卡名字和实际网卡口顺序 对应关系-7815837.md>) | shell |
+| 2023-08-18 | [用 Docker Compose 部署 Zabbix 6.0 和 MySQL](<posts/2023-08-18-docker zabbix-7132766.md>) | zabbix |
 | 2023-08-10 | [vue 前端实现webssh 多窗口模式](<posts/2023-08-10-vue 前端实现webssh 多窗口模式-7037245.md>) | frontend |
 | 2023-07-13 | [go influxdb  批量写入  api](<posts/2023-07-13-go influxdb 批量写入 api-6711517.md>) | go |
 | 2023-07-11 | [更换GORM默认的SQLite驱动](posts/2023-07-11-更换GORM默认的SQLite驱动-6690830.md) | go |
@@ -759,9 +759,9 @@
 | 2023-05-31 | [go 获取多核心CPU 使用率](<posts/2023-05-31-go 获取多核心CPU 使用率-6388467.md>) | go |
 | 2023-05-30 | [PCDN 华为服务器 终端 二维码 乱码 界面办法](<posts/2023-05-30-PCDN 华为服务器 终端 二维码 乱码 界面办法-6380678.md>) | go |
 | 2023-05-30 | [pcdn go 采集nat类型](<posts/2023-05-30-pcdn go 采集nat类型-6380661.md>) | go |
-| 2023-05-17 | [docker 获取容器流量](<posts/2023-05-17-docker 获取容器流量-6291868.md>) | shell |
-| 2023-05-09 | [在jenkins构建时，先执行这个，钉钉审批通过，则继续执行，钉钉审批失败，则不执行简陋的审批工作流。](posts/2023-05-09-在jenkins构建时，先执行这个，钉钉审批通过，则继续执行，钉钉审批失败，则不执行简陋的审批工作流。-6258555.md) | shell |
-| 2023-05-08 | [shell 根据网卡名字自动生成网卡文件，然后up。](<posts/2023-05-08-shell 根据网卡名字自动生成网卡文件，然后up。-6254471.md>) | shell |
+| 2023-05-17 | [从网卡计数器计算 Docker 容器的收发流量](<posts/2023-05-17-docker 获取容器流量-6291868.md>) | shell |
+| 2023-05-09 | [用钉钉审批控制 Jenkins 构建流程](posts/2023-05-09-在jenkins构建时，先执行这个，钉钉审批通过，则继续执行，钉钉审批失败，则不执行简陋的审批工作流。-6258555.md) | shell |
+| 2023-05-08 | [用 Shell 按网卡名称生成配置并启用接口](<posts/2023-05-08-shell 根据网卡名字自动生成网卡文件，然后up。-6254471.md>) | shell |
 | 2023-04-14 | [爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。](<posts/2023-04-14-爱快 加vm虚拟机，搭建一个模拟pppoe拨号的 环境。-6190425.md>) | cluster |
 | 2023-04-10 | [centos7 设置服务器为网络中转](<posts/2023-04-10-centos7 设置服务器为网络中转-6181184.md>) | cluster |
 | 2023-03-31 | [ppp拨号管理线路--自动检查默认脚本--优化版本1](posts/2023-03-31-ppp拨号管理线路--自动检查默认脚本--优化版本1-6161840.md) | python |
@@ -774,7 +774,7 @@
 | 2023-03-16 | [华为交换机 配置vrp 路由分离](<posts/2023-03-16-华为交换机 配置vrp 路由分离-6125106.md>) | cluster |
 | 2023-03-14 | [交换机 策划路由](<posts/2023-03-14-交换机 策划路由-6120846.md>) | cluster |
 | 2023-03-14 | [数据库    添加   联合索引](<posts/2023-03-14-数据库 添加 联合索引-6120828.md>) | cluster |
-| 2023-02-21 | [拨号管理系统之创建ppp拨号](posts/2023-02-21-拨号管理系统之创建ppp拨号-6076932.md) | shell |
+| 2023-02-21 | [拨号管理系统中的 PPP 会话与策略路由](posts/2023-02-21-拨号管理系统之创建ppp拨号-6076932.md) | shell |
 | 2023-02-20 | [拨号管理系统之0.1版本](posts/2023-02-20-拨号管理系统之0.1版本-6069335.md) | go |
 | 2023-02-20 | [拨号管理系统之go-ppp增删改查](posts/2023-02-20-拨号管理系统之go-ppp增删改查-6068228.md) | go |
 | 2023-02-20 | [拨号管理系统之ui输入框](posts/2023-02-20-拨号管理系统之ui输入框-6069029.md) | go |
@@ -788,8 +788,8 @@
 | 日期 | 标题 | 分类 |
 | --- | --- | --- |
 | 2022-12-09 | [go 实现ping检查ip](<posts/2022-12-09-go 实现ping检查ip-5924570.md>) | go |
-| 2022-11-21 | [centos 盘点硬盘类型](<posts/2022-11-21-centos 盘点硬盘类型-5873999.md>) | ops-basics |
-| 2022-11-21 | [go 循环生成交换机 ipv6 地址](<posts/2022-11-21-go 循环生成交换机 ipv6 地址-5874000.md>) | ops-basics |
+| 2022-11-21 | [在 CentOS 上识别系统盘与数据盘类型](<posts/2022-11-21-centos 盘点硬盘类型-5873999.md>) | ops-basics |
+| 2022-11-21 | [用 Go 批量生成交换机端口的 IPv6 地址](<posts/2022-11-21-go 循环生成交换机 ipv6 地址-5874000.md>) | ops-basics |
 | 2022-11-14 | [go 获取网卡1分钟网速数据](<posts/2022-11-14-go 获取网卡1分钟网速数据-5849200.md>) | go |
 | 2022-11-09 | [自定义centos](posts/2022-11-09-自定义centos-5838986.md) | Linux |
 | 2022-09-07 | [k8s Storage Class 搭建/测试](<posts/2022-09-07-k8s Storage Class 搭建 测试-5658976.md>) | cluster |
@@ -806,7 +806,7 @@
 | 2022-09-02 | [kubeadm 安装部署k8s v1.25.0版本 master节点](<posts/2022-09-02-kubeadm 安装部署k8s v1.25.0版本 master节点-5644930.md>) | cluster |
 | 2022-09-02 | [kubernetes dashboard v2.6.1版本部署](<posts/2022-09-02-kubernetes dashboard v2.6.1版本部署-5645421.md>) | cluster |
 | 2022-09-01 | [k8s 命令自动补全](<posts/2022-09-01-k8s 命令自动补全-5641536.md>) | cluster |
-| 2022-08-11 | [frp 部署使用 内网机器必备](<posts/2022-08-11-frp 部署使用 内网机器必备-5566644.md>) | ops-basics |
+| 2022-08-11 | [用 frp 连接内网服务的部署与访问控制](<posts/2022-08-11-frp 部署使用 内网机器必备-5566644.md>) | ops-basics |
 | 2022-08-10 | [centos 自动 部署 系统 U盘](<posts/2022-08-10-centos 自动 部署 系统 U盘-5563487.md>) | Linux |
 | 2022-07-08 | [go 计算网络带宽95值](<posts/2022-07-08-go 计算网络带宽95值-5454845.md>) | go |
 | 2022-07-05 | [kubernetes-dashboard  部署](<posts/2022-07-05-kubernetes-dashboard 部署-5442988.md>) | python |
@@ -818,9 +818,9 @@
 | 2022-05-17 | [go 多平台打包工具 gox](<posts/2022-05-17-go 多平台打包工具 gox-5299065.md>) | go |
 | 2022-05-07 | [艺龙酒店开放接口 对接 go版本](<posts/2022-05-07-艺龙酒店开放接口 对接 go版本-5279203.md>) | go |
 | 2022-04-30 | [mysql 内网环境 连接慢  排坑](<posts/2022-04-30-mysql 内网环境 连接慢 排坑-5265475.md>) | lnmp |
-| 2022-04-28 | [运维基础架构 --3 jar包 启动关闭命令脚本](<posts/2022-04-28-运维基础架构 --3 jar包 启动关闭命令脚本-5259894.md>) | shell |
+| 2022-04-28 | [运维基础架构（三）用脚本启动和停止 JAR 服务](<posts/2022-04-28-运维基础架构 --3 jar包 启动关闭命令脚本-5259894.md>) | shell |
 | 2022-04-24 | [go get xml html 解析](<posts/2022-04-24-go get xml html 解析-5251385.md>) | go |
-| 2022-04-24 | [运维基础架构 -- 2 nexus 部署](<posts/2022-04-24-运维基础架构 -- 2 nexus 部署-5250545.md>) | ops-basics |
+| 2022-04-24 | [运维基础架构（二）部署 Nexus Repository](<posts/2022-04-24-运维基础架构 -- 2 nexus 部署-5250545.md>) | ops-basics |
 | 2022-04-22 | [go 去除字符串中 多余空格](<posts/2022-04-22-go 去除字符串中 多余空格-5245113.md>) | go |
 | 2022-04-22 | [go 循环请求API接口 goto 执行重复代码](<posts/2022-04-22-go 循环请求API接口 goto 执行重复代码-5246799.md>) | go |
 | 2022-04-18 | [运维基础架构 -- 1.open access server 搭建](<posts/2022-04-18-运维基础架构 -- 1.open access server 搭建-5214134.md>) | cluster |
@@ -835,8 +835,8 @@
 | 2021-12-28 | [element-plus 中  使用 antd vue](<posts/2021-12-28-element-plus 中 使用 antd vue-4853299.md>) | vue |
 | 2021-12-23 | [mysql  sql clickhouse  go   where 查询不到 float  Decimal(8, 2)](<posts/2021-12-23-mysql sql clickhouse go where 查询不到 float Decimal(8, 2)-4837471.md>) | go |
 | 2021-12-21 | [clickhouse  go  例子](<posts/2021-12-21-clickhouse go 例子-4829377.md>) | go |
-| 2021-11-11 | [BPMN 自定义流水线](<posts/2021-11-11-BPMN 自定义流水线-4576944.md>) | autoops |
-| 2021-11-09 | [BPMN 2.0 例子 （仅供参考）](<posts/2021-11-09-BPMN 2.0 例子 （仅供参考）-4565367.md>) | autoops |
+| 2021-11-11 | [用 BPMN 定义流水线并在 Go 中解析节点属性](<posts/2021-11-11-BPMN 自定义流水线-4576944.md>) | autoops |
+| 2021-11-09 | [用 bpmn-js 构建 BPMN 2.0 流程编辑器](<posts/2021-11-09-BPMN 2.0 例子 （仅供参考）-4565367.md>) | autoops |
 | 2021-10-25 | [confluence  wiki 接入 LDAP FreeIPA](<posts/2021-10-25-confluence wiki 接入 LDAP FreeIPA-4312251.md>) | cluster |
 | 2021-10-15 | [gocelery 测试例子(windows会有报错，建议linux执行)](<posts/2021-10-15-gocelery 测试例子(windows会有报错，建议linux执行)-4221137.md>) | go |
 | 2021-10-14 | [go 调用minio sdk](<posts/2021-10-14-go 调用minio sdk-4215331.md>) | go |
@@ -893,7 +893,7 @@
 | 2019-08-20 | [docker 仓库harbor 1.8.2 http 部署](<posts/2019-08-20-docker 仓库harbor 1.8.2 http 部署-2431158.md>) | kubernetes |
 | 2019-08-01 | [Ucloud  api  signature 生成  (python3)](<posts/2019-08-01-Ucloud api signature 生成 (python3)-2425633.md>) | python |
 | 2019-07-31 | [go webssh  简单例子 （基于gin+ws+ssh）](<posts/2019-07-31-go webssh 简单例子 （基于gin+ws+ssh）-2425428.md>) | go |
-| 2019-07-08 | [windows defender 关闭方法](<posts/2019-07-08-windows defender 关闭方法-2418274.md>) | backend |
+| 2019-07-08 | [Windows Defender 旧策略与防护状态检查](<posts/2019-07-08-windows defender 关闭方法-2418274.md>) | backend |
 | 2019-07-02 | [jquery  datatable ajax 获取数据/重新加载](<posts/2019-07-02-jquery datatable ajax 获取数据 重新加载-2416184.md>) | frontend |
 | 2019-07-01 | [select 下拉选择框 恢复默认为空](<posts/2019-07-01-select 下拉选择框 恢复默认为空-2415843.md>) | frontend |
 | 2019-06-28 | [python 获取mysql 库信息/表信息/表结构/索引](<posts/2019-06-28-python 获取mysql 库信息 表信息 表结构 索引-2414914.md>) | python |
@@ -913,10 +913,10 @@
 | 2019-04-04 | [go  钉钉报警](<posts/2019-04-04-go 钉钉报警-2374161.md>) | go |
 | 2019-04-01 | [go 动态定时任务 API 接口 -- HTTP版本](<posts/2019-04-01-go 动态定时任务 API 接口 -- HTTP版本-2372597.md>) | go |
 | 2019-03-29 | [vs code 开发 vue   格式设置](<posts/2019-03-29-vs code 开发 vue 格式设置-2371126.md>) | vue |
-| 2019-03-18 | [typescript 类 -- 学习笔记三](<posts/2019-03-18-typescript 类 -- 学习笔记三-2364998.md>) | typescript |
-| 2019-03-16 | [typescript 基本类型 | Symbol | 接口| 函数| 泛型-- 学习笔记二](<posts/2019-03-16-typescript 基本类型 Symbol 接口 函数 泛型-- 学习笔记二-2364148.md>) | typescript |
+| 2019-03-18 | [TypeScript 学习笔记（三）类、继承与泛型工厂](<posts/2019-03-18-typescript 类 -- 学习笔记三-2364998.md>) | typescript |
+| 2019-03-16 | [TypeScript 学习笔记（二）类型、Symbol、接口与泛型](<posts/2019-03-16-typescript 基本类型 Symbol 接口 函数 泛型-- 学习笔记二-2364148.md>) | typescript |
 | 2019-03-15 | [python 异步程序 dramatiq](<posts/2019-03-15-python 异步程序 dramatiq-2363758.md>) | python |
-| 2019-03-14 | [typescript 基本环境 搭建  -- 学习笔记一](<posts/2019-03-14-typescript 基本环境 搭建 -- 学习笔记一-2363220.md>) | typescript |
+| 2019-03-14 | [TypeScript 学习笔记（一）用 webpack 和 ts-loader 搭建开发环境](<posts/2019-03-14-typescript 基本环境 搭建 -- 学习笔记一-2363220.md>) | typescript |
 | 2019-03-14 | [华为云 通过SDK 创建弹性主机(Python版本)](<posts/2019-03-14-华为云 通过SDK 创建弹性主机(Python版本)-2362944.md>) | python |
 | 2019-03-05 | [go 链表](<posts/2019-03-05-go 链表-2358719.md>) | go |
 | 2019-02-27 | [Go  一键生成 后端 restful api](<posts/2019-02-27-Go 一键生成 后端 restful api-2355891.md>) | go |
@@ -948,11 +948,11 @@
 | 2018-12-05 | [两数之和 go版本](<posts/2018-12-05-两数之和 go版本-2326340.md>) | go |
 | 2018-11-28 | [django 2.x + celery 4.2.x 配置文件 设置](<posts/2018-11-28-django 2.x + celery 4.2.x 配置文件 设置-2323058.md>) | python |
 | 2018-11-28 | [解决 select2在bootstrap modal中不能正常使用问题](<posts/2018-11-28-解决 select2在bootstrap modal中不能正常使用问题-2323225.md>) | frontend |
-| 2018-11-27 | [django 实现前端 进度条](<posts/2018-11-27-django 实现前端 进度条-2322751.md>) | backend |
+| 2018-11-27 | [用 Django 向前端推送任务进度](<posts/2018-11-27-django 实现前端 进度条-2322751.md>) | backend |
 | 2018-11-17 | [vue技术栈开发实战--学习笔记2](posts/2018-11-17-vue技术栈开发实战--学习笔记2-2318253.md) | python |
 | 2018-11-16 | [解决启用 codemirror后，jquery获取不到textarea 的值](<posts/2018-11-16-解决启用 codemirror后，jquery获取不到textarea 的值-2318076.md>) | frontend |
 | 2018-11-15 | [python3.6 批量创建 多台阿里云ECS主机 示例](<posts/2018-11-15-python3.6 批量创建 多台阿里云ECS主机 示例-2317341.md>) | python |
-| 2018-11-14 | [django-rest-framework     自动生成接口说明文档](<posts/2018-11-14-django-rest-framework 自动生成接口说明文档-2316781.md>) | backend |
+| 2018-11-14 | [用 Django REST Framework 生成接口文档](<posts/2018-11-14-django-rest-framework 自动生成接口说明文档-2316781.md>) | backend |
 | 2018-11-14 | [iview-admin 2.1  + django 2.1 （一） 登录认证+修改请求头 简单例子](<posts/2018-11-14-iview-admin 2.1 + django 2.1 （一） 登录认证+修改请求头 简单例子-2316979.md>) | frontend |
 | 2018-11-13 | [django 分页例子](<posts/2018-11-13-django 分页例子-2316259.md>) | python |
 | 2018-10-25 | [django 利用钉钉 扩展用户系统](<posts/2018-10-25-django 利用钉钉 扩展用户系统-2308926.md>) | python |
@@ -981,7 +981,7 @@
 | 2018-05-26 | [rabbitmq 3.6.15  yum安装部署](<posts/2018-05-26-rabbitmq 3.6.15 yum安装部署-2120565.md>) | lnmp |
 | 2018-05-26 | [yum 安装 python36 及 pip](<posts/2018-05-26-yum 安装 python36 及 pip-2120555.md>) | python |
 | 2018-05-16 | [kubernets1.10.1--基本操作（二）](posts/2018-05-16-kubernets1.10.1--基本操作（二）-2117199.md) | kubernetes |
-| 2018-05-09 | [django  异步 查看 服务器日志 | 利用 channels==2.0.2](<posts/2018-05-09-django 异步 查看 服务器日志 利用 channels==2.0.2-2114529.md>) | autoops |
+| 2018-05-09 | [用 Django Channels 2.0.2 异步查看服务器日志](<posts/2018-05-09-django 异步 查看 服务器日志 利用 channels==2.0.2-2114529.md>) | autoops |
 | 2018-05-06 | [kubernets1.10.1--基本操作（一）](posts/2018-05-06-kubernets1.10.1--基本操作（一）-2113307.md) | kubernetes |
 | 2018-04-24 | [python  获取6大币对 区块高度](<posts/2018-04-24-python 获取6大币对 区块高度-2107325.md>) | python |
 | 2018-04-23 | [docker-compose  zabbix](<posts/2018-04-23-docker-compose zabbix-2106949.md>) | kubernetes |
@@ -990,27 +990,27 @@
 | 2018-04-19 | [AWS  cloudfomation模板2 创建多台主机](<posts/2018-04-19-AWS cloudfomation模板2 创建多台主机-2105381.md>) | python |
 | 2018-04-05 | [Solo博客系统--Jenkins/docker自动化构建发布系统](<posts/2018-04-05-Solo博客系统--Jenkins docker自动化构建发布系统-2095114.md>) | kubernetes |
 | 2018-04-05 | [docker镜像仓库 harbor 笔记](<posts/2018-04-05-docker镜像仓库 harbor 笔记-2094955.md>) | kubernetes |
-| 2018-03-17 | [新做了一个简单版本的CMDB云主机管理系统](posts/2018-03-17-新做了一个简单版本的CMDB云主机管理系统-2087835.md) | autoops |
-| 2018-02-27 | [jenkins 2.89.4   简单安装使用 |　发布war包](<posts/2018-02-27-jenkins 2.89.4 简单安装使用 发布war包-2073573.md>) | tomcat |
+| 2018-03-17 | [云主机管理系统的简易 CMDB 设计](posts/2018-03-17-新做了一个简单版本的CMDB云主机管理系统-2087835.md) | autoops |
+| 2018-02-27 | [安装 Jenkins 2.89.4 并发布 WAR 包](<posts/2018-02-27-jenkins 2.89.4 简单安装使用 发布war包-2073573.md>) | tomcat |
 | 2018-02-26 | [docker-ce 安装 | 基本使用](<posts/2018-02-26-docker-ce 安装 基本使用-2073186.md>) | kubernetes |
 | 2018-02-23 | [gitlab 10.4.4  Centos7 安装](<posts/2018-02-23-gitlab 10.4.4 Centos7 安装-2072267.md>) | Linux |
-| 2018-02-13 | [Celery 3 版本  定时执行与 异步执行 |  Django 案例](<posts/2018-02-13-Celery 3 版本 定时执行与 异步执行 Django 案例-2071544.md>) | autoops |
-| 2018-02-11 | [tomcat 9.0.4 性能调优](<posts/2018-02-11-tomcat 9.0.4 性能调优-2071146.md>) | tomcat |
+| 2018-02-13 | [在 Django 中使用 Celery 3 定时执行与异步调度任务](<posts/2018-02-13-Celery 3 版本 定时执行与 异步执行 Django 案例-2071544.md>) | autoops |
+| 2018-02-11 | [Tomcat 9.0.4 连接器参数与性能调优](<posts/2018-02-11-tomcat 9.0.4 性能调优-2071146.md>) | tomcat |
 | 2018-01-31 | [mysql-5.7.21 二进制安装 | Jemalloc内存优化 | 备份恢复｜修改密码](<posts/2018-01-31-mysql-5.7.21 二进制安装 Jemalloc内存优化 备份恢复｜修改密码-2067341.md>) | python |
-| 2018-01-30 | [APP程序上线架构图](posts/2018-01-30-APP程序上线架构图-2066721.md) | tomcat |
+| 2018-01-30 | [应用上线架构图与请求链路](posts/2018-01-30-APP程序上线架构图-2066721.md) | tomcat |
 | 2018-01-30 | [Web压力测试](posts/2018-01-30-Web压力测试-2066839.md) | Linux |
 | 2018-01-30 | [内核TCP/IP优化](<posts/2018-01-30-内核TCP IP优化-2066868.md>) | Linux |
-| 2018-01-29 | [nginx+tomcat   session 共享](<posts/2018-01-29-nginx+tomcat session 共享-2066415.md>) | tomcat |
-| 2018-01-25 | [tomcat9 用非root用户开机自启动](<posts/2018-01-25-tomcat9 用非root用户开机自启动-2065086.md>) | tomcat |
-| 2018-01-24 | [tomcat9 更换运行模式为 Apr 模式](<posts/2018-01-24-tomcat9 更换运行模式为 Apr 模式-2064813.md>) | tomcat |
-| 2018-01-22 | ['Worker' object has no attribute '_config'](<posts/2018-01-22-'Worker' object has no attribute '_config'-2063631.md>) | ansible |
+| 2018-01-29 | [NGINX 与 Tomcat 集群的会话共享](<posts/2018-01-29-nginx+tomcat session 共享-2066415.md>) | tomcat |
+| 2018-01-25 | [让 Tomcat 9 以非 root 用户随系统启动](<posts/2018-01-25-tomcat9 用非root用户开机自启动-2065086.md>) | tomcat |
+| 2018-01-24 | [Tomcat 9 的 APR 模式与迁移注意事项](<posts/2018-01-24-tomcat9 更换运行模式为 Apr 模式-2064813.md>) | tomcat |
+| 2018-01-22 | [排查 Python 多进程中的 Worker 缺少 _config 属性错误](<posts/2018-01-22-'Worker' object has no attribute '_config'-2063631.md>) | ansible |
 | 2018-01-22 | [NFS 共享存储](<posts/2018-01-22-NFS 共享存储-2063689.md>) | Linux |
 | 2018-01-22 | [rsync+inotify](posts/2018-01-22-rsync+inotify-2063841.md) | Linux |
 | 2018-01-16 | [mongodb 3.7.1 安装](<posts/2018-01-16-mongodb 3.7.1 安装-2061444.md>) | lnmp |
 | 2018-01-10 | [MySQL InnoDB Cluser  |  Mysql 5.7 集群](<posts/2018-01-10-MySQL InnoDB Cluser Mysql 5.7 集群-2059436.md>) | lnmp |
 | 2018-01-09 | [php 7.2 编译安装](<posts/2018-01-09-php 7.2 编译安装-2058926.md>) | Linux |
 | 2018-01-05 | [python 3.6.4 一键安装](<posts/2018-01-05-python 3.6.4 一键安装-2057765.md>) | python |
-| 2018-01-02 | [ansible (2.4.2.0)  API    python调用重写 | 适用于 web](<posts/2018-01-02-ansible (2.4.2.0) API python调用重写 适用于 web-2056727.md>) | ansible |
+| 2018-01-02 | [为 Web 应用封装 Ansible 2.4.2.0 的 Python API](<posts/2018-01-02-ansible (2.4.2.0) API python调用重写 适用于 web-2056727.md>) | ansible |
 | 2018-01-02 | [linux 面试题1 附答案](<posts/2018-01-02-linux 面试题1 附答案-2056571.md>) | Linux |
 
 ### 2017 年(55 篇)
@@ -1031,7 +1031,7 @@
 | 2017-11-27 | [Jemalloc 5.0.1  安装 |  nginx  mysql 使用](<posts/2017-11-27-Jemalloc 5.0.1 安装 nginx mysql 使用-2044761.md>) | lnmp |
 | 2017-11-24 | [python 基础](<posts/2017-11-24-python 基础-2043852.md>) | python |
 | 2017-11-22 | [tomcat8 安装|解决启动慢|进入管理|host-manager  403错误](<posts/2017-11-22-tomcat8 安装 解决启动慢 进入管理 host-manager 403错误-1984005.md>) | lnmp |
-| 2017-11-17 | [django1.11.6+nginx1.12.2+uwsgi2.0.15  部署](<posts/2017-11-17-django1.11.6+nginx1.12.2+uwsgi2.0.15 部署-1982769.md>) | autoops |
+| 2017-11-17 | [用 NGINX 1.12.2 和 uWSGI 2.0.15 部署 Django 1.11.6](<posts/2017-11-17-django1.11.6+nginx1.12.2+uwsgi2.0.15 部署-1982769.md>) | autoops |
 | 2017-11-16 | [mysql-5.7.20  二进制安装 | 备份恢复](<posts/2017-11-16-mysql-5.7.20 二进制安装 备份恢复-1982428.md>) | lnmp |
 | 2017-11-15 | [PHP-7.1.11 YUM安装 | 编译安装](<posts/2017-11-15-PHP-7.1.11 YUM安装 编译安装-1982046.md>) | lnmp |
 | 2017-11-14 | [顺利通过阿里云云计算专业ACP考试认证](posts/2017-11-14-顺利通过阿里云云计算专业ACP考试认证-1981486.md) | essays |
@@ -1043,10 +1043,10 @@
 | 2017-08-10 | [django 基本user列子](<posts/2017-08-10-django 基本user列子-1955038.md>) | python |
 | 2017-08-08 | [django+echarts+ajax异步+显示优化--基本例子](posts/2017-08-08-django+echarts+ajax异步+显示优化--基本例子-1954409.md) | python |
 | 2017-08-03 | [Python批量发邮件--加附件/抄送](<posts/2017-08-03-Python批量发邮件--加附件 抄送-1953223.md>) | python |
-| 2017-07-17 | [ansible2.x 版本api 调用（适用于web开发使用）](<posts/2017-07-17-ansible2.x 版本api 调用（适用于web开发使用）-1948209.md>) | ansible |
+| 2017-07-17 | [在 Web 应用中调用 Ansible 2.x API](<posts/2017-07-17-ansible2.x 版本api 调用（适用于web开发使用）-1948209.md>) | ansible |
 | 2017-06-19 | [python 发邮件：sina普通版    |  zabbix版本](<posts/2017-06-19-python 发邮件：sina普通版 zabbix版本-1939844.md>) | python |
 | 2017-06-19 | [最快捷的自动化装机解决方案--比cobbler 方便10倍](<posts/2017-06-19-最快捷的自动化装机解决方案--比cobbler 方便10倍-1939779.md>) | cobbler |
-| 2017-06-16 | [AutoOps  1.8  版本](<posts/2017-06-16-AutoOps 1.8 版本-1937439.md>) | autoops |
+| 2017-06-16 | [AutoOps 1.8 版本记录](<posts/2017-06-16-AutoOps 1.8 版本-1937439.md>) | autoops |
 | 2017-05-13 | [day22  session登录](<posts/2017-05-13-day22 session登录-1925359.md>) | python |
 | 2017-04-05 | [day21  登录cookie](<posts/2017-04-05-day21 登录cookie-1913161.md>) | python |
 | 2017-03-29 | [day20  django](<posts/2017-03-29-day20 django-1911354.md>) | python |
@@ -1062,16 +1062,16 @@
 | 2017-03-08 | [python3--zabbixapi 的使用](<posts/2017-03-08-python3--zabbixapi 的使用-1904261.md>) | python |
 | 2017-02-21 | [python3 文本变图片](<posts/2017-02-21-python3 文本变图片-1899899.md>) | python |
 | 2017-02-21 | [微信企业号开发:开启回调模式/Python判断信息--回复指定内容](<posts/2017-02-21-微信企业号开发 开启回调模式 Python判断信息--回复指定内容-1899902.md>) | python |
-| 2017-02-21 | [微信企业号：shell定时发送图片 到 指定人](<posts/2017-02-21-微信企业号：shell定时发送图片 到 指定人-1899900.md>) | shell |
+| 2017-02-21 | [用 Shell 定时向微信企业号用户发送图片](<posts/2017-02-21-微信企业号：shell定时发送图片 到 指定人-1899900.md>) | shell |
 | 2017-02-17 | [python调用mongodb发送微信企业号](posts/2017-02-17-python调用mongodb发送微信企业号-1898946.md) | python |
 | 2017-02-17 | [微信企业号开启回调模式--php](posts/2017-02-17-微信企业号开启回调模式--php-1898947.md) | python |
 | 2017-02-08 | [mysql-5.7.16一键安装/配置优化](<posts/2017-02-08-mysql-5.7.16一键安装 配置优化-1896153.md>) | lnmp |
 | 2017-02-08 | [nginx1.10.3一键安装/系统内核优化/配置文件优化/https/日志切割](<posts/2017-02-08-nginx1.10.3一键安装 系统内核优化 配置文件优化 https 日志切割-1895932.md>) | lnmp |
 | 2017-02-08 | [php7.1.1一键安装/配置文件简单优化](<posts/2017-02-08-php7.1.1一键安装 配置文件简单优化-1896152.md>) | lnmp |
 | 2017-02-02 | [2017年马上要开始了](posts/2017-02-02-2017年马上要开始了-1894590.md) | essays |
-| 2017-01-25 | [zabbix 监控h3c  10508 交换机光衰值](<posts/2017-01-25-zabbix 监控h3c 10508 交换机光衰值-1894209.md>) | zabbix |
+| 2017-01-25 | [用 Zabbix 监控 H3C 10508 交换机的光功率](<posts/2017-01-25-zabbix 监控h3c 10508 交换机光衰值-1894209.md>) | zabbix |
 | 2017-01-22 | [iptables 默认服务器配置](<posts/2017-01-22-iptables 默认服务器配置-1893677.md>) | Linux |
-| 2017-01-13 | [自动化运维工具ansible--笔记一之简介安装/常用模块](<posts/2017-01-13-自动化运维工具ansible--笔记一之简介安装 常用模块-1891703.md>) | ansible |
+| 2017-01-13 | [Ansible 学习笔记（一）安装与常用模块](<posts/2017-01-13-自动化运维工具ansible--笔记一之简介安装 常用模块-1891703.md>) | ansible |
 
 ### 2016 年(112 篇)
 
@@ -1093,13 +1093,13 @@
 | 2016-12-26 | [集群四 mysql-5.7.16一键安装](<posts/2016-12-26-集群四 mysql-5.7.16一键安装-1886310.md>) | cluster |
 | 2016-10-22 | [python-day1-login练习](posts/2016-10-22-python-day1-login练习-1864611.md) | python |
 | 2016-10-09 | [python 数据类型基础](<posts/2016-10-09-python 数据类型基础-1859683.md>) | python |
-| 2016-09-05 | [XX平台升级报告](posts/2016-09-05-XX平台升级报告-1846566.md) | ops-basics |
+| 2016-09-05 | [平台升级报告与发布复盘](posts/2016-09-05-XX平台升级报告-1846566.md) | ops-basics |
 | 2016-09-04 | [Openstack Mitaka for  Centos7.2 部署指南（三）](<posts/2016-09-04-Openstack Mitaka for Centos7.2 部署指南（三）-1846096.md>) | openstack |
 | 2016-09-03 | [Openstack Mitaka for  Centos7.2 部署指南（二）](<posts/2016-09-03-Openstack Mitaka for Centos7.2 部署指南（二）-1846001.md>) | openstack |
-| 2016-08-31 | [puppet-笔记1](posts/2016-08-31-puppet-笔记1-1844951.md) | ansible |
+| 2016-08-31 | [Puppet 学习笔记（一）](posts/2016-08-31-puppet-笔记1-1844951.md) | ansible |
 | 2016-08-29 | [Openstack Mitaka for  Centos7.2 部署指南（一）](<posts/2016-08-29-Openstack Mitaka for Centos7.2 部署指南（一）-1844084.md>) | openstack |
 | 2016-08-25 | [OpenStack Mitaka for Ubuntu 16.04 LTS 部署指南](<posts/2016-08-25-OpenStack Mitaka for Ubuntu 16.04 LTS 部署指南-1842494.md>) | openstack |
-| 2016-08-05 | [linux 简单格式化硬盘脚本](<posts/2016-08-05-linux 简单格式化硬盘脚本-1834578.md>) | shell |
+| 2016-08-05 | [Linux 磁盘格式化脚本与设备核对](<posts/2016-08-05-linux 简单格式化硬盘脚本-1834578.md>) | shell |
 | 2016-08-01 | [ERROR : Error appeared during Puppet run: x.x.x.x _keystone.pp](<posts/2016-08-01-ERROR Error appeared during Puppet run x.x.x.x _keystone.pp-1833247.md>) | openstack |
 | 2016-08-01 | [openstack学习笔记十 neutron](<posts/2016-08-01-openstack学习笔记十 neutron-1832696.md>) | openstack |
 | 2016-08-01 | [openstack学习笔记十一  Nova](<posts/2016-08-01-openstack学习笔记十一 Nova-1832697.md>) | openstack |
@@ -1108,7 +1108,7 @@
 | 2016-07-21 | [openstack学习笔记八 glance安装配置](<posts/2016-07-21-openstack学习笔记八 glance安装配置-1828592.md>) | openstack |
 | 2016-07-13 | [参加云计算开源产业联盟成果发布会的一些照片](posts/2016-07-13-参加云计算开源产业联盟成果发布会的一些照片-1826181.md) | essays |
 | 2016-07-09 | [openstack学习笔记七 swift安装](<posts/2016-07-09-openstack学习笔记七 swift安装-1812861.md>) | openstack |
-| 2016-07-06 | [sendEmail报错：at /usr/share/perl5/vendor_perl/IO/Socket/SSL.pm](<posts/2016-07-06-sendEmail报错：at usr share perl5 vendor_perl IO Socket SSL.pm-1811246.md>) | zabbix |
+| 2016-07-06 | [排查 sendEmail 的 IO::Socket::SSL 报错](<posts/2016-07-06-sendEmail报错：at usr share perl5 vendor_perl IO Socket SSL.pm-1811246.md>) | zabbix |
 | 2016-07-05 | [7月份 北京有关openstack的会议](<posts/2016-07-05-7月份 北京有关openstack的会议-1796068.md>) | openstack |
 | 2016-07-05 | [openstack学习笔记三 创建第一个实例](<posts/2016-07-05-openstack学习笔记三 创建第一个实例-1795927.md>) | openstack |
 | 2016-07-05 | [openstack学习笔记五 多节点部署之 rabbitmq信息中枢与元数据](<posts/2016-07-05-openstack学习笔记五 多节点部署之 rabbitmq信息中枢与元数据-1796041.md>) | openstack |
@@ -1117,8 +1117,8 @@
 | 2016-07-04 | [ERROR : Error appeared during Puppet run: 192.168.1.201_mariadb.pp](<posts/2016-07-04-ERROR Error appeared during Puppet run 192.168.1.201_mariadb.pp-1795594.md>) | openstack |
 | 2016-07-04 | [openstack学习笔记一 RDO模式安装](<posts/2016-07-04-openstack学习笔记一 RDO模式安装-1795664.md>) | openstack |
 | 2016-07-04 | [openstack学习笔记二 网络设置基础](<posts/2016-07-04-openstack学习笔记二 网络设置基础-1795705.md>) | openstack |
-| 2016-07-01 | [shell IFS例子](<posts/2016-07-01-shell IFS例子-1795015.md>) | shell |
-| 2016-06-29 | [zabbix_agentd报错汇总](posts/2016-06-29-zabbix_agentd报错汇总-1794376.md) | zabbix |
+| 2016-07-01 | [Shell 中 IFS 的字段拆分示例](<posts/2016-07-01-shell IFS例子-1795015.md>) | shell |
+| 2016-06-29 | [Zabbix Agent 常见报错与排查方法](posts/2016-06-29-zabbix_agentd报错汇总-1794376.md) | zabbix |
 | 2016-06-14 | [centos7.2系统基本优化](posts/2016-06-14-centos7.2系统基本优化-1789146.md) | Linux |
 | 2016-06-01 | [LVS笔记](posts/2016-06-01-LVS笔记-1785317.md) | cluster |
 | 2016-05-31 | [个人画的第一幅图memcached](posts/2016-05-31-个人画的第一幅图memcached-1784994.md) | cluster |

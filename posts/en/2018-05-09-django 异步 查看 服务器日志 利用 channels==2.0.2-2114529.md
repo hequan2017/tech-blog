@@ -1,5 +1,5 @@
 ---
-title: "Asynchronously Viewing Server Logs in Django with channels==2.0.2"
+title: "Streaming Server Logs with Django Channels 2.0.2"
 date: "2018-05-09 17:42:31"
 category: "autoops"
 source: "https://blog.51cto.com/hequan/2114529"
@@ -7,24 +7,36 @@ lang: "en"
 ---
 > **About this post**
 >
-> This post shows how to implement asynchronous, real-time viewing of remote server logs in a Django automation ops platform (the chain project) using channels 2.0.2 +
-> WebSocket + channels_redis: the frontend tail page POSTs the host and the log path, the backend runs tail -f via paramiko and reads line by line,
-> then pushes messages with group_send through the channel layer, grouped by the logged-in username; the browser opens a
-> ws connection to consume them and prepends each line to the output area; clicking "Stop" sets an environment variable so the loop exits.
-> The post gives the settings/asgi/routing/consumers configuration, the frontend buttons and the jQuery
-> AJAX/WebSocket scripts, key urls and views code, plus the steps for manually compiling and installing Twisted 18.4.0
-> and screenshots of the page effect.
+> This post shows how to implement asynchronous, real-time viewing of remote server logs in a Django automation ops platform (the chain project) using channels 2.0.2 + WebSocket + channels_redis: the frontend tail page POSTs the host and the log path, the backend runs tail -f via paramiko and reads line by line, then pushes messages with group_send through the channel layer, grouped by the logged-in username; the browser opens a ws connection to consume them and prepends each line to the output area; clicking "Stop" sets an environment variable so the loop exits. The post gives the settings/asgi/routing/consumers configuration, the frontend buttons and the jQuery AJAX/WebSocket scripts, key urls and views code, plus the steps for manually compiling and installing Twisted 18.4.0 and screenshots of the page effect.
 
 > **Technical notes**
 >
 > 1. CentOS 7 reached end of maintenance (EOL) on June 30, 2024; migrating to Rocky Linux 9 / AlmaLinux 9 or the domestic openEuler is recommended.
-> 2. channels 2.0.2 / asgi-redis and other versions of that era are very outdated; current channels 4.x
->    must be deployed with Daphne/Uvicorn. The `CHANNEL_LAYERS` syntax is basically unchanged, but
->    the dependency becomes channels-redis 4.x, and the interfaces differ on upgrade.
-> 3. Corrections to the original: the project link had its domain stripped and has been restored to github.com; in views.py
->    the braces in the os.environ key "".format(user) were stripped and have been restored to "{}".format(user).
+> 2. channels 2.0.2 / asgi-redis and other versions of that era are very outdated; current channels 4.x must be deployed with Daphne/Uvicorn. The `CHANNEL_LAYERS` syntax is basically unchanged, but the dependency becomes channels-redis 4.x, and the interfaces differ on upgrade.
+> 3. Corrections to the original: the project link had its domain stripped and has been restored to github.com; in views.py the braces in the os.environ key "".format(user) were stripped and have been restored to "{}".format(user).
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Remote log"]
+    B["SSH reader"]
+    C["Redis group"]
+    D["WebSocket connection"]
+    E["Browser log pane"]
+    F["Stop request"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    F --> B
+```
+
+## Practical notes
+
+Open two log windows as the same user and subscribe to different test hosts. Give each subscription its own ID. Closing one window should stop its remote reader while the other continues to receive only its own stream.
 
 ## 1. Project Example and Module Installation
 
@@ -335,3 +347,8 @@ def taskstailstopperform(request):
         os.environ["{}".format(name)] = "false"
         return HttpResponse(json.dumps(ret))
 ```
+
+## References
+
+- [Channels layers and groups](https://channels.readthedocs.io/en/latest/topics/channel_layers.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2114529)

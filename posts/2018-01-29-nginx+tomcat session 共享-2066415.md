@@ -1,5 +1,5 @@
 ---
-title: "nginx+tomcat   session 共享"
+title: "NGINX 与 Tomcat 集群的会话共享"
 date: "2018-01-29 15:25:46"
 category: "tomcat"
 source: "https://blog.51cto.com/hequan/2066415"
@@ -10,9 +10,33 @@ source: "https://blog.51cto.com/hequan/2066415"
 
 > **技术备注**
 >
-> Tomcat 自带的组播 Session 复制适合小规模集群，节点多时网络开销明显；现在更常见的是把 Session 外置到 Redis（如 spring-session、tomcat-redis-session-manager）或干脆 JWT 无状态化。Nginx 负载均衡部分参数至今通用；文中 Tomcat 9 的 Cluster 配置在 Tomcat 10 仍兼容，但需注意 Tomcat 10 的包名迁移到 jakarta。
+> 示例通过组播发现集群成员，通过 TCP 复制会话。DeltaManager 会向其他成员复制变更，节点数增加时应测量复制流量与时延。
 
 ---
+
+## 架构与流程
+
+```mermaid
+flowchart LR
+    A["同一浏览器"]
+    B["Nginx"]
+    C["Tomcat A"]
+    D["Tomcat B"]
+    E["会话副本 A"]
+    F["会话副本 B"]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> F
+    E --> F
+```
+
+## 实践要点
+
+在测试节点 A 写入一个随机会话值，保留浏览器 Cookie，再让下一次请求由节点 B 处理。页面同时显示节点名和会话值，只有节点改变而值保留，才能排除请求一直落到同一节点的情况。
+
+示例中的 `NioReceiver` 负责接收集群消息，HTTP 连接器另行配置。
 
 ```shell
 * tomcat1   192.168.10.153
@@ -20,7 +44,7 @@ source: "https://blog.51cto.com/hequan/2066415"
 * tomcat2   192.168.10.154
 ```
 
-Tomcat  工作模式必须为Nio 模式。
+以下配置中，两台服务器各自使用本机地址接收复制消息。
 
 ```html
 ##添加如下内容，         注意更换   address="192.168.10.154"  为本机IP
@@ -112,3 +136,9 @@ vim      index.jsp
 ![tomcat1 节点测试页显示会话 ID](assets/2066415/01_23f627c80559b900c1ba53508540897b.png)
 
 ![tomcat2 节点显示相同会话 ID](assets/2066415/02_e58c876bd28e52ebe33ff5645e8f3129.png)
+
+## 参考资料
+
+- [NGINX HTTP 负载均衡](https://nginx.org/en/docs/http/load_balancing.html)
+- [Tomcat 集群与会话复制](https://tomcat.apache.org/tomcat-9.0-doc/cluster-howto.html)
+- [51CTO 原文](https://blog.51cto.com/hequan/2066415)

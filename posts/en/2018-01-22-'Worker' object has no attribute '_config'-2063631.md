@@ -1,5 +1,5 @@
 ---
-title: "'Worker' object has no attribute '_config'"
+title: "Troubleshooting a Missing _config Attribute on a Python Worker"
 date: "2018-01-22 13:45:49"
 category: "ansible"
 source: "https://blog.51cto.com/hequan/2063631"
@@ -11,9 +11,28 @@ lang: "en"
 
 > **Technical notes**
 >
-> This is a compatibility issue from the Celery 3.x + Ansible 2.4 era; the root cause is the behavioral difference between billiard and multiprocessing. With Celery 4+, the officially recommended approach is to avoid relying on multiprocessing private attributes in workers, and Ansible 2.9+ switched to ansible_runner, so this problem no longer occurs. Python 3.6 is already EOL.
+> This traceback comes from Celery 3.x, Ansible 2.4 and Python 3.6. The `_config` attribute is private. The historical workaround explains the failure, and any upgrade still needs testing with the actual worker pool.
 
 ---
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+    A["Celery task"]
+    B["billiard process"]
+    C["Ansible executor"]
+    D["Semaphore setup"]
+    E["Missing attribute"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+## Practical notes
+
+Run the same read-only job in a standalone process and in a Celery worker. Compare the tracebacks and Python, billiard and Ansible versions. If only the worker path fails, isolate the executor in a separate process to avoid a lasting dependency on a private attribute patch.
 
 Error when calling the Ansible API from Celery
 
@@ -38,3 +57,8 @@ def  ansible_task():
 
         print(123)
 ```
+
+## References
+
+- [Python multiprocessing and process objects](https://docs.python.org/3/library/multiprocessing.html)
+- [Original post on 51CTO](https://blog.51cto.com/hequan/2063631)
